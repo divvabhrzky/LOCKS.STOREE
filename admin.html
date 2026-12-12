@@ -13,20 +13,20 @@
       min-height: 100vh;
     }
     .liquid-glass {
-      background: rgba(11, 18, 32, 0.88);
+      background: rgba(11, 18, 32, 0.90);
       backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 255, 255, 0.22);
       box-shadow: 0 20px 45px rgba(26, 11, 3, 0.35);
     }
   </style>
 </head>
-<body class="flex items-center justify-center p-4 text-white">
+<body class="flex items-center justify-center p-4 py-10 text-white">
 
-  <div class="liquid-glass w-full max-w-md rounded-3xl p-6 sm:p-8 space-y-6">
+  <div class="liquid-glass w-full max-w-lg rounded-3xl p-6 sm:p-8 space-y-6">
     <div class="flex items-center justify-between border-b border-white/10 pb-4">
       <div>
         <span class="text-[11px] font-extrabold tracking-widest uppercase text-[#F5D20B]">LOCKS STOREE</span>
-        <h1 class="text-2xl font-extrabold" style="font-family: 'Space Grotesk', sans-serif;">Panel Admin WA</h1>
+        <h1 class="text-2xl font-extrabold" style="font-family: 'Space Grotesk', sans-serif;">Panel Admin Store</h1>
       </div>
       <span id="firebaseStatus" class="px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">
         Menghubungkan...
@@ -35,7 +35,7 @@
 
     <!-- Login PIN -->
     <div id="pinSection" class="space-y-4">
-      <p class="text-xs text-slate-300">Masukkan PIN Admin untuk mengubah nomor WhatsApp resmi (Default: <strong class="text-[#F5D20B]">123456</strong>).</p>
+      <p class="text-xs text-slate-300">Masukkan PIN Admin untuk mengubah nomor WhatsApp &amp; username sosial media (Default: <strong class="text-[#F5D20B]">123456</strong>).</p>
       <input type="password" id="pinInput" maxlength="8" placeholder="Masukkan PIN Admin"
         class="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-3 text-center text-lg font-bold tracking-widest text-white focus:outline-none focus:border-[#F5D20B]" />
       <p id="pinError" class="hidden text-xs text-rose-400 font-semibold">PIN salah, silakan coba lagi.</p>
@@ -45,19 +45,45 @@
       </button>
     </div>
 
-    <!-- Form Pengaturan WA -->
-    <div id="settingsSection" class="hidden space-y-4">
-      <div>
-        <label class="block text-xs font-bold text-slate-300 mb-1.5">Nama / Label Admin</label>
-        <input type="text" id="adminNameInput" value="Admin Locks Storee"
-          class="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-3 text-sm font-bold text-white focus:outline-none focus:border-[#F5D20B]" />
+    <!-- Form Pengaturan WA & Sosial Media -->
+    <div id="settingsSection" class="hidden space-y-5">
+      <div class="space-y-3">
+        <p class="text-[11px] font-extrabold tracking-widest uppercase text-emerald-300">1. Kontak WhatsApp Resmi</p>
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Nama / Label Admin</label>
+          <input type="text" id="adminNameInput" value="Admin Locks Storee"
+            class="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-[#F5D20B]" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Nomor WhatsApp Admin</label>
+          <input type="text" id="waNumberInput" placeholder="Contoh: 083823260466"
+            class="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm font-mono font-bold text-white focus:outline-none focus:border-[#F5D20B]" />
+          <p id="formattedPreview" class="text-[11px] text-emerald-300 mt-1 font-mono">Format: +62 814-1326-7155</p>
+        </div>
       </div>
 
-      <div>
-        <label class="block text-xs font-bold text-slate-300 mb-1.5">Nomor WhatsApp Admin</label>
-        <input type="text" id="waNumberInput" placeholder="Contoh: 081413267155"
-          class="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-3 text-sm font-mono font-bold text-white focus:outline-none focus:border-[#F5D20B]" />
-        <p id="formattedPreview" class="text-[11px] text-emerald-300 mt-1.5 font-mono">Format: +62 814-1326-7155</p>
+      <div class="border-t border-white/10 pt-4 space-y-3">
+        <p class="text-[11px] font-extrabold tracking-widest uppercase text-[#F5D20B]">2. Username Sosial Media</p>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Username TikTok (tanpa atau pakai @)</label>
+          <input type="text" id="tiktokInput" placeholder="Contoh: @locksstoree" value="@locksstoree"
+            class="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-[#F5D20B]" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Username Instagram (tanpa atau pakai @)</label>
+          <input type="text" id="instagramInput" placeholder="Contoh: @locksstoree" value="@locksstoree"
+            class="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-[#F5D20B]" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Username / Invite Discord</label>
+          <input type="text" id="discordInput" placeholder="Contoh: locksstoree atau discord.gg/locksstoree" value="locksstoree"
+            class="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-[#F5D20B]" />
+          <p class="text-[11px] text-slate-400 mt-1">Jika diisi link <span class="font-mono">discord.gg/...</span> akan langsung membuka server invite.</p>
+        </div>
       </div>
 
       <button type="button" id="saveBtn" onclick="saveSettings()"
@@ -108,6 +134,11 @@
       return { digits, display };
     }
 
+    function cleanHandle(raw, fallback) {
+      const val = String(raw || "").trim().replace(/^@+/, "");
+      return val || fallback;
+    }
+
     async function initFirebase() {
       const badge = document.getElementById("firebaseStatus");
       try {
@@ -123,6 +154,10 @@
           document.getElementById("waNumberInput").value = data.whatsappDigits || "6281413267155";
           const norm = normalizePhone(data.whatsappDigits || "6281413267155");
           document.getElementById("formattedPreview").textContent = "Format: " + norm.display;
+
+          document.getElementById("tiktokInput").value = "@" + cleanHandle(data.tiktokUser, "locksstoree");
+          document.getElementById("instagramInput").value = "@" + cleanHandle(data.instagramUser, "locksstoree");
+          document.getElementById("discordInput").value = data.discordUser || "locksstoree";
         }
       } catch (err) {
         console.error("Firebase Admin Error:", err);
@@ -152,6 +187,9 @@
       const msg = document.getElementById("saveMessage");
       const adminName = document.getElementById("adminNameInput").value.trim() || "Admin Locks Storee";
       const norm = normalizePhone(document.getElementById("waNumberInput").value);
+      const tiktokUser = cleanHandle(document.getElementById("tiktokInput").value, "locksstoree");
+      const instagramUser = cleanHandle(document.getElementById("instagramInput").value, "locksstoree");
+      const discordUser = String(document.getElementById("discordInput").value || "").trim() || "locksstoree";
 
       if (norm.digits.length < 10) {
         alert("Nomor WhatsApp tidak valid!");
@@ -167,14 +205,20 @@
           adminName: adminName,
           whatsappDigits: norm.digits,
           whatsappDisplay: norm.display,
+          tiktokUser: tiktokUser,
+          instagramUser: instagramUser,
+          discordUser: discordUser,
           updatedAt: serverTimestamp()
         });
 
         localStorage.setItem("locksstoree_wa_digits", norm.digits);
         localStorage.setItem("locksstoree_wa_display", norm.display);
         localStorage.setItem("locksstoree_admin_name", adminName);
+        localStorage.setItem("locksstoree_tiktok", tiktokUser);
+        localStorage.setItem("locksstoree_instagram", instagramUser);
+        localStorage.setItem("locksstoree_discord", discordUser);
 
-        msg.textContent = "Berhasil disimpan ke Firebase! Semua perangkat otomatis terupdate.";
+        msg.textContent = "Berhasil disimpan ke Firebase! WA & Sosial Media otomatis terupdate di semua perangkat.";
         msg.classList.remove("hidden");
       } catch (err) {
         console.error(err);
