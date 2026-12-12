@@ -7,17 +7,14 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-base: #F5D20B;
-      --bg-highlight: #F2EB28;
-      --bg-amber: #F5B907;
-      --bg-card: #0a1220;
-      --border-subtle: #162338;
-      --accent-emerald: #10b981;
-      --accent-sky: #0284c7;
-      --accent-gold: #facc15;
+      --gold-light: #F2EB28;
+      --gold-main: #F5D20B;
+      --gold-warm: #F5B907;
+      --dark-ink: #0B1220;
+      --brown-deep: #1A0B03;
     }
 
     * {
@@ -25,2102 +22,1009 @@
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-base);
-      color: #180c04;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--dark-ink);
+      background:
+        radial-gradient(circle at 12% 15%, rgba(255, 252, 168, 0.72) 0%, transparent 42%),
+        radial-gradient(circle at 88% 22%, rgba(245, 185, 7, 0.58) 0%, transparent 46%),
+        radial-gradient(circle at 50% 78%, rgba(242, 235, 40, 0.52) 0%, transparent 50%),
+        linear-gradient(135deg, #F2EB28 0%, #F5D20B 48%, #F5B907 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
       overflow-x: hidden;
-      margin: 0;
     }
 
-    /* Multi-tone layered yellow-gold gradient + subtle dot matrix */
-    .bg-cyber-grid {
-      background-color: #F5D20B;
-      background-image:
-        radial-gradient(rgba(44, 16, 4, 0.11) 1px, transparent 1px),
-        radial-gradient(circle at 18% 12%, rgba(242, 235, 40, 0.85) 0%, rgba(242, 235, 40, 0) 48%),
-        radial-gradient(circle at 85% 42%, rgba(245, 185, 7, 0.72) 0%, rgba(245, 185, 7, 0) 52%),
-        radial-gradient(circle at 22% 78%, rgba(242, 235, 40, 0.65) 0%, rgba(242, 235, 40, 0) 50%),
-        linear-gradient(155deg, #F2EB28 0%, #F5D20B 48%, #F5B907 100%);
-      background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-      background-attachment: scroll, fixed, fixed, fixed, fixed;
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
     }
 
-    /* Ambient glow blobs tuned for luminous yellow-gold depth */
-    .glow-emerald {
-      background: radial-gradient(circle, rgba(255, 251, 214, 0.65) 0%, rgba(242, 235, 40, 0.25) 45%, rgba(255, 255, 255, 0) 72%);
-    }
-
-    .glow-sky {
-      background: radial-gradient(circle, rgba(245, 175, 5, 0.45) 0%, rgba(254, 240, 138, 0.2) 50%, rgba(254, 240, 138, 0) 74%);
-    }
-
-    /* =========================================================
-       LIQUID GLASS DESIGN SYSTEM (iOS / macOS Liquid Glass)
-    ========================================================== */
-    .liquid-nav {
-      background: linear-gradient(180deg, rgba(10, 18, 32, 0.72) 0%, rgba(7, 13, 24, 0.64) 100%);
-      backdrop-filter: blur(24px) saturate(185%);
-      -webkit-backdrop-filter: blur(24px) saturate(185%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow:
-        0 10px 30px -10px rgba(44, 16, 4, 0.35),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
-    }
-
-    .liquid-drawer {
-      background: linear-gradient(180deg, rgba(9, 17, 30, 0.82) 0%, rgba(6, 12, 22, 0.78) 100%);
-      backdrop-filter: blur(26px) saturate(190%);
-      -webkit-backdrop-filter: blur(26px) saturate(190%);
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
-    }
-
-    /* Liquid Glass Pills & Feature Badges */
-    .pill-dark {
-      position: relative;
-      background: linear-gradient(135deg, rgba(14, 24, 42, 0.72) 0%, rgba(8, 15, 28, 0.62) 100%);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow:
-        0 10px 24px -8px rgba(44, 16, 4, 0.32),
-        inset 0 1px 1px rgba(255, 255, 255, 0.36),
-        inset 0 -1px 1px rgba(255, 255, 255, 0.08);
-      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .pill-dark:hover {
-      border-color: rgba(255, 255, 255, 0.45);
-      background: linear-gradient(135deg, rgba(18, 32, 56, 0.78) 0%, rgba(10, 19, 36, 0.68) 100%);
-      box-shadow:
-        0 14px 28px -8px rgba(44, 16, 4, 0.4),
-        inset 0 1px 1.5px rgba(255, 255, 255, 0.5),
-        inset 0 -1px 1px rgba(56, 189, 248, 0.2);
-      transform: translateY(-2px);
-    }
-
-    .btn-emerald {
-      background: linear-gradient(180deg, rgba(6, 95, 70, 0.88) 0%, rgba(6, 78, 59, 0.84) 100%);
-      backdrop-filter: blur(16px) saturate(170%);
-      -webkit-backdrop-filter: blur(16px) saturate(170%);
-      border: 1px solid rgba(110, 231, 183, 0.75);
-      box-shadow:
-        0 10px 24px -4px rgba(6, 78, 59, 0.42),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.35),
-        inset 0 -1px 1px rgba(16, 185, 129, 0.25);
-      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .btn-emerald:hover {
-      background: linear-gradient(180deg, rgba(4, 120, 87, 0.92) 0%, rgba(6, 95, 70, 0.88) 100%);
-      border-color: #a7f3d0;
-      box-shadow:
-        0 12px 28px -4px rgba(6, 78, 59, 0.55),
-        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.48);
-      transform: translateY(-2px);
-    }
-
-    .btn-emerald:active {
-      transform: translateY(0);
-    }
-
-    /* Liquid Glass Main Cards with Specular Rim, Curved Reflection & Cursor Sheen */
-    .store-card {
-      --mouse-x: 50%;
-      --mouse-y: 0%;
+    /* Liquid Glass Effect */
+    .liquid-glass {
       position: relative;
       background: linear-gradient(
-        145deg,
-        rgba(16, 28, 48, 0.74) 0%,
-        rgba(9, 17, 32, 0.65) 55%,
-        rgba(12, 22, 40, 0.72) 100%
+        135deg,
+        rgba(11, 18, 32, 0.86) 0%,
+        rgba(17, 26, 46, 0.78) 55%,
+        rgba(11, 18, 32, 0.88) 100%
       );
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       box-shadow:
-        0 20px 44px -12px rgba(44, 16, 4, 0.38),
-        0 4px 16px -2px rgba(0, 0, 0, 0.22),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.38),
-        inset 1px 0 1px rgba(255, 255, 255, 0.16),
-        inset 0 -1.5px 2px rgba(56, 189, 248, 0.14);
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        0 18px 42px -12px rgba(26, 11, 3, 0.36),
+        inset 0 1px 1px rgba(255, 255, 255, 0.34),
+        inset 0 -1px 1px rgba(245, 210, 11, 0.14);
+      overflow: hidden;
     }
 
-    /* Curved liquid glass top highlight reflection */
-    .store-card::before {
-      content: '';
+    .liquid-glass::before {
+      content: "";
       position: absolute;
       inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      background: linear-gradient(
-        165deg,
-        rgba(255, 255, 255, 0.16) 0%,
-        rgba(255, 255, 255, 0.04) 28%,
-        rgba(255, 255, 255, 0) 56%
-      );
-      z-index: 1;
-    }
-
-    /* Interactive cursor/touch specular sheen */
-    .store-card::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      opacity: 0;
       background: radial-gradient(
-        340px circle at var(--mouse-x) var(--mouse-y),
-        rgba(255, 255, 255, 0.2),
-        rgba(125, 211, 252, 0.08) 40%,
-        transparent 72%
+        520px circle at var(--mx, 20%) var(--my, 15%),
+        rgba(255, 255, 255, 0.14),
+        transparent 55%
       );
-      transition: opacity 0.3s ease;
-      z-index: 1;
-    }
-
-    .store-card:hover::after,
-    .store-card:active::after {
-      opacity: 1;
-    }
-
-    .store-card > * {
-      position: relative;
-      z-index: 2;
-    }
-
-    .store-card:hover {
-      border-color: rgba(255, 255, 255, 0.45);
-      box-shadow:
-        0 24px 50px -10px rgba(44, 16, 4, 0.46),
-        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.52),
-        inset 1px 0 1px rgba(255, 255, 255, 0.24),
-        inset 0 -1.5px 2px rgba(56, 189, 248, 0.24);
-      transform: translateY(-3px);
-    }
-
-    /* Inner Liquid Glass Sub-Panels */
-    .liquid-subpanel {
-      background: rgba(6, 13, 25, 0.56);
-      backdrop-filter: blur(14px) saturate(160%);
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
-    }
-
-    /* Hamburger button glow */
-    .menu-toggle-box {
-      background: rgba(11, 20, 35, 0.72);
-      backdrop-filter: blur(16px) saturate(170%);
-      -webkit-backdrop-filter: blur(16px) saturate(170%);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-      transition: all 0.2s ease;
-    }
-
-    .menu-toggle-box:hover {
-      border-color: rgba(255, 255, 255, 0.5);
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.32);
-    }
-
-    /* Mobile Drawer Animation */
-    #mobile-menu {
-      max-height: 0;
-      opacity: 0;
-      overflow: hidden;
-      transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
-    }
-
-    #mobile-menu.open {
-      max-height: 400px;
-      opacity: 1;
-    }
-
-    /* FAQ Accordion Animation */
-    .faq-content {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.3s ease, opacity 0.25s ease;
-      opacity: 0;
-    }
-
-    .faq-item.active .faq-content {
-      max-height: 220px;
-      opacity: 1;
-    }
-
-    .faq-item.active .faq-chevron {
-      transform: rotate(180deg);
-    }
-
-    /* Subtle pulse for status dot */
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.55; transform: scale(0.88); }
-    }
-
-    .dot-pulse {
-      animation: pulseDot 2s infinite ease-in-out;
-    }
-
-    /* Slow floating animation for background Locks.Storee watermark */
-    @keyframes floatWatermark {
-      0%, 100% { transform: translate(-50%, -50%) rotate(-5deg) scale(1); }
-      50% { transform: translate(-50%, -52.5%) rotate(-3.5deg) scale(1.02); }
-    }
-
-    .watermark-float {
-      animation: floatWatermark 9s ease-in-out infinite;
-    }
-
-    /* =========================================================
-       FULL-SCREEN ANIMATED INTRO SPLASH SCREEN (#introOverlay)
-    ========================================================== */
-    #introOverlay {
-      background-color: #F5D20B;
-      background-image:
-        linear-gradient(rgba(44, 16, 4, 0.065) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(44, 16, 4, 0.065) 1px, transparent 1px),
-        radial-gradient(circle at 50% 42%, rgba(255, 251, 214, 0.88) 0%, rgba(242, 235, 40, 0.45) 42%, rgba(245, 185, 7, 0) 76%),
-        linear-gradient(155deg, #F2EB28 0%, #F5D20B 50%, #F5B907 100%);
-      background-size: 38px 38px, 38px 38px, 100% 100%, 100% 100%;
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s ease;
-    }
-
-    #introOverlay.intro-hidden {
-      opacity: 0;
-      transform: scale(1.04);
-      visibility: hidden;
       pointer-events: none;
+      transition: opacity 0.3s ease;
     }
 
-    .intro-stage {
-      position: absolute;
+    .liquid-glass-light {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.44) 0%,
+        rgba(255, 255, 255, 0.22) 100%
+      );
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow:
+        0 10px 28px -8px rgba(26, 11, 3, 0.22),
+        inset 0 1px 1px rgba(255, 255, 255, 0.75);
+    }
+
+    /* Floating Background Watermark */
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(-50%, -50%) translateY(0px) rotate(-3deg); }
+      50% { transform: translate(-50%, -50%) translateY(-16px) rotate(-1deg); }
+    }
+
+    .bg-watermark-logo {
+      position: fixed;
+      top: 52%;
+      left: 50%;
+      width: min(560px, 86vw);
+      opacity: 0.14;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatSlow 8s ease-in-out infinite;
+      filter: drop-shadow(0 16px 30px rgba(26, 11, 3, 0.18));
+    }
+
+    /* Intro Splash Overlay */
+    #introOverlay {
+      position: fixed;
       inset: 0;
+      z-index: 9999;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 1.5rem;
-      text-align: center;
-      opacity: 0;
-      transform: translateY(22px) scale(0.97);
-      filter: blur(6px);
-      pointer-events: none;
-      transition:
-        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 252, 168, 0.85) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(245, 185, 7, 0.75) 0%, transparent 50%),
+        linear-gradient(135deg, #F2EB28 0%, #F5D20B 50%, #F5B907 100%);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s;
     }
 
-    .intro-stage.stage-active {
+    #introOverlay.intro-hidden {
+      opacity: 0;
+      transform: scale(1.03);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-slide {
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .intro-slide.slide-hidden {
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .intro-slide.slide-active {
       opacity: 1;
       transform: translateY(0) scale(1);
-      filter: blur(0);
-      pointer-events: auto;
-    }
-
-    .intro-stage.stage-exit {
-      opacity: 0;
-      transform: translateY(-20px) scale(1.02);
-      filter: blur(6px);
-      pointer-events: none;
-    }
-
-    /* High-contrast gradient text tuned for yellow-gold background */
-    .intro-gradient-accent {
-      background: linear-gradient(95deg, #0284c7 0%, #0369a1 45%, #047857 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 4px 14px rgba(3, 105, 161, 0.22));
-    }
-
-    /* Liquid Glass Skip Intro Button */
-    .btn-liquid-skip {
       position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, rgba(14, 24, 42, 0.78) 0%, rgba(8, 15, 28, 0.68) 100%);
-      backdrop-filter: blur(22px) saturate(185%);
-      -webkit-backdrop-filter: blur(22px) saturate(185%);
-      border: 1.5px solid rgba(255, 255, 255, 0.38);
-      box-shadow:
-        0 14px 32px -8px rgba(44, 16, 4, 0.42),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
-        inset 0 -1px 1px rgba(56, 189, 248, 0.22);
-      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .btn-liquid-skip::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -120%;
-      width: 85%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-      transform: skewX(-22deg);
-      transition: left 0.65s ease;
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.65; }
     }
-
-    .btn-liquid-skip:hover {
-      border-color: rgba(255, 255, 255, 0.68);
-      transform: translateY(-2px);
-      box-shadow:
-        0 18px 36px -8px rgba(44, 16, 4, 0.5),
-        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.6);
-    }
-
-    .btn-liquid-skip:hover::after {
-      left: 145%;
+    .pulse-dot {
+      animation: pulseDot 1.8s infinite;
     }
   </style>
 </head>
-<body class="bg-cyber-grid min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200 overflow-hidden">
+<body class="antialiased selection:bg-[#0B1220] selection:text-[#F5D20B]">
 
   <!-- =========================================================
-       FULL-SCREEN 2-STAGE INTRO SPLASH SCREEN (#introOverlay)
+       INTRO SPLASH SCREEN
   ========================================================== -->
-  <div
-    id="introOverlay"
-    class="fixed inset-0 z-[9999] flex flex-col justify-between overflow-hidden select-none"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Intro Selamat Datang LOCKS STOREE"
-  >
-    <!-- Floating Translucent Watermark Logo 'Locks. Storee' in Intro Background -->
-    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      <div class="watermark-float absolute top-1/2 left-1/2 w-[330px] sm:w-[490px] lg:w-[620px] opacity-[0.15]">
-        <svg viewBox="0 0 360 220" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="introWatermarkGold" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#fef9c3" />
-              <stop offset="48%" stop-color="#fde047" />
-              <stop offset="100%" stop-color="#f59e0b" />
-            </linearGradient>
-          </defs>
-          <!-- Pixel-Art Diamond Lock -->
-          <g transform="translate(218, 22) rotate(11) scale(2.15)">
-            <rect x="6" y="0" width="18" height="3" fill="#38bdf8" />
-            <rect x="3" y="3" width="24" height="3" fill="#7dd3fc" />
-            <rect x="3" y="6" width="6" height="8" fill="#7dd3fc" />
-            <rect x="21" y="6" width="6" height="8" fill="#7dd3fc" />
-            <rect x="9" y="3" width="12" height="3" fill="#bae6fd" />
-            <rect x="9" y="6" width="12" height="4" fill="#0284c7" />
-            <rect x="9" y="10" width="12" height="3" fill="#facc15" />
-            <rect x="0" y="13" width="30" height="22" rx="2" fill="#38bdf8" />
-            <rect x="3" y="15" width="24" height="18" fill="#f0f9ff" />
-            <rect x="3" y="15" width="24" height="3" fill="#bae6fd" />
-            <rect x="23" y="15" width="4" height="18" fill="#bae6fd" />
-            <rect x="13" y="19" width="4" height="2" fill="#06b6d4" />
-            <rect x="11" y="21" width="8" height="4" fill="#22d3ee" />
-            <rect x="13" y="22" width="4" height="2" fill="#ffffff" />
-            <rect x="13" y="25" width="4" height="2" fill="#06b6d4" />
-            <rect x="14" y="27" width="2" height="4" fill="#0891b2" />
-          </g>
-          <!-- 3D Wordmark -->
-          <g transform="rotate(-3.5 180 120)">
-            <text x="48" y="96" font-family="'Fredoka', sans-serif" font-weight="700" font-size="56" stroke="#3b1706" stroke-width="15" stroke-linejoin="round" fill="#3b1706">Locks.</text>
-            <text x="48" y="96" font-family="'Fredoka', sans-serif" font-weight="700" font-size="56" fill="url(#introWatermarkGold)">Locks.</text>
-            <text x="34" y="164" font-family="'Fredoka', sans-serif" font-weight="700" font-size="72" stroke="#2c1004" stroke-width="21" stroke-linejoin="round" fill="#2c1004">Storee</text>
-            <text x="34" y="159" font-family="'Fredoka', sans-serif" font-weight="700" font-size="72" stroke="#4a1d08" stroke-width="17" stroke-linejoin="round" fill="#4a1d08">Storee</text>
-            <text x="34" y="159" font-family="'Fredoka', sans-serif" font-weight="700" font-size="72" fill="url(#introWatermarkGold)">Storee</text>
-          </g>
-        </svg>
-      </div>
+  <div id="introOverlay" role="dialog" aria-label="Selamat Datang di Locks Storee">
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-15">
+      <svg viewBox="0 0 360 220" class="w-[min(520px,88vw)]" aria-hidden="true">
+        <g transform="translate(205,14) scale(1.15)">
+          <rect x="18" y="6" width="44" height="8" rx="2" fill="#E0F7FA" stroke="#00838F" stroke-width="3"/>
+          <rect x="12" y="14" width="10" height="22" fill="#B2EBF2" stroke="#00838F" stroke-width="3"/>
+          <rect x="58" y="14" width="10" height="22" fill="#B2EBF2" stroke="#00838F" stroke-width="3"/>
+          <rect x="6" y="34" width="68" height="52" rx="8" fill="#E0F7FA" stroke="#00838F" stroke-width="3.5"/>
+          <rect x="14" y="42" width="52" height="36" rx="4" fill="#FFFFFF"/>
+          <rect x="34" y="52" width="12" height="12" rx="2" fill="#26C6DA"/>
+          <rect x="37" y="62" width="6" height="9" fill="#00838F"/>
+        </g>
+        <text x="34" y="102" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="52" fill="#3E1A04" stroke="#3E1A04" stroke-width="11" stroke-linejoin="round">Locks.</text>
+        <text x="34" y="98" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="52" fill="#FFE600">Locks.</text>
+        <text x="24" y="168" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="76" fill="#3E1A04" stroke="#3E1A04" stroke-width="14" stroke-linejoin="round">Storee</text>
+        <text x="24" y="162" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="76" fill="#FFE600">Storee</text>
+      </svg>
     </div>
 
-    <!-- Center Typography Stages Container -->
-    <div class="relative flex-1 w-full max-w-5xl mx-auto px-4 sm:px-8">
-
-      <!-- STAGE 1: MAU JUAL ATAU BELI DIAMOND LOCK? -->
-      <div id="intro-stage-1" class="intro-stage stage-active">
-        <!-- Flanking Eyebrow -->
-        <div class="flex items-center justify-center gap-3 sm:gap-4 mb-4 sm:mb-5">
-          <span class="w-7 sm:w-11 h-[2px] rounded-full bg-[#0369a1]/70"></span>
-          <span class="text-[11px] sm:text-xs font-extrabold tracking-[0.26em] text-[#1a0b03]/85 uppercase">
-            TOKO DL TERPERCAYA
-          </span>
-          <span class="w-7 sm:w-11 h-[2px] rounded-full bg-[#0369a1]/70"></span>
+    <div class="relative z-10 max-w-3xl w-full text-center flex flex-col items-center justify-center min-h-[320px]">
+      <!-- SLIDE 1 -->
+      <div id="introSlide1" class="intro-slide slide-active w-full px-2">
+        <div class="inline-flex items-center gap-3 text-xs sm:text-sm font-extrabold tracking-[0.22em] uppercase text-[#1A0B03]/80 mb-5">
+          <span class="w-8 h-[2px] bg-[#1A0B03]/50 rounded-full"></span>
+          <span>TOKO DL TERPERCAYA</span>
+          <span class="w-8 h-[2px] bg-[#1A0B03]/50 rounded-full"></span>
         </div>
 
-        <!-- Oversized Bold Two-Line Headline -->
-        <h2 class="font-black tracking-tight uppercase leading-[1.03] text-[34px] sm:text-6xl md:text-7xl lg:text-[78px]">
-          <span class="block text-[#1a0b03] drop-shadow-[0_2px_0_rgba(255,255,255,0.45)]">
-            MAU JUAL ATAU BELI
-          </span>
-          <span class="block mt-1 sm:mt-1.5 intro-gradient-accent">
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl leading-[1.08] tracking-tight text-[#1A0B03] uppercase mb-5">
+          MAU JUAL ATAU BELI<br />
+          <span class="inline-block mt-1 px-4 py-1 rounded-2xl bg-[#0B1220] text-[#F5D20B] shadow-xl">
             DIAMOND LOCK?
           </span>
-        </h2>
+        </h1>
 
-        <!-- Wide-Tracked Subtitle -->
-        <p class="mt-5 sm:mt-6 text-xs sm:text-base md:text-lg font-extrabold tracking-[0.22em] sm:tracking-[0.28em] text-[#1a0b03]/90 uppercase">
-          SELAMAT DATANG DI
-          <span class="inline-block px-2.5 py-0.5 rounded-lg bg-[#0b1626] text-[#F5D20B] tracking-[0.18em] shadow-sm">
-            LOCKS STOREE
-          </span>
+        <p class="font-display font-extrabold text-sm sm:text-lg tracking-[0.18em] uppercase text-[#1A0B03]">
+          SELAMAT DATANG DI LOCKS STOREE
         </p>
       </div>
 
-      <!-- STAGE 2: CARI TOKO DL TERBAIK? -->
-      <div id="intro-stage-2" class="intro-stage">
-        <!-- Flanking Eyebrow -->
-        <div class="flex items-center justify-center gap-3 sm:gap-4 mb-4 sm:mb-5">
-          <span class="w-6 sm:w-10 h-[2px] rounded-full bg-[#0369a1]/70"></span>
-          <span class="text-[10px] sm:text-xs font-extrabold tracking-[0.22em] sm:tracking-[0.26em] text-[#1a0b03]/85 uppercase">
-            TRANSAKSI CEPAT, AMAN &amp; TERPERCAYA
-          </span>
-          <span class="w-6 sm:w-10 h-[2px] rounded-full bg-[#0369a1]/70"></span>
+      <!-- SLIDE 2 -->
+      <div id="introSlide2" class="intro-slide slide-hidden w-full px-2">
+        <div class="inline-flex items-center gap-3 text-xs sm:text-sm font-extrabold tracking-[0.2em] uppercase text-[#1A0B03]/80 mb-5">
+          <span class="w-8 h-[2px] bg-[#1A0B03]/50 rounded-full"></span>
+          <span>TRANSAKSI CEPAT, AMAN &amp; TERPERCAYA</span>
+          <span class="w-8 h-[2px] bg-[#1A0B03]/50 rounded-full"></span>
         </div>
 
-        <!-- Oversized Bold Two-Line Headline -->
-        <h2 class="font-black tracking-tight uppercase leading-[1.03] text-[36px] sm:text-6xl md:text-7xl lg:text-[80px]">
-          <span class="block text-[#1a0b03] drop-shadow-[0_2px_0_rgba(255,255,255,0.45)]">
-            CARI TOKO DL
-          </span>
-          <span class="block mt-1 sm:mt-1.5 intro-gradient-accent">
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl leading-[1.08] tracking-tight text-[#1A0B03] uppercase mb-5">
+          CARI TOKO DL<br />
+          <span class="inline-block mt-1 px-4 py-1 rounded-2xl bg-[#0B1220] text-[#38BDF8] shadow-xl">
             TERBAIK?
           </span>
         </h2>
 
-        <!-- Wide-Tracked Subtitle -->
-        <p class="mt-5 sm:mt-6 text-xs sm:text-base md:text-lg font-extrabold tracking-[0.22em] sm:tracking-[0.28em] text-[#1a0b03]/90 uppercase">
-          INI DIA
-          <span class="inline-block px-2.5 py-0.5 rounded-lg bg-[#0b1626] text-[#F5D20B] tracking-[0.18em] shadow-sm">
-            LOCKS STOREE
-          </span>
+        <p class="font-display font-extrabold text-base sm:text-xl tracking-[0.16em] uppercase text-[#1A0B03] mb-2">
+          INI DIA LOCKS STOREE
         </p>
-
-        <!-- Secondary Micro-Tagline -->
-        <p class="mt-3 text-[10px] sm:text-xs font-bold tracking-[0.3em] text-[#2c1608]/75 uppercase">
-          CEPAT &nbsp;•&nbsp; TERPERCAYA &nbsp;•&nbsp; 24/7
+        <p class="text-xs sm:text-sm font-bold tracking-[0.25em] uppercase text-[#1A0B03]/75">
+          CEPAT • TERPERCAYA • 24/7
         </p>
       </div>
-
     </div>
 
-    <!-- Bottom Persistent Intro Footer Bar -->
-    <div class="relative z-10 pb-8 sm:pb-11 px-4 flex flex-col items-center gap-4">
-      <!-- Domain + Animated Progress Line + Selamat Datang -->
-      <div class="flex items-center justify-center gap-3 sm:gap-4 text-[10px] sm:text-xs font-extrabold tracking-[0.24em] text-[#1a0b03]/80 uppercase">
+    <div class="relative z-10 mt-10 flex flex-col items-center gap-4 w-full max-w-md">
+      <div class="flex items-center justify-center gap-3 w-full text-[11px] sm:text-xs font-extrabold tracking-[0.2em] text-[#1A0B03]/85">
         <span>LOCKSSTOREE.COM</span>
-        <div class="w-16 sm:w-24 h-[3px] rounded-full bg-[#1a0b03]/20 overflow-hidden">
-          <div
-            id="intro-progress-fill"
-            class="h-full w-0 bg-gradient-to-r from-[#0369a1] to-[#059669] rounded-full transition-all duration-100 ease-linear"
-          ></div>
+        <div class="w-24 sm:w-32 h-1.5 bg-[#1A0B03]/20 rounded-full overflow-hidden">
+          <div id="introProgressBar" class="h-full bg-[#0B1220] rounded-full transition-all duration-100" style="width: 0%;"></div>
         </div>
         <span>SELAMAT DATANG</span>
       </div>
 
-      <!-- Liquid Glass Skip Intro Button -->
       <button
         type="button"
         onclick="skipIntro()"
-        class="btn-liquid-skip rounded-xl px-6 py-3 text-[11px] sm:text-xs font-extrabold tracking-[0.2em] text-white uppercase inline-flex items-center gap-2.5 cursor-pointer"
+        class="liquid-glass px-6 py-3 rounded-xl text-xs sm:text-sm font-extrabold tracking-[0.16em] uppercase text-white hover:scale-105 active:scale-95 transition-all cursor-pointer"
       >
-        <span>LEWATI INTRO</span>
-        <span class="text-sky-300 text-sm">→</span>
+        LEWATI INTRO →
       </button>
     </div>
   </div>
 
-  <!-- Ambient Background Radial Lights + Locks.Storee Watermark & Diagonal Logo Pattern -->
-  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
-    <div class="glow-sky w-[480px] h-[480px] rounded-full absolute -top-24 left-1/2 -translate-x-1/2 opacity-75"></div>
-    <div class="glow-emerald w-[440px] h-[440px] rounded-full absolute top-[35%] -right-28 opacity-80"></div>
-    <div class="glow-sky w-[420px] h-[420px] rounded-full absolute bottom-[10%] -left-24 opacity-65"></div>
-
-    <!-- Subtle Repeating Diagonal Locks.Storee Pattern -->
-    <svg class="w-full h-full opacity-[0.075]" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <pattern id="locksStoreeBgPattern" width="290" height="190" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
-          <!-- Mini Pixel Diamond Lock Emblem -->
-          <g transform="translate(182, 34) rotate(10) scale(0.85)">
-            <rect x="6" y="0" width="18" height="3" fill="#2c1004" />
-            <rect x="3" y="3" width="24" height="3" fill="#2c1004" />
-            <rect x="3" y="6" width="6" height="8" fill="#2c1004" />
-            <rect x="21" y="6" width="6" height="8" fill="#2c1004" />
-            <rect x="0" y="13" width="30" height="22" rx="2" fill="#2c1004" />
-            <rect x="4" y="16" width="22" height="16" fill="#F5D20B" />
-            <rect x="11" y="21" width="8" height="5" fill="#2c1004" />
-          </g>
-          <text x="26" y="66" font-family="'Fredoka', sans-serif" font-weight="700" font-size="25" fill="#2c1004">Locks.</text>
-          <text x="20" y="96" font-family="'Fredoka', sans-serif" font-weight="700" font-size="31" fill="#2c1004">Storee</text>
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#locksStoreeBgPattern)" />
+  <!-- =========================================================
+       BACKGROUND FLOATING LOGO WATERMARK
+  ========================================================== -->
+  <div class="bg-watermark-logo" aria-hidden="true">
+    <svg viewBox="0 0 360 220" class="w-full h-auto">
+      <g transform="translate(205,14) scale(1.15)">
+        <rect x="18" y="6" width="44" height="8" rx="2" fill="#E0F7FA" stroke="#00838F" stroke-width="3"/>
+        <rect x="12" y="14" width="10" height="22" fill="#B2EBF2" stroke="#00838F" stroke-width="3"/>
+        <rect x="58" y="14" width="10" height="22" fill="#B2EBF2" stroke="#00838F" stroke-width="3"/>
+        <rect x="6" y="34" width="68" height="52" rx="8" fill="#E0F7FA" stroke="#00838F" stroke-width="3.5"/>
+        <rect x="14" y="42" width="52" height="36" rx="4" fill="#FFFFFF"/>
+        <rect x="34" y="52" width="12" height="12" rx="2" fill="#26C6DA"/>
+        <rect x="37" y="62" width="6" height="9" fill="#00838F"/>
+      </g>
+      <text x="34" y="102" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="52" fill="#3E1A04" stroke="#3E1A04" stroke-width="11" stroke-linejoin="round">Locks.</text>
+      <text x="34" y="98" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="52" fill="#FFE600">Locks.</text>
+      <text x="24" y="168" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="76" fill="#3E1A04" stroke="#3E1A04" stroke-width="14" stroke-linejoin="round">Storee</text>
+      <text x="24" y="162" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="76" fill="#FFE600">Storee</text>
     </svg>
-
-    <!-- Large Centered Floating Locks.Storee Emblem Watermark -->
-    <div class="watermark-float absolute top-1/2 left-1/2 w-[340px] sm:w-[500px] lg:w-[640px] opacity-[0.17] select-none">
-      <svg viewBox="0 0 360 220" class="w-full h-auto drop-shadow-[0_12px_28px_rgba(44,16,4,0.25)]" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="bgWatermarkGold" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#fef9c3" />
-            <stop offset="48%" stop-color="#fde047" />
-            <stop offset="100%" stop-color="#f59e0b" />
-          </linearGradient>
-        </defs>
-
-        <!-- Pixel-Art Diamond Lock on Top Right -->
-        <g transform="translate(218, 22) rotate(11) scale(2.15)">
-          <rect x="6" y="0" width="18" height="3" fill="#38bdf8" />
-          <rect x="3" y="3" width="24" height="3" fill="#7dd3fc" />
-          <rect x="3" y="6" width="6" height="8" fill="#7dd3fc" />
-          <rect x="21" y="6" width="6" height="8" fill="#7dd3fc" />
-          <rect x="9" y="3" width="12" height="3" fill="#bae6fd" />
-          <rect x="9" y="6" width="12" height="4" fill="#0284c7" />
-          <rect x="9" y="10" width="12" height="3" fill="#facc15" />
-
-          <rect x="0" y="13" width="30" height="22" rx="2" fill="#38bdf8" />
-          <rect x="3" y="15" width="24" height="18" fill="#f0f9ff" />
-          <rect x="3" y="15" width="24" height="3" fill="#bae6fd" />
-          <rect x="23" y="15" width="4" height="18" fill="#bae6fd" />
-
-          <rect x="13" y="19" width="4" height="2" fill="#06b6d4" />
-          <rect x="11" y="21" width="8" height="4" fill="#22d3ee" />
-          <rect x="13" y="22" width="4" height="2" fill="#ffffff" />
-          <rect x="13" y="25" width="4" height="2" fill="#06b6d4" />
-          <rect x="14" y="27" width="2" height="4" fill="#0891b2" />
-        </g>
-
-        <!-- 3D Brown Extruded Wordmark 'Locks. Storee' -->
-        <g transform="rotate(-3.5 180 120)">
-          <text x="48" y="96"
-                font-family="'Fredoka', 'Arial Rounded MT Bold', sans-serif"
-                font-weight="700"
-                font-size="56"
-                letter-spacing="-1"
-                stroke="#3b1706"
-                stroke-width="15"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                fill="#3b1706">Locks.</text>
-          <text x="48" y="96"
-                font-family="'Fredoka', 'Arial Rounded MT Bold', sans-serif"
-                font-weight="700"
-                font-size="56"
-                letter-spacing="-1"
-                fill="url(#bgWatermarkGold)">Locks.</text>
-
-          <text x="34" y="164"
-                font-family="'Fredoka', 'Arial Rounded MT Bold', sans-serif"
-                font-weight="700"
-                font-size="72"
-                letter-spacing="-1"
-                stroke="#2c1004"
-                stroke-width="21"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                fill="#2c1004">Storee</text>
-          <text x="34" y="159"
-                font-family="'Fredoka', 'Arial Rounded MT Bold', sans-serif"
-                font-weight="700"
-                font-size="72"
-                letter-spacing="-1"
-                stroke="#4a1d08"
-                stroke-width="17"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                fill="#4a1d08">Storee</text>
-          <text x="34" y="159"
-                font-family="'Fredoka', 'Arial Rounded MT Bold', sans-serif"
-                font-weight="700"
-                font-size="72"
-                letter-spacing="-1"
-                fill="url(#bgWatermarkGold)">Storee</text>
-        </g>
-      </svg>
-    </div>
   </div>
 
   <!-- =========================================================
-       STICKY NAVBAR (Liquid Glass Mobile Drawer + Full Desktop Nav)
+       NAVBAR (LIQUID GLASS)
   ========================================================== -->
-  <header class="sticky top-0 z-50 liquid-nav">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[74px] flex items-center justify-between gap-3">
-
-      <!-- Brand Logo + Wordmark -->
-      <a href="#" class="flex items-center gap-2.5 sm:gap-3 group shrink-0" aria-label="LOCKS STOREE Home">
-        <!-- Custom SVG Logo replicating Locks Storee -->
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full p-[1.5px] bg-gradient-to-tr from-sky-400/60 via-amber-300/70 to-emerald-400/50 shadow-[0_0_16px_rgba(250,204,21,0.28)] group-hover:scale-105 transition-transform">
-          <svg viewBox="0 0 120 120" class="w-full h-full rounded-full overflow-hidden" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="textGoldFill" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#fef9c3" />
-                <stop offset="45%" stop-color="#fde047" />
-                <stop offset="100%" stop-color="#f59e0b" />
-              </linearGradient>
-              <filter id="logoShadow" x="-15%" y="-15%" width="130%" height="135%">
-                <feDropShadow dx="0" dy="3.5" stdDeviation="2" flood-color="#291205" flood-opacity="0.7" />
-              </filter>
-            </defs>
-
-            <!-- Base yellow circle matching Area #2 (#F5D20B) -->
-            <circle cx="60" cy="60" r="60" fill="#F5D20B" />
-
-            <!-- Pixel-Art Diamond Lock -->
-            <g transform="translate(69, 25) rotate(11)">
-              <rect x="6" y="0" width="18" height="3" fill="#38bdf8" />
-              <rect x="3" y="3" width="24" height="3" fill="#7dd3fc" />
-              <rect x="3" y="6" width="6" height="8" fill="#7dd3fc" />
-              <rect x="21" y="6" width="6" height="8" fill="#7dd3fc" />
-              <rect x="9" y="3" width="12" height="3" fill="#bae6fd" />
-              <rect x="9" y="6" width="12" height="4" fill="#0284c7" />
-              <rect x="9" y="10" width="12" height="3" fill="#facc15" />
-
-              <rect x="0" y="13" width="30" height="22" rx="2" fill="#38bdf8" />
-              <rect x="3" y="15" width="24" height="18" fill="#f0f9ff" />
-              <rect x="3" y="15" width="24" height="3" fill="#bae6fd" />
-              <rect x="23" y="15" width="4" height="18" fill="#bae6fd" />
-
-              <rect x="13" y="19" width="4" height="2" fill="#06b6d4" />
-              <rect x="11" y="21" width="8" height="4" fill="#22d3ee" />
-              <rect x="13" y="22" width="4" height="2" fill="#ffffff" />
-              <rect x="13" y="25" width="4" height="2" fill="#06b6d4" />
-              <rect x="14" y="27" width="2" height="4" fill="#0891b2" />
+  <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3">
+    <nav class="liquid-glass max-w-6xl mx-auto rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-full bg-[#F5D20B] border-2 border-[#3E1A04] shadow-md flex items-center justify-center overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
+          <svg viewBox="0 0 120 120" class="w-10 h-10">
+            <g transform="translate(66,10) scale(0.45)">
+              <rect x="18" y="6" width="44" height="8" rx="2" fill="#E0F7FA" stroke="#00838F" stroke-width="4"/>
+              <rect x="12" y="14" width="10" height="22" fill="#B2EBF2" stroke="#00838F" stroke-width="4"/>
+              <rect x="58" y="14" width="10" height="22" fill="#B2EBF2" stroke="#00838F" stroke-width="4"/>
+              <rect x="6" y="34" width="68" height="52" rx="8" fill="#E0F7FA" stroke="#00838F" stroke-width="4"/>
+              <rect x="34" y="52" width="12" height="12" rx="2" fill="#26C6DA"/>
             </g>
-
-            <!-- 3D Brown Extruded Wordmark Group -->
-            <g filter="url(#logoShadow)" transform="rotate(-3.5 60 64)">
-              <text x="16" y="54"
-                    font-family="'Fredoka', 'Arial Rounded MT Bold', sans-serif"
-                    font-weight="700"
-                    font-size="25.5"
-                    letter-spacing="-0.5"
-                    stroke="#3b1706"
-                    stroke-width="7.5"
-                    stroke-linejoin="round"
-                    stroke-linecap="round"
-                    fill="#3b1706">Locks</text>
-              <text x="16" y="54"
-                    font-family="'Fredoka', 'Arial Rounded MT Bold', sans-serif"
-                    font-weight="700"
-                    font-size="25.5"
-                    letter-spacing="-0.5"
-                    fill="url(#textGoldFill)">Locks</text>
-
-              <text x="10" y="84"
-                    font-family="'Fredoka', 'Arial Rounded MT Bold', sans-serif"
-                    font-weight="700"
-                    font-size="31"
-                    letter-spacing="-0.5"
-                    stroke="#2c1004"
-                    stroke-width="10.5"
-                    stroke-linejoin="round"
-                    stroke-linecap="round"
-                    fill="#2c1004">Storee</text>
-              <text x="10" y="81.5"
-                    font-family="'Fredoka', 'Arial Rounded MT Bold', sans-serif"
-                    font-weight="700"
-                    font-size="31"
-                    letter-spacing="-0.5"
-                    stroke="#4a1d08"
-                    stroke-width="8.5"
-                    stroke-linejoin="round"
-                    stroke-linecap="round"
-                    fill="#4a1d08">Storee</text>
-              <text x="10" y="81.5"
-                    font-family="'Fredoka', 'Arial Rounded MT Bold', sans-serif"
-                    font-weight="700"
-                    font-size="31"
-                    letter-spacing="-0.5"
-                    fill="url(#textGoldFill)">Storee</text>
-            </g>
+            <text x="12" y="56" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="22" fill="#3E1A04" stroke="#3E1A04" stroke-width="5" stroke-linejoin="round">Locks.</text>
+            <text x="12" y="54" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="22" fill="#FFE600">Locks.</text>
+            <text x="8" y="88" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="30" fill="#3E1A04" stroke="#3E1A04" stroke-width="6" stroke-linejoin="round">Storee</text>
+            <text x="8" y="85" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="30" fill="#FFE600">Storee</text>
           </svg>
         </div>
-
-        <span class="font-extrabold text-[15px] sm:text-base tracking-wider text-white uppercase">
-          LOCKS <span class="text-sky-400">STOREE</span>
-        </span>
+        <div>
+          <span class="font-display font-extrabold text-base sm:text-lg tracking-wide text-white block leading-none">
+            LOCKS STOREE
+          </span>
+          <span class="text-[10px] font-semibold tracking-widest text-[#F5D20B] uppercase">
+            Growtopia Store
+          </span>
+        </div>
       </a>
 
-      <!-- Desktop Inline Navigation -->
-      <nav class="hidden lg:flex items-center gap-6 text-xs font-semibold tracking-wider text-slate-300 uppercase">
-        <a href="#service" class="hover:text-sky-400 transition-colors">Layanan</a>
-        <a href="#kalkulator" class="hover:text-sky-400 transition-colors">Kalkulator</a>
-        <a href="#cara-order" class="hover:text-sky-400 transition-colors">Cara Order</a>
-        <a href="#why-us" class="hover:text-sky-400 transition-colors">Keunggulan</a>
-        <a href="#faq" class="hover:text-sky-400 transition-colors">FAQ</a>
-        <a href="#contact" class="hover:text-sky-400 transition-colors">Kontak</a>
-      </nav>
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-6 text-xs font-bold tracking-wider uppercase text-slate-200">
+        <a href="#layanan" class="hover:text-[#F5D20B] transition-colors">Layanan</a>
+        <a href="#kalkulator" class="hover:text-[#F5D20B] transition-colors">Kalkulator</a>
+        <a href="#cara-order" class="hover:text-[#F5D20B] transition-colors">Cara Order</a>
+        <a href="#keunggulan" class="hover:text-[#F5D20B] transition-colors">Keunggulan</a>
+        <a href="#kontak" class="hover:text-[#F5D20B] transition-colors">Kontak</a>
+      </div>
 
-      <!-- Right Controls: Hamburger Toggle + Chat Sekarang Pill -->
-      <div class="flex items-center gap-2.5 sm:gap-3">
-        <!-- Glowing Hamburger Button (Mobile & Tablet) -->
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2.5">
         <button
-          id="menu-toggle"
           type="button"
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-          aria-label="Buka menu navigasi"
-          class="lg:hidden menu-toggle-box w-9 h-9 rounded-lg flex flex-col items-center justify-center gap-[4px] cursor-pointer"
+          onclick="openOrderModal('Umum')"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-[#071318] font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/25 transition-all cursor-pointer"
         >
-          <span id="bar-1" class="w-4 h-[1.8px] bg-slate-100 rounded-full transition-transform duration-200"></span>
-          <span id="bar-2" class="w-4 h-[1.8px] bg-slate-100 rounded-full transition-opacity duration-200"></span>
-          <span id="bar-3" class="w-4 h-[1.8px] bg-slate-100 rounded-full transition-transform duration-200"></span>
+          <span class="w-2 h-2 rounded-full bg-[#071318] pulse-dot"></span>
+          <span>Chat Sekarang</span>
+          <span>→</span>
         </button>
 
-        <!-- Chat Sekarang CTA Pill -->
+        <!-- Mobile Menu Toggle -->
         <button
           type="button"
-          onclick="openWhatsAppModal('Halo admin LOCKS STOREE, saya mau tanya stok & rate DL/BGL terbaru.')"
-          class="btn-emerald rounded-full px-3.5 py-2 sm:px-4 sm:py-2 text-xs sm:text-[13px] font-semibold text-white flex items-center gap-1.5 cursor-pointer shrink-0"
+          id="mobileMenuBtn"
+          onclick="toggleMobileMenu()"
+          aria-label="Buka Menu"
+          class="md:hidden w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex flex-col items-center justify-center gap-1.5 text-white cursor-pointer"
         >
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 dot-pulse"></span>
-          <span>Chat Sekarang</span>
-          <span id="header-arrow" class="text-emerald-300 text-xs transition-transform">→</span>
+          <span class="w-5 h-0.5 bg-white rounded-full"></span>
+          <span class="w-5 h-0.5 bg-white rounded-full"></span>
+          <span class="w-5 h-0.5 bg-white rounded-full"></span>
         </button>
       </div>
-    </div>
+    </nav>
 
-    <!-- Collapsible Liquid Glass Mobile Dropdown Drawer -->
-    <div id="mobile-menu" class="lg:hidden liquid-drawer px-6">
-      <nav class="py-4 grid grid-cols-2 gap-2.5 text-sm font-semibold tracking-wide text-slate-200 uppercase">
-        <a href="#service" class="mobile-nav-link pill-dark rounded-xl px-3.5 py-2.5 text-xs hover:text-sky-300 transition-colors">Layanan DL/BGL</a>
-        <a href="#kalkulator" class="mobile-nav-link pill-dark rounded-xl px-3.5 py-2.5 text-xs hover:text-sky-300 transition-colors">Kalkulator Order</a>
-        <a href="#cara-order" class="mobile-nav-link pill-dark rounded-xl px-3.5 py-2.5 text-xs hover:text-sky-300 transition-colors">Cara Order</a>
-        <a href="#why-us" class="mobile-nav-link pill-dark rounded-xl px-3.5 py-2.5 text-xs hover:text-sky-300 transition-colors">Keunggulan</a>
-        <a href="#faq" class="mobile-nav-link pill-dark rounded-xl px-3.5 py-2.5 text-xs hover:text-sky-300 transition-colors">FAQ</a>
-        <a href="#contact" class="mobile-nav-link pill-dark rounded-xl px-3.5 py-2.5 text-xs hover:text-sky-300 transition-colors">Kontak WA</a>
-      </nav>
+    <!-- Mobile Drawer Menu -->
+    <div id="mobileMenuDrawer" class="hidden md:hidden max-w-6xl mx-auto mt-2">
+      <div class="liquid-glass rounded-2xl p-4 grid grid-cols-2 gap-2.5 text-xs font-bold uppercase tracking-wider text-white">
+        <a href="#layanan" onclick="toggleMobileMenu()" class="px-3.5 py-3 rounded-xl bg-white/5 hover:bg-white/15 transition">💎 Layanan DL/BGL</a>
+        <a href="#kalkulator" onclick="toggleMobileMenu()" class="px-3.5 py-3 rounded-xl bg-white/5 hover:bg-white/15 transition">🧮 Kalkulator Order</a>
+        <a href="#cara-order" onclick="toggleMobileMenu()" class="px-3.5 py-3 rounded-xl bg-white/5 hover:bg-white/15 transition">⚡ Cara Transaksi</a>
+        <a href="#keunggulan" onclick="toggleMobileMenu()" class="px-3.5 py-3 rounded-xl bg-white/5 hover:bg-white/15 transition">🛡️ Keunggulan</a>
+        <a href="#faq" onclick="toggleMobileMenu()" class="px-3.5 py-3 rounded-xl bg-white/5 hover:bg-white/15 transition">❓ FAQ</a>
+        <a href="#kontak" onclick="toggleMobileMenu()" class="px-3.5 py-3 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 transition">📞 WhatsApp Admin</a>
+      </div>
     </div>
   </header>
 
   <!-- =========================================================
-       MAIN CONTENT (Adaptive Mobile 1-Col -> PC Multi-Column)
+       MAIN CONTENT
   ========================================================== -->
-  <main class="relative z-10 flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8">
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-20 space-y-16 sm:space-y-24">
 
-    <!-- 1. HERO SECTION (2 Columns on PC, Stacked Centered on Mobile) -->
-    <section class="relative pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-20 lg:pb-20">
-
-      <!-- Giant Faint Watermark "LS" -->
-      <div
-        aria-hidden="true"
-        class="pointer-events-none select-none absolute top-6 lg:top-8 left-1/2 lg:left-1/4 -translate-x-1/2 -rotate-12 text-[150px] sm:text-[210px] font-black tracking-tighter text-[#2c1004]/[0.06] leading-none"
-      >
-        LS
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-
-        <!-- Left Hero Content -->
-        <div class="lg:col-span-7 text-center lg:text-left flex flex-col items-center lg:items-start">
-          <!-- Eyebrow Status Pill -->
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0b1626] border border-[#2c1004]/25 mb-5 shadow-md">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 dot-pulse shadow-[0_0_8px_#34d399]"></span>
-            <span class="text-[11px] sm:text-xs font-bold tracking-[0.16em] text-sky-300 uppercase">
-              GROWTOPIA STORE • TRUSTED
-            </span>
-          </div>
-
-          <!-- Hero Headline -->
-          <h1 class="text-[32px] sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-[#1a0b03] leading-[1.15] max-w-xl">
-            Kebutuhan <span class="inline-block px-3 py-0.5 rounded-xl bg-[#1a0b03] text-[#F5D20B] shadow-md">growtopiamu,</span><br class="hidden sm:inline" />
-            <span class="text-[#0369a1]">Locks.Storee</span> yang urus
-          </h1>
-
-          <!-- Subtitle -->
-          <p class="mt-4 sm:mt-5 text-[14px] sm:text-base lg:text-[17px] text-[#2c1608]/90 font-medium leading-relaxed max-w-xl">
-            Melayani jual-beli <strong class="text-[#140702] font-extrabold">Diamond Lock (DL), Blue Gem Lock (BGL), &amp; Paket Grosir</strong> dengan proses super cepat, aman, dan transparan. Cek stok &amp; rate terbaru langsung bersama admin.
-          </p>
-
-          <!-- Trust Pills -->
-          <div class="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
-            <span class="pill-dark px-3.5 py-2 rounded-full text-xs font-medium text-slate-200 inline-flex items-center gap-1.5">
-              <span class="text-amber-400">⚡</span> Fast Response 1–3 Menit
-            </span>
-            <span class="pill-dark px-3.5 py-2 rounded-full text-xs font-medium text-slate-200 inline-flex items-center gap-1.5">
-              <span class="text-emerald-400 text-[10px]">●</span> Online Setiap Hari
-            </span>
-            <span class="pill-dark px-3.5 py-2 rounded-full text-xs font-medium text-slate-200 inline-flex items-center gap-1.5">
-              <span class="text-sky-300">★</span> Rate Kompetitif
-            </span>
-          </div>
-
-          <!-- CTA Buttons -->
-          <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3.5 w-full sm:w-auto">
-            <button
-              type="button"
-              onclick="openWhatsAppModal('Halo admin LOCKS STOREE, saya mau cek stok & rate DL / BGL hari ini.')"
-              class="btn-emerald inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-semibold text-white cursor-pointer w-full sm:w-auto"
-            >
-              <span>Order via WhatsApp</span>
-              <span class="text-emerald-300 text-sm">↗</span>
-            </button>
-
-            <a
-              href="#service"
-              class="pill-dark inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full text-sm font-semibold text-slate-100 w-full sm:w-auto"
-            >
-              <span>Lihat Katalog</span>
-              <span class="text-sky-400 text-sm">↓</span>
-            </a>
-          </div>
+    <!-- HERO SECTION -->
+    <section class="grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#0B1220] text-[#7DD3FC] text-[11px] sm:text-xs font-extrabold tracking-[0.18em] uppercase shadow-lg">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 pulse-dot"></span>
+          <span>GROWTOPIA STORE • TRUSTED</span>
         </div>
 
-        <!-- Right Hero Interactive Status & Quick Info Panel (Fills desktop gracefully & stays crisp on mobile) -->
-        <div class="lg:col-span-5 w-full max-w-md mx-auto lg:max-w-none">
-          <div class="store-card rounded-3xl p-6 sm:p-7 relative overflow-hidden">
-            <div class="pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-emerald-500/15 blur-2xl"></div>
+        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight text-[#1A0B03]">
+          Kebutuhan
+          <span class="inline-block px-3.5 py-1 rounded-2xl bg-[#0B1220] text-[#F5D20B] shadow-xl">
+            growtopiamu,
+          </span>
+          <br class="hidden sm:inline" />
+          Locks.Storee yang urus
+        </h1>
 
-            <!-- Panel Header -->
-            <div class="flex items-center justify-between pb-4 border-b border-slate-800/90">
-              <div>
-                <p class="text-[11px] font-bold tracking-[0.16em] text-sky-400 uppercase">LIVE STORE STATUS</p>
-                <h2 class="text-base sm:text-lg font-extrabold text-white mt-0.5">Info Layanan Hari Ini</h2>
-              </div>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-[11px] font-bold text-emerald-300">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 dot-pulse"></span>
-                ADMIN ONLINE
-              </span>
-            </div>
+        <p class="text-base sm:text-lg font-medium text-[#1A0B03]/85 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+          Melayani jual-beli <strong class="font-extrabold text-[#0B1220]">Diamond Lock (DL) &amp; Blue Gem Lock (BGL)</strong> dengan proses mudah, cepat, dan transparan. Hubungi admin kami untuk cek stok dan rate terbaru.
+        </p>
 
-            <!-- Stock & Status Rows -->
-            <div class="mt-4 space-y-3">
-              <div class="liquid-subpanel rounded-xl p-3.5 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                  <span class="w-9 h-9 rounded-lg bg-sky-500/20 border border-sky-400/35 flex items-center justify-center text-base">💎</span>
-                  <div>
-                    <p class="text-xs sm:text-sm font-bold text-white">Diamond Lock (DL)</p>
-                    <p class="text-[11px] text-slate-300/80">Eceran &amp; Borongan</p>
-                  </div>
-                </div>
-                <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold">READY STOK</span>
-              </div>
-
-              <div class="liquid-subpanel rounded-xl p-3.5 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                  <span class="w-9 h-9 rounded-lg bg-blue-500/20 border border-blue-400/35 flex items-center justify-center text-base">🔷</span>
-                  <div>
-                    <p class="text-xs sm:text-sm font-bold text-white">Blue Gem Lock (BGL)</p>
-                    <p class="text-[11px] text-slate-300/80">1 BGL = 100 DL</p>
-                  </div>
-                </div>
-                <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold">READY STOK</span>
-              </div>
-
-              <div class="liquid-subpanel rounded-xl p-3.5 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                  <span class="w-9 h-9 rounded-lg bg-amber-500/20 border border-amber-400/35 flex items-center justify-center text-base">⚡</span>
-                  <div>
-                    <p class="text-xs sm:text-sm font-bold text-white">Estimasi Pengiriman</p>
-                    <p class="text-[11px] text-slate-300/80">Trade In-Game / Drop World</p>
-                  </div>
-                </div>
-                <span class="text-xs font-extrabold text-amber-300">1–3 Menit</span>
-              </div>
-            </div>
-
-            <!-- Quick WhatsApp Strip inside Hero Card -->
-            <div class="mt-5 pt-4 border-t border-slate-800/90 flex items-center justify-between gap-3">
-              <div>
-                <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">WA Admin Resmi (<span id="hero-admin-name-display" class="text-sky-300">Admin Utama</span>)</p>
-                <p id="hero-wa-display" class="text-xs sm:text-sm font-extrabold text-white">+62 814-1326-7155</p>
-              </div>
-              <button
-                type="button"
-                onclick="openWhatsAppModal('Halo admin LOCKS STOREE, saya mau tanya rate DL / BGL sekarang.')"
-                class="px-3.5 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-xs font-bold text-sky-300 transition-colors cursor-pointer"
-              >
-                Tanya Rate →
-              </button>
-            </div>
-          </div>
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+          <span class="liquid-glass px-3.5 py-2 rounded-full text-xs font-bold text-white flex items-center gap-1.5">
+            <span>⚡</span> Fast Response
+          </span>
+          <span class="liquid-glass px-3.5 py-2 rounded-full text-xs font-bold text-white flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Online Setiap Hari
+          </span>
+          <span class="liquid-glass px-3.5 py-2 rounded-full text-xs font-bold text-white flex items-center gap-1.5">
+            <span class="text-[#F5D20B]">★</span> Harga Kompetitif
+          </span>
         </div>
 
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+          <a
+            href="#layanan"
+            class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-[#0B1220] hover:bg-[#162238] text-[#F5D20B] font-extrabold text-sm tracking-wide shadow-xl transition-all flex items-center justify-center gap-2"
+          >
+            <span>Lihat Layanan</span>
+            <span>↓</span>
+          </a>
+          <button
+            type="button"
+            onclick="openOrderModal('Cek Stok & Rate')"
+            class="w-full sm:w-auto liquid-glass-light px-7 py-4 rounded-2xl text-[#1A0B03] font-extrabold text-sm tracking-wide hover:bg-white/60 transition-all flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>Tanya Rate via WA</span>
+            <span>↗</span>
+          </button>
+        </div>
       </div>
-    </section>
 
-    <!-- 2. SERVICES CATALOG SECTION (3 Columns on PC, 1 Column on Mobile) -->
-    <section id="service" class="py-10 sm:py-14 scroll-mt-20">
-      <div id="buy-sell" class="text-center mb-8 sm:mb-10 scroll-mt-24">
-        <p class="text-[11px] sm:text-xs font-extrabold tracking-[0.18em] text-[#3b1c08]/80 uppercase">
-          KATALOG LAYANAN KAMI
-        </p>
-        <h2 class="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1a0b03] tracking-tight">
-          Jual &amp; beli <span class="text-[#0369a1]">DL / BGL</span>
-        </h2>
-        <p class="mt-2 text-xs sm:text-sm text-[#2c1608]/85 max-w-lg mx-auto">
-          Pilih kategori item Growtopia yang kamu butuhkan. Melayani pembelian satuan maupun penjualan stok hasil farming/profit.
-        </p>
-      </div>
-
-      <!-- 2-Column Responsive Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto gap-5 sm:gap-6">
-
-        <!-- Card 1: Diamond Lock (DL) -->
-        <article class="store-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
-          <div>
-            <div class="flex items-start justify-between gap-4">
-              <div class="w-12 h-12 rounded-xl bg-[#0e1b30] border border-[#1d3152] flex items-center justify-center shadow-inner">
-                <svg viewBox="0 0 36 36" class="w-7 h-7 drop-shadow-[0_0_8px_rgba(56,189,248,0.45)]" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <polygon points="10,6 26,6 32,14 18,31 4,14" fill="#38bdf8" />
-                  <polygon points="10,6 18,6 14,14 4,14" fill="#bae6fd" />
-                  <polygon points="18,6 26,6 32,14 22,14" fill="#7dd3fc" />
-                  <polygon points="14,14 22,14 18,6" fill="#e0f2fe" />
-                  <polygon points="4,14 14,14 18,31" fill="#0284c7" />
-                  <polygon points="14,14 22,14 18,31" fill="#38bdf8" />
-                  <polygon points="22,14 32,14 18,31" fill="#0369a1" />
-                </svg>
-              </div>
-              <span class="px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-[10px] font-bold tracking-wider text-sky-300 uppercase">
-                POPULER
-              </span>
+      <!-- Right Column: Live Store Status Card -->
+      <div class="lg:col-span-5">
+        <div class="liquid-glass rounded-3xl p-6 sm:p-7 text-white space-y-5">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-3 h-3 rounded-full bg-emerald-400 pulse-dot"></span>
+              <span class="font-display font-bold text-sm tracking-wider uppercase text-emerald-300">Live Store Status</span>
             </div>
-
-            <h3 class="mt-5 text-lg sm:text-xl font-bold text-white">
-              Diamond Lock (DL)
-            </h3>
-
-            <p class="mt-2.5 text-[13px] sm:text-sm text-slate-400 leading-relaxed">
-              Mau membeli atau menjual Diamond Lock? Proses cepat tanpa antre panjang dengan rate bersahabat setiap harinya.
-            </p>
-
-            <ul class="mt-4 space-y-1.5 text-xs text-slate-300">
-              <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Bisa beli eceran mulai 1 DL</li>
-              <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Terima tampung/jual DL kamu</li>
-            </ul>
+            <span class="px-3 py-1 rounded-full bg-white/10 text-[11px] font-bold text-[#F5D20B]">24/7 READY</span>
           </div>
 
-          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
-            <button
-              type="button"
-              onclick="openWhatsAppModal('Halo admin LOCKS STOREE, saya ingin tanya stok & rate Diamond Lock (DL) hari ini.')"
-              class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-emerald-400 hover:text-emerald-300 transition-colors group cursor-pointer"
-            >
-              <span>Tanya / Order DL</span>
-              <span class="group-hover:translate-x-1 transition-transform">→</span>
-            </button>
-          </div>
-        </article>
-
-        <!-- Card 2: Blue Gem Lock (BGL) -->
-        <article class="store-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
-          <div>
-            <div class="flex items-start justify-between gap-4">
-              <div class="w-12 h-12 rounded-xl bg-[#0e1b30] border border-[#1d3152] flex items-center justify-center shadow-inner">
-                <svg viewBox="0 0 36 36" class="w-7 h-7 drop-shadow-[0_0_8px_rgba(14,165,233,0.5)]" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <polygon points="18,4 31,18 18,32 5,18" fill="#0284c7" />
-                  <polygon points="18,4 31,18 18,18" fill="#38bdf8" />
-                  <polygon points="18,4 5,18 18,18" fill="#7dd3fc" />
-                  <polygon points="18,9 26,18 18,27 10,18" fill="#0ea5e9" />
-                  <polygon points="18,9 26,18 18,18" fill="#bae6fd" />
-                  <polygon points="18,32 31,18 18,18" fill="#0369a1" />
-                </svg>
-              </div>
-              <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-bold tracking-wider text-emerald-300 uppercase">
-                BEST VALUE
-              </span>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+              <p class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Diamond Lock</p>
+              <p class="font-display font-extrabold text-xl text-sky-300 mt-1">READY STOK</p>
+              <p class="text-[11px] text-emerald-400 mt-1">● Ecer &amp; Partai</p>
             </div>
-
-            <h3 class="mt-5 text-lg sm:text-xl font-bold text-white">
-              Blue Gem Lock (BGL)
-            </h3>
-
-            <p class="mt-2.5 text-[13px] sm:text-sm text-slate-400 leading-relaxed">
-              Solusi praktis untuk kebutuhan modal besar di Growtopia (1 BGL = 100 DL). Aman, instan, dan terpercaya.
-            </p>
-
-            <ul class="mt-4 space-y-1.5 text-xs text-slate-300">
-              <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Transaksi langsung via Trade</li>
-              <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Rate spesial pembelian BGL</li>
-            </ul>
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+              <p class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Blue Gem Lock</p>
+              <p class="font-display font-extrabold text-xl text-blue-400 mt-1">READY STOK</p>
+              <p class="text-[11px] text-emerald-400 mt-1">● Proses Kilat</p>
+            </div>
           </div>
 
-          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
-            <button
-              type="button"
-              onclick="openWhatsAppModal('Halo admin LOCKS STOREE, saya ingin tanya stok & harga Blue Gem Lock (BGL) terbaru.')"
-              class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-emerald-400 hover:text-emerald-300 transition-colors group cursor-pointer"
-            >
-              <span>Tanya / Order BGL</span>
-              <span class="group-hover:translate-x-1 transition-transform">→</span>
-            </button>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- 3. INTERACTIVE ORDER BUILDER & 4-STEP HOW TO ORDER (2 Columns on PC, Stacked on Mobile) -->
-    <section id="kalkulator" class="py-10 sm:py-14 scroll-mt-20">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-
-        <!-- Left: Quick Order Formatter / Konversi DL <-> BGL -->
-        <div class="lg:col-span-6 store-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
-          <div>
-            <p class="text-[11px] font-bold tracking-[0.16em] text-sky-400 uppercase">
-              FORMAT ORDER INSTAN
-            </p>
-            <h2 class="mt-1.5 text-xl sm:text-2xl font-extrabold text-white">
-              Susun Pesanan &amp; Konversi DL/BGL
-            </h2>
-            <p class="mt-2 text-xs sm:text-sm text-slate-400">
-              Pilih jenis transaksi dan jumlah item untuk menghitung konversi otomatis sekaligus mengirim format order ke WhatsApp admin.
-            </p>
-
-            <!-- Form Controls -->
-            <div class="mt-5 space-y-4">
-              <!-- Transaction Type Toggle -->
-              <div class="grid grid-cols-2 gap-2.5">
-                <button
-                  type="button"
-                  id="type-beli-btn"
-                  onclick="setCalcType('Beli')"
-                  class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border border-emerald-400 bg-emerald-500/20 text-emerald-300 cursor-pointer transition-all"
-                >
-                  Saya Mau BELI
-                </button>
-                <button
-                  type="button"
-                  id="type-jual-btn"
-                  onclick="setCalcType('Jual')"
-                  class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border border-slate-700 bg-[#070e1b] text-slate-400 hover:text-white cursor-pointer transition-all"
-                >
-                  Saya Mau JUAL
-                </button>
-              </div>
-
-              <!-- Item & Quantity Row -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label for="calc-item" class="block text-[11px] font-semibold text-slate-300 mb-1.5">Pilih Item</label>
-                  <select
-                    id="calc-item"
-                    onchange="updateCalcPreview()"
-                    class="w-full rounded-xl bg-[#070e1b] border border-[#1d3152] focus:border-sky-400 focus:outline-none px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold"
-                  >
-                    <option value="DL">Diamond Lock (DL)</option>
-                    <option value="BGL">Blue Gem Lock (BGL)</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label for="calc-qty" class="block text-[11px] font-semibold text-slate-300 mb-1.5">Jumlah Item</label>
-                  <input
-                    id="calc-qty"
-                    type="number"
-                    min="1"
-                    value="10"
-                    oninput="updateCalcPreview()"
-                    class="w-full rounded-xl bg-[#070e1b] border border-[#1d3152] focus:border-sky-400 focus:outline-none px-3.5 py-2.5 text-xs sm:text-sm text-white font-bold"
-                  />
-                </div>
-              </div>
-
-              <!-- Payment / Payout Method -->
-              <div>
-                <label for="calc-payment" class="block text-[11px] font-semibold text-slate-300 mb-1.5">Metode Pembayaran / Pencairan</label>
-                <select
-                  id="calc-payment"
-                  onchange="updateCalcPreview()"
-                  class="w-full rounded-xl bg-[#070e1b] border border-[#1d3152] focus:border-sky-400 focus:outline-none px-3.5 py-2.5 text-xs sm:text-sm text-white font-medium"
-                >
-                  <option value="QRIS (Semua E-Wallet & M-Banking)">QRIS (Semua E-Wallet &amp; M-Banking)</option>
-                  <option value="DANA">DANA</option>
-                  <option value="GoPay">GoPay</option>
-                  <option value="OVO">OVO</option>
-                  <option value="Transfer Bank (BCA / BRI / Mandiri / SeaBank)">Transfer Bank (BCA / BRI / Mandiri / SeaBank)</option>
-                </select>
-              </div>
-
-              <!-- Live Conversion Summary Box -->
-              <div class="liquid-subpanel rounded-2xl border-sky-400/30 p-4">
-                <div class="flex items-center justify-between text-xs">
-                  <span class="text-slate-300">Setara Nilai In-Game:</span>
-                  <span id="calc-conversion-badge" class="font-extrabold text-sky-300">10 DL (0.10 BGL)</span>
-                </div>
-                <p id="calc-summary-text" class="mt-2 text-[11px] sm:text-xs text-slate-200 leading-relaxed">
-                  Format siap kirim: <span class="text-emerald-300 font-semibold">"Halo admin LOCKS STOREE, saya mau Beli 10 Diamond Lock (DL) via QRIS..."</span>
-                </p>
-              </div>
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-2.5 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-slate-300">Admin Bertugas</span>
+              <span id="heroAdminName" class="font-bold text-white">Admin Locks Storee</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-300">WhatsApp Resmi</span>
+              <span id="heroWaDisplay" class="font-mono font-bold text-[#F5D20B]">+62 814-1326-7155</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-300">Estimasi Kirim</span>
+              <span class="font-bold text-emerald-300">1 – 3 Menit</span>
             </div>
           </div>
 
           <button
             type="button"
-            onclick="sendCalculatedOrder()"
-            class="mt-6 btn-emerald w-full py-3.5 px-5 rounded-full text-xs sm:text-sm font-bold text-white flex items-center justify-center gap-2 cursor-pointer"
+            onclick="openOrderModal('Diamond Lock (DL)')"
+            class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-[#071318] font-extrabold text-sm transition-all shadow-lg shadow-emerald-500/20 cursor-pointer"
           >
-            <span>Tanya Total Harga ke WhatsApp</span>
-            <span class="text-emerald-300">↗</span>
+            Order Sekarang via WhatsApp →
           </button>
         </div>
-
-        <!-- Right: 4-Step Cara Order -->
-        <div id="cara-order" class="lg:col-span-6 store-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between scroll-mt-24">
-          <div>
-            <p class="text-[11px] font-bold tracking-[0.16em] text-emerald-400 uppercase">
-              ALUR TRANSAKSI MUDAH
-            </p>
-            <h2 class="mt-1.5 text-xl sm:text-2xl font-extrabold text-white">
-              Cara Order di <span class="text-sky-400">LOCKS STOREE</span>
-            </h2>
-            <p class="mt-2 text-xs sm:text-sm text-slate-400">
-              Cukup 4 langkah singkat untuk menyelesaikan transaksi jual maupun beli item Growtopia dengan aman.
-            </p>
-
-            <div class="mt-6 space-y-4">
-              <!-- Step 1 -->
-              <div class="flex items-start gap-3.5">
-                <div class="w-8 h-8 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
-                  1
-                </div>
-                <div>
-                  <h3 class="text-sm font-bold text-white">Chat Admin &amp; Cek Rate Terbaru</h3>
-                  <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">
-                    Hubungi WhatsApp resmi <span id="step1-wa-display" class="text-slate-200 font-semibold">+62 814-1326-7155</span> untuk menanyakan stok DL/BGL dan rate saat ini.
-                  </p>
-                </div>
-              </div>
-
-              <!-- Step 2 -->
-              <div class="flex items-start gap-3.5">
-                <div class="w-8 h-8 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
-                  2
-                </div>
-                <div>
-                  <h3 class="text-sm font-bold text-white">Konfirmasi Pembayaran &amp; GrowID / World</h3>
-                  <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">
-                    Lakukan pembayaran sesuai nominal kesepakatan dan informasikan GrowID atau nama World tujuan kamu.
-                  </p>
-                </div>
-              </div>
-
-              <!-- Step 3 -->
-              <div class="flex items-start gap-3.5">
-                <div class="w-8 h-8 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
-                  3
-                </div>
-                <div>
-                  <h3 class="text-sm font-bold text-white">Proses Trade In-Game / Drop World</h3>
-                  <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">
-                    Admin segera masuk ke Growtopia untuk melakukan trade langsung atau drop ke Donation Box dengan aman.
-                  </p>
-                </div>
-              </div>
-
-              <!-- Step 4 -->
-              <div class="flex items-start gap-3.5">
-                <div class="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
-                  4
-                </div>
-                <div>
-                  <h3 class="text-sm font-bold text-white">Transaksi Selesai &amp; Bukti Terkirim</h3>
-                  <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">
-                    Item masuk ke akunmu dalam hitungan menit! Bukti transaksi akan diberikan sebagai jaminan transparansi.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Supported Payment Methods Bar -->
-          <div class="mt-6 pt-4 border-t border-slate-800/80">
-            <p class="text-[11px] font-semibold text-slate-400 mb-2">Mendukung Pembayaran:</p>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-[11px] font-bold text-sky-300">QRIS</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-[11px] font-bold text-blue-300">DANA</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-[11px] font-bold text-emerald-300">GoPay</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-[11px] font-bold text-purple-300">OVO</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-[11px] font-bold text-amber-300">Transfer Bank</span>
-            </div>
-          </div>
-        </div>
-
       </div>
     </section>
 
-    <!-- 4. WHY US SECTION (3-Column Grid on PC, 2-Column on Mobile) -->
-    <section id="why-us" class="py-10 sm:py-14 text-center scroll-mt-20">
-      <p class="text-[11px] sm:text-xs font-extrabold tracking-[0.18em] text-[#3b1c08]/80 uppercase">
-        KENAPA LOCKS STOREE?
-      </p>
-      <h2 class="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1a0b03] tracking-tight">
-        Transaksi lebih <span class="text-[#0369a1] underline decoration-[#0369a1]/40 decoration-2 underline-offset-4">nyaman &amp; aman.</span>
-      </h2>
+    <!-- LAYANAN KAMI (DL & BGL) -->
+    <section id="layanan" class="space-y-8">
+      <div class="text-center space-y-2">
+        <p class="text-xs font-extrabold tracking-[0.22em] uppercase text-[#1A0B03]/75">LAYANAN KAMI</p>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#1A0B03]">
+          Jual &amp; beli <span class="px-3 py-0.5 rounded-xl bg-[#0B1220] text-[#38BDF8]">DL / BGL</span>
+        </h2>
+      </div>
 
-      <!-- 6-Card Feature Grid (2 cols on mobile, 3 cols on PC) -->
-      <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 text-left">
-        <!-- Item 1 -->
-        <div class="pill-dark rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
-          <span class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center text-sm shrink-0 mt-0.5">●</span>
-          <div>
-            <h3 class="text-xs sm:text-sm font-bold text-white">Proses Transparan</h3>
-            <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Setiap langkah trade tercatat jelas dengan bukti pengiriman in-game.</p>
+      <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        <!-- Card 1: Diamond Lock -->
+        <div class="liquid-glass rounded-3xl p-6 sm:p-8 text-white flex flex-col justify-between space-y-6 hover:-translate-y-1 transition-transform">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="w-12 h-12 rounded-2xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-2xl">
+                💎
+              </div>
+              <span class="text-[11px] font-extrabold tracking-widest uppercase text-sky-300 bg-sky-500/10 px-3 py-1 rounded-full border border-sky-400/20">
+                GROWTOPIA ITEM
+              </span>
+            </div>
+            <h3 class="font-display font-extrabold text-2xl text-white">Diamond Lock (DL)</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Mau membeli atau menjual Diamond Lock? Hubungi admin untuk informasi stok, rate harian, dan proses transaksi drop/trade yang aman.
+            </p>
+            <ul class="space-y-2 text-xs text-slate-200 pt-1">
+              <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Bisa beli satuan maupun borongan</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Terima jual DL rate bersaing</li>
+            </ul>
+          </div>
+
+          <div class="pt-4 border-t border-white/10">
+            <button
+              type="button"
+              onclick="openOrderModal('Diamond Lock (DL)')"
+              class="inline-flex items-center gap-2 text-sm font-extrabold text-emerald-400 hover:text-emerald-300 transition cursor-pointer"
+            >
+              <span>Tanya DL</span>
+              <span>→</span>
+            </button>
           </div>
         </div>
 
-        <!-- Item 2 -->
-        <div class="pill-dark rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
-          <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center text-sm shrink-0 mt-0.5">⚡</span>
-          <div>
-            <h3 class="text-xs sm:text-sm font-bold text-white">Fast Response</h3>
-            <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Chat dibalas cepat oleh admin tanpa perlu menunggu berjam-jam.</p>
+        <!-- Card 2: Blue Gem Lock -->
+        <div class="liquid-glass rounded-3xl p-6 sm:p-8 text-white flex flex-col justify-between space-y-6 hover:-translate-y-1 transition-transform">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="w-12 h-12 rounded-2xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-2xl">
+                🔷
+              </div>
+              <span class="text-[11px] font-extrabold tracking-widest uppercase text-blue-300 bg-blue-500/10 px-3 py-1 rounded-full border border-blue-400/20">
+                GROWTOPIA ITEM
+              </span>
+            </div>
+            <h3 class="font-display font-extrabold text-2xl text-white">Blue Gem Lock (BGL)</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Melayani kebutuhan Blue Gem Lock (1 BGL = 100 DL). Tanyakan ketersediaan stok dan harga terbaru langsung kepada admin kami.
+            </p>
+            <ul class="space-y-2 text-xs text-slate-200 pt-1">
+              <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Cocok untuk transaksi nilai besar</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Konversi &amp; pengiriman instan via World</li>
+            </ul>
           </div>
-        </div>
 
-        <!-- Item 3 -->
-        <div class="pill-dark rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
-          <span class="w-8 h-8 rounded-lg bg-lime-500/20 text-lime-400 flex items-center justify-center text-sm shrink-0 mt-0.5">🛡️</span>
-          <div>
-            <h3 class="text-xs sm:text-sm font-bold text-white">Layanan Growtopia Aman</h3>
-            <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Stok bersih dan legal sehingga aman untuk akun utama kamu.</p>
-          </div>
-        </div>
-
-        <!-- Item 4 -->
-        <div class="pill-dark rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
-          <span class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center text-sm shrink-0 mt-0.5">💎</span>
-          <div>
-            <h3 class="text-xs sm:text-sm font-bold text-white">Harga Kompetitif</h3>
-            <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Rate jual maupun beli selalu mengikuti harga pasar terbaik.</p>
-          </div>
-        </div>
-
-        <!-- Item 5 -->
-        <div class="pill-dark rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
-          <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-sm shrink-0 mt-0.5">💬</span>
-          <div>
-            <h3 class="text-xs sm:text-sm font-bold text-white">Admin Siap Membantu</h3>
-            <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Pemula maupun pemain lama akan dipandu sampai DL/BGL diterima.</p>
-          </div>
-        </div>
-
-        <!-- Item 6 -->
-        <div class="pill-dark rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
-          <span class="w-8 h-8 rounded-lg bg-purple-500/20 text-purple-300 flex items-center justify-center text-sm shrink-0 mt-0.5">💳</span>
-          <div>
-            <h3 class="text-xs sm:text-sm font-bold text-white">Pembayaran Fleksibel</h3>
-            <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Mendukung QRIS, DANA, GoPay, OVO, hingga transfer bank lokal.</p>
+          <div class="pt-4 border-t border-white/10">
+            <button
+              type="button"
+              onclick="openOrderModal('Blue Gem Lock (BGL)')"
+              class="inline-flex items-center gap-2 text-sm font-extrabold text-emerald-400 hover:text-emerald-300 transition cursor-pointer"
+            >
+              <span>Tanya BGL</span>
+              <span>→</span>
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. FAQ & OFFICIAL WHATSAPP CONTACT PANEL (2 Columns on PC, Stacked on Mobile) -->
-    <section class="py-10 sm:py-14">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+    <!-- KALKULATOR KONVERSI & FORMAT ORDER -->
+    <section id="kalkulator" class="max-w-4xl mx-auto">
+      <div class="liquid-glass rounded-3xl p-6 sm:p-8 text-white space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-4">
+          <div>
+            <p class="text-[11px] font-extrabold tracking-[0.2em] uppercase text-[#F5D20B]">FORMAT ORDER CEPAT</p>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Kalkulator DL ↔ BGL &amp; Kirim WA</h2>
+          </div>
+          <span class="text-xs text-slate-300">1 BGL = 100 DL</span>
+        </div>
 
-        <!-- Left: Interactive FAQ Accordion -->
-        <div id="faq" class="lg:col-span-6 space-y-3 scroll-mt-24">
-          <div class="mb-4 text-center lg:text-left">
-            <p class="text-[11px] font-extrabold tracking-[0.18em] text-[#3b1c08]/80 uppercase">
-              PERTANYAAN UMUM (FAQ)
-            </p>
-            <h2 class="mt-1.5 text-2xl sm:text-3xl font-extrabold text-[#1a0b03] tracking-tight">
-              Sering ditanyakan <span class="text-[#0369a1]">pembeli.</span>
-            </h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">Jenis Transaksi</label>
+            <select id="calcType" onchange="updateOrderPreview()" class="w-full rounded-xl bg-white/10 border border-white/20 px-3.5 py-3 text-sm font-bold text-white focus:outline-none focus:border-[#F5D20B]">
+              <option value="Beli" class="bg-[#0B1220]">Saya Mau BELI</option>
+              <option value="Jual" class="bg-[#0B1220]">Saya Mau JUAL</option>
+            </select>
           </div>
 
-          <!-- FAQ 1 -->
-          <div class="faq-item pill-dark rounded-2xl overflow-hidden active">
-            <button
-              type="button"
-              onclick="toggleFaq(this)"
-              class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 cursor-pointer"
-            >
-              <span class="text-xs sm:text-sm font-bold text-white">Berapa lama proses pengiriman DL atau BGL?</span>
-              <span class="faq-chevron text-sky-400 text-xs transition-transform duration-200">▼</span>
-            </button>
-            <div class="faq-content px-5">
-              <p class="pb-4 text-xs text-slate-400 leading-relaxed">
-                Setelah pembayaran terkonfirmasi, pengiriman melalui Trade in-game atau Drop ke Donation Box rata-rata memakan waktu <strong class="text-emerald-300">1 hingga 3 menit</strong> saja.
-              </p>
-            </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">Pilih Item</label>
+            <select id="calcItem" onchange="updateOrderPreview()" class="w-full rounded-xl bg-white/10 border border-white/20 px-3.5 py-3 text-sm font-bold text-white focus:outline-none focus:border-[#F5D20B]">
+              <option value="DL" class="bg-[#0B1220]">Diamond Lock (DL)</option>
+              <option value="BGL" class="bg-[#0B1220]">Blue Gem Lock (BGL)</option>
+            </select>
           </div>
 
-          <!-- FAQ 2 -->
-          <div class="faq-item pill-dark rounded-2xl overflow-hidden">
-            <button
-              type="button"
-              onclick="toggleFaq(this)"
-              class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 cursor-pointer"
-            >
-              <span class="text-xs sm:text-sm font-bold text-white">Apakah bisa jual DL atau BGL ke LOCKS STOREE?</span>
-              <span class="faq-chevron text-sky-400 text-xs transition-transform duration-200">▼</span>
-            </button>
-            <div class="faq-content px-5">
-              <p class="pb-4 text-xs text-slate-400 leading-relaxed">
-                Bisa banget! Kami menerima tampung/beli stok DL maupun BGL kamu dengan rate bersaing. Saldo langsung ditransfer setelah item diterima admin.
-              </p>
-            </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">Jumlah</label>
+            <input
+              type="number"
+              id="calcQty"
+              min="1"
+              value="50"
+              oninput="updateOrderPreview()"
+              class="w-full rounded-xl bg-white/10 border border-white/20 px-3.5 py-3 text-sm font-bold text-white focus:outline-none focus:border-[#F5D20B]"
+            />
           </div>
 
-          <!-- FAQ 3 -->
-          <div class="faq-item pill-dark rounded-2xl overflow-hidden">
-            <button
-              type="button"
-              onclick="toggleFaq(this)"
-              class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 cursor-pointer"
-            >
-              <span class="text-xs sm:text-sm font-bold text-white">Bagaimana cara memastikan nomor admin asli?</span>
-              <span class="faq-chevron text-sky-400 text-xs transition-transform duration-200">▼</span>
-            </button>
-            <div class="faq-content px-5">
-              <p class="pb-4 text-xs text-slate-400 leading-relaxed">
-                Pastikan kamu hanya bertransaksi melalui nomor WhatsApp resmi yang tertera di website ini yaitu <strong id="faq-wa-display" class="text-emerald-300">+62 814-1326-7155</strong>.
-              </p>
-            </div>
-          </div>
-
-          <!-- FAQ 4 -->
-          <div class="faq-item pill-dark rounded-2xl overflow-hidden">
-            <button
-              type="button"
-              onclick="toggleFaq(this)"
-              class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 cursor-pointer"
-            >
-              <span class="text-xs sm:text-sm font-bold text-white">Apakah ada minimal pembelian?</span>
-              <span class="faq-chevron text-sky-400 text-xs transition-transform duration-200">▼</span>
-            </button>
-            <div class="faq-content px-5">
-              <p class="pb-4 text-xs text-slate-400 leading-relaxed">
-                Tidak ada batasan rumit—kamu bisa membeli mulai dari eceran 1 Diamond Lock (DL) hingga partai puluhan Blue Gem Lock (BGL).
-              </p>
-            </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">Metode Pembayaran</label>
+            <select id="calcPay" onchange="updateOrderPreview()" class="w-full rounded-xl bg-white/10 border border-white/20 px-3.5 py-3 text-sm font-bold text-white focus:outline-none focus:border-[#F5D20B]">
+              <option value="QRIS" class="bg-[#0B1220]">QRIS (Semua E-Wallet/Bank)</option>
+              <option value="DANA" class="bg-[#0B1220]">DANA</option>
+              <option value="GoPay" class="bg-[#0B1220]">GoPay</option>
+              <option value="OVO" class="bg-[#0B1220]">OVO</option>
+              <option value="Transfer Bank" class="bg-[#0B1220]">Transfer Bank (BCA/BRI/Mandiri)</option>
+            </select>
           </div>
         </div>
 
-        <!-- Right: Official WhatsApp Contact Panel -->
-        <div id="contact" class="lg:col-span-6 scroll-mt-24">
-          <div class="relative overflow-hidden store-card rounded-3xl p-7 sm:p-9">
-            <!-- Decorative top-right soft glow -->
-            <div class="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-sky-500/10 blur-2xl"></div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <p class="text-xs text-slate-400">Konversi Otomatis:</p>
+            <p id="calcConversionText" class="font-display font-extrabold text-lg text-[#F5D20B]">50 DL = 0.50 BGL</p>
+            <p id="calcPreviewText" class="text-xs text-slate-300 italic">"Halo Admin Locks Storee, saya mau Beli 50 DL via QRIS. Mohon info stok &amp; rate terbaru."</p>
+          </div>
+          <button
+            type="button"
+            onclick="sendCalculatorOrder()"
+            class="shrink-0 px-6 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-[#071318] font-extrabold text-sm transition-all cursor-pointer"
+          >
+            Kirim Format ke WA →
+          </button>
+        </div>
+      </div>
+    </section>
 
-            <p class="text-[11px] sm:text-xs font-bold tracking-[0.18em] text-sky-400 uppercase">
-              BUTUH DL / BGL SEKARANG?
-            </p>
+    <!-- CARA ORDER (4 LANGKAH) -->
+    <section id="cara-order" class="space-y-8">
+      <div class="text-center space-y-2">
+        <p class="text-xs font-extrabold tracking-[0.22em] uppercase text-[#1A0B03]/75">ALUR TRANSAKSI</p>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#1A0B03]">
+          4 Langkah Mudah Transaksi
+        </h2>
+      </div>
 
-            <h2 class="mt-2.5 text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Yuk, chat <span class="text-sky-400">LOCKS STOREE.</span>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="liquid-glass rounded-3xl p-6 text-white space-y-3">
+          <span class="inline-flex w-9 h-9 rounded-xl bg-[#F5D20B] text-[#0B1220] font-display font-extrabold items-center justify-center">1</span>
+          <h3 class="font-display font-bold text-lg">Chat Admin WA</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">Hubungi WhatsApp resmi Locks Storee untuk menanyakan stok dan rate DL/BGL saat ini.</p>
+        </div>
+
+        <div class="liquid-glass rounded-3xl p-6 text-white space-y-3">
+          <span class="inline-flex w-9 h-9 rounded-xl bg-[#F5D20B] text-[#0B1220] font-display font-extrabold items-center justify-center">2</span>
+          <h3 class="font-display font-bold text-lg">Konfirmasi World</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">Sebutkan nama World tujuan beserta GrowID Anda (pastikan tersedia Donation Box / Display Box).</p>
+        </div>
+
+        <div class="liquid-glass rounded-3xl p-6 text-white space-y-3">
+          <span class="inline-flex w-9 h-9 rounded-xl bg-[#F5D20B] text-[#0B1220] font-display font-extrabold items-center justify-center">3</span>
+          <h3 class="font-display font-bold text-lg">Selesaikan Pembayaran</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">Lakukan pembayaran sesuai nominal kesepakatan via QRIS, E-Wallet, atau Transfer Bank.</p>
+        </div>
+
+        <div class="liquid-glass rounded-3xl p-6 text-white space-y-3">
+          <span class="inline-flex w-9 h-9 rounded-xl bg-emerald-400 text-[#0B1220] font-display font-extrabold items-center justify-center">4</span>
+          <h3 class="font-display font-bold text-lg">DL / BGL Terkirim</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">Admin langsung memproses pengiriman ke World Anda dalam hitungan menit beserta bukti transaksi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- KENAPA LOCKS STOREE -->
+    <section id="keunggulan" class="space-y-8">
+      <div class="text-center space-y-2">
+        <p class="text-xs font-extrabold tracking-[0.22em] uppercase text-[#1A0B03]/75">KENAPA LOCKS STOREE?</p>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#1A0B03]">
+          Transaksi lebih <span class="px-3 py-0.5 rounded-xl bg-[#0B1220] text-[#38BDF8]">nyaman.</span>
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="liquid-glass rounded-2xl p-5 text-white flex items-start gap-3.5">
+          <span class="text-xl">🔵</span>
+          <div>
+            <h3 class="font-bold text-sm">Proses Transparan</h3>
+            <p class="text-xs text-slate-300 mt-1">Rate jelas di awal tanpa biaya tersembunyi, disertai bukti drop/trade.</p>
+          </div>
+        </div>
+
+        <div class="liquid-glass rounded-2xl p-5 text-white flex items-start gap-3.5">
+          <span class="text-xl">⚡</span>
+          <div>
+            <h3 class="font-bold text-sm">Fast Response</h3>
+            <p class="text-xs text-slate-300 mt-1">Chat langsung dibalas admin tanpa menunggu antrean panjang.</p>
+          </div>
+        </div>
+
+        <div class="liquid-glass rounded-2xl p-5 text-white flex items-start gap-3.5">
+          <span class="text-xl">🟢</span>
+          <div>
+            <h3 class="font-bold text-sm">Layanan Growtopia</h3>
+            <p class="text-xs text-slate-300 mt-1">Fokus penuh pada jual-beli DL &amp; BGL sehingga proses lebih sigap.</p>
+          </div>
+        </div>
+
+        <div class="liquid-glass rounded-2xl p-5 text-white flex items-start gap-3.5">
+          <span class="text-xl">💎</span>
+          <div>
+            <h3 class="font-bold text-sm">Harga Kompetitif</h3>
+            <p class="text-xs text-slate-300 mt-1">Mengikuti update pasar harian agar tetap ramah di kantong.</p>
+          </div>
+        </div>
+
+        <div class="liquid-glass rounded-2xl p-5 text-white flex items-start gap-3.5">
+          <span class="text-xl">💬</span>
+          <div>
+            <h3 class="font-bold text-sm">Admin Siap Membantu</h3>
+            <p class="text-xs text-slate-300 mt-1">Pemula maupun pemain lama akan dipandu langkah demi langkah.</p>
+          </div>
+        </div>
+
+        <div class="liquid-glass rounded-2xl p-5 text-white flex items-start gap-3.5">
+          <span class="text-xl">🔒</span>
+          <div>
+            <h3 class="font-bold text-sm">Nomor Resmi Terverifikasi</h3>
+            <p class="text-xs text-slate-300 mt-1">Pastikan hanya bertransaksi melalui nomor WA resmi di halaman ini.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="max-w-4xl mx-auto space-y-6">
+      <div class="text-center space-y-2">
+        <p class="text-xs font-extrabold tracking-[0.22em] uppercase text-[#1A0B03]/75">PERTANYAAN UMUM</p>
+        <h2 class="font-display font-extrabold text-3xl text-[#1A0B03]">FAQ Locks Storee</h2>
+      </div>
+
+      <div class="space-y-3">
+        <details class="liquid-glass rounded-2xl p-5 text-white group" open>
+          <summary class="font-bold text-sm sm:text-base cursor-pointer list-none flex items-center justify-between">
+            <span>Berapa minimal pembelian Diamond Lock (DL)?</span>
+            <span class="text-[#F5D20B] font-extrabold">+</span>
+          </summary>
+          <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+            Anda bisa membeli mulai dari jumlah kecil (ecer) hingga puluhan BGL. Silakan hubungi WhatsApp admin untuk menanyakan minimal order dan stok yang tersedia saat ini.
+          </p>
+        </details>
+
+        <details class="liquid-glass rounded-2xl p-5 text-white">
+          <summary class="font-bold text-sm sm:text-base cursor-pointer list-none flex items-center justify-between">
+            <span>Bagaimana sistem pengiriman DL/BGL setelah transfer?</span>
+            <span class="text-[#F5D20B] font-extrabold">+</span>
+          </summary>
+          <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+            Pengiriman bisa dilakukan melalui metode <strong>Trade langsung</strong> di World atau <strong>Drop ke Donation Box / Display Box</strong> sesuai kesepakatan dengan admin di chat WhatsApp.
+          </p>
+        </details>
+
+        <details class="liquid-glass rounded-2xl p-5 text-white">
+          <summary class="font-bold text-sm sm:text-base cursor-pointer list-none flex items-center justify-between">
+            <span>Apakah Locks Storee menerima jual DL / BGL?</span>
+            <span class="text-[#F5D20B] font-extrabold">+</span>
+          </summary>
+          <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+            Ya, kami menerima jual-beli DL dan BGL. Silakan chat admin untuk mengecek rate tampung terbaru dan pencairan ke E-Wallet atau rekening bank Anda.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- KONTAK & PANEL WHATSAPP RESMI -->
+    <section id="kontak" class="max-w-4xl mx-auto">
+      <div class="liquid-glass rounded-3xl p-6 sm:p-10 text-white space-y-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-lg">
+            <p class="text-xs font-extrabold tracking-[0.2em] uppercase text-[#F5D20B]">BUTUH DL / BGL?</p>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl">
+              Yuk, chat <span class="text-[#38BDF8]">Locks Storee.</span>
             </h2>
-
-            <p class="mt-3 text-[13px] sm:text-sm text-slate-400 leading-relaxed">
-              Tanyakan stok, harga, dan detail transaksi langsung melalui panel WhatsApp resmi admin kami di bawah ini.
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Tanyakan stok, harga, dan detail transaksi melalui WhatsApp admin resmi kami di bawah ini.
             </p>
+          </div>
 
-            <!-- Dedicated Official WhatsApp Number Panel -->
-            <div class="mt-6 liquid-subpanel rounded-2xl border-emerald-400/35 p-4 sm:p-5">
-              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/15">
-                <span class="text-[11px] font-bold tracking-wider text-slate-300 uppercase flex items-center gap-1.5">
-                  <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.458 3.475 1.328 4.988L2 22l5.184-1.359a9.927 9.927 0 0 0 4.847 1.258h.004c5.515 0 9.969-4.453 9.969-9.969A9.91 9.91 0 0 0 19.085 4.92 9.903 9.903 0 0 0 12.031 2zm5.816 14.262c-.246.691-1.434 1.32-1.992 1.402-.512.078-1.156.11-1.863-.117-.43-.137-.98-.32-1.688-.625-2.969-1.281-4.906-4.273-5.055-4.473-.148-.199-1.207-1.605-1.207-3.063 0-1.457.762-2.172 1.031-2.469.27-.297.59-.371.785-.371.195 0 .391.004.563.012.18.008.422-.07.66.504.246.594.836 2.043.91 2.191.074.148.121.32.023.52-.098.199-.148.32-.297.492-.148.172-.312.383-.445.516-.148.148-.305.309-.129.605.172.297.766 1.266 1.645 2.051 1.133 1.008 2.086 1.32 2.383 1.469.297.148.469.125.641-.074.172-.199.738-.859.934-1.156.195-.297.391-.246.66-.148.27.098 1.719.809 2.016.957.297.148.492.223.566.348.074.125.074.719-.172 1.41z"/>
-                  </svg>
-                  WhatsApp Admin Resmi
-                </span>
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-[10px] font-bold text-emerald-300 uppercase tracking-wide">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 dot-pulse"></span>
-                  Online
-                </span>
-              </div>
-
-              <div class="mt-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                  <p class="text-[11px] text-slate-400">Admin Aktif: <span id="contact-admin-name-display" class="text-sky-300 font-semibold">Admin Utama</span></p>
-                  <p id="official-wa-display" class="text-lg sm:text-xl font-extrabold tracking-wide text-white select-all mt-0.5">
-                    +62 814-1326-7155
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  id="copy-wa-number-btn"
-                  onclick="copyOfficialWaNumber()"
-                  class="pill-dark px-3.5 py-2.5 rounded-xl text-xs font-semibold text-sky-300 hover:text-white inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
-                >
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                  </svg>
-                  <span id="copy-wa-number-label">Salin Nomor</span>
-                </button>
-              </div>
+          <div class="rounded-2xl bg-white/10 border border-white/20 p-5 space-y-3 min-w-[270px]">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+                <span id="contactAdminLabel">WhatsApp Admin Resmi</span>
+              </span>
             </div>
 
-            <div class="mt-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              <a
-                id="contact-wa-direct-link"
-                href="https://wa.me/6281413267155?text=Halo%20admin%20LOCKS%20STOREE%2C%20saya%20mau%20tanya%20stok%20%26%20harga%20DL%2FBGL."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-emerald inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-white cursor-pointer flex-1"
-              >
-                <span>Chat WhatsApp</span>
-                <span class="text-emerald-300 text-sm">↗</span>
-              </a>
+            <p id="contactWaNumber" class="font-mono font-extrabold text-xl sm:text-2xl text-white tracking-tight">
+              +62 814-1326-7155
+            </p>
 
+            <div class="flex items-center gap-2 pt-1">
               <button
                 type="button"
-                onclick="openWhatsAppModal('Halo admin LOCKS STOREE, saya mau order / jual DL atau BGL. Mohon info detailnya ya!')"
-                class="pill-dark inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-slate-200 cursor-pointer"
+                onclick="copyWaNumber()"
+                id="copyWaBtn"
+                class="flex-1 py-2.5 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold text-white transition cursor-pointer"
               >
-                <span>Atur Format Pesan</span>
+                📋 Salin Nomor
               </button>
+              <a
+                id="directWaLink"
+                href="https://wa.me/6281413267155"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#071318] text-xs font-extrabold text-center transition"
+              >
+                Chat WA ↗
+              </a>
             </div>
           </div>
         </div>
-
       </div>
     </section>
-
   </main>
-
-  <!-- =========================================================
-       FLOATING WHATSAPP BUTTON (Mobile & Desktop Quick Access)
-  ========================================================== -->
-  <button
-    type="button"
-    onclick="openWhatsAppModal('Halo admin LOCKS STOREE, saya mau tanya stok & rate DL / BGL terbaru.')"
-    aria-label="Chat WhatsApp LOCKS STOREE"
-    class="fixed bottom-5 right-5 z-40 btn-emerald rounded-full p-3.5 sm:px-4 sm:py-3 text-white flex items-center gap-2 shadow-2xl cursor-pointer group"
-  >
-    <svg class="w-6 h-6 text-emerald-200 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.458 3.475 1.328 4.988L2 22l5.184-1.359a9.927 9.927 0 0 0 4.847 1.258h.004c5.515 0 9.969-4.453 9.969-9.969A9.91 9.91 0 0 0 19.085 4.92 9.903 9.903 0 0 0 12.031 2zm5.816 14.262c-.246.691-1.434 1.32-1.992 1.402-.512.078-1.156.11-1.863-.117-.43-.137-.98-.32-1.688-.625-2.969-1.281-4.906-4.273-5.055-4.473-.148-.199-1.207-1.605-1.207-3.063 0-1.457.762-2.172 1.031-2.469.27-.297.59-.371.785-.371.195 0 .391.004.563.012.18.008.422-.07.66.504.246.594.836 2.043.91 2.191.074.148.121.32.023.52-.098.199-.148.32-.297.492-.148.172-.312.383-.445.516-.148.148-.305.309-.129.605.172.297.766 1.266 1.645 2.051 1.133 1.008 2.086 1.32 2.383 1.469.297.148.469.125.641-.074.172-.199.738-.859.934-1.156.195-.297.391-.246.66-.148.27.098 1.719.809 2.016.957.297.148.492.223.566.348.074.125.074.719-.172 1.41z"/>
-    </svg>
-    <span class="hidden sm:inline text-xs font-bold tracking-wide">WA Admin</span>
-  </button>
 
   <!-- =========================================================
        FOOTER
   ========================================================== -->
-  <footer class="relative z-10 liquid-nav border-t border-white/20 mt-6">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <!-- Left Circular Locks.Storee Emblem + Brand Name -->
+  <footer class="relative z-10 px-4 sm:px-6 pb-8">
+    <div class="liquid-glass max-w-6xl mx-auto rounded-2xl px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-white">
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-full p-[1.5px] bg-gradient-to-tr from-sky-400/60 via-amber-300/70 to-emerald-400/50 shadow-[0_0_14px_rgba(250,204,21,0.25)] shrink-0">
-          <svg viewBox="0 0 120 120" class="w-full h-full rounded-full overflow-hidden" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="footerTextGoldFill" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#fef9c3" />
-                <stop offset="45%" stop-color="#fde047" />
-                <stop offset="100%" stop-color="#f59e0b" />
-              </linearGradient>
-              <filter id="footerLogoShadow" x="-15%" y="-15%" width="130%" height="135%">
-                <feDropShadow dx="0" dy="3.5" stdDeviation="2" flood-color="#291205" flood-opacity="0.7" />
-              </filter>
-            </defs>
-
-            <!-- Base yellow circle matching Area #2 (#F5D20B) -->
-            <circle cx="60" cy="60" r="60" fill="#F5D20B" />
-
-            <!-- Pixel-Art Diamond Lock -->
-            <g transform="translate(69, 25) rotate(11)">
-              <rect x="6" y="0" width="18" height="3" fill="#38bdf8" />
-              <rect x="3" y="3" width="24" height="3" fill="#7dd3fc" />
-              <rect x="3" y="6" width="6" height="8" fill="#7dd3fc" />
-              <rect x="21" y="6" width="6" height="8" fill="#7dd3fc" />
-              <rect x="9" y="3" width="12" height="3" fill="#bae6fd" />
-              <rect x="9" y="6" width="12" height="4" fill="#0284c7" />
-              <rect x="9" y="10" width="12" height="3" fill="#facc15" />
-
-              <rect x="0" y="13" width="30" height="22" rx="2" fill="#38bdf8" />
-              <rect x="3" y="15" width="24" height="18" fill="#f0f9ff" />
-              <rect x="3" y="15" width="24" height="3" fill="#bae6fd" />
-              <rect x="23" y="15" width="4" height="18" fill="#bae6fd" />
-
-              <rect x="13" y="19" width="4" height="2" fill="#06b6d4" />
-              <rect x="11" y="21" width="8" height="4" fill="#22d3ee" />
-              <rect x="13" y="22" width="4" height="2" fill="#ffffff" />
-              <rect x="13" y="25" width="4" height="2" fill="#06b6d4" />
-              <rect x="14" y="27" width="2" height="4" fill="#0891b2" />
+        <div class="w-9 h-9 rounded-full bg-[#F5D20B] border-2 border-[#3E1A04] flex items-center justify-center overflow-hidden shrink-0">
+          <svg viewBox="0 0 120 120" class="w-8 h-8">
+            <g transform="translate(66,10) scale(0.45)">
+              <rect x="18" y="6" width="44" height="8" rx="2" fill="#E0F7FA" stroke="#00838F" stroke-width="4"/>
+              <rect x="12" y="14" width="10" height="22" fill="#B2EBF2" stroke="#00838F" stroke-width="4"/>
+              <rect x="58" y="14" width="10" height="22" fill="#B2EBF2" stroke="#00838F" stroke-width="4"/>
+              <rect x="6" y="34" width="68" height="52" rx="8" fill="#E0F7FA" stroke="#00838F" stroke-width="4"/>
+              <rect x="34" y="52" width="12" height="12" rx="2" fill="#26C6DA"/>
             </g>
-
-            <!-- 3D Brown Extruded Wordmark Group -->
-            <g filter="url(#footerLogoShadow)" transform="rotate(-3.5 60 64)">
-              <text x="16" y="54"
-                    font-family="'Fredoka', 'Arial Rounded MT Bold', sans-serif"
-                    font-weight="700"
-                    font-size="25.5"
-                    letter-spacing="-0.5"
-                    stroke="#3b1706"
-                    stroke-width="7.5"
-                    stroke-linejoin="round"
-                    stroke-linecap="round"
-                    fill="#3b1706">Locks</text>
-              <text x="16" y="54"
-                    font-family="'Fredoka', 'Arial Rounded MT Bold', sans-serif"
-                    font-weight="700"
-                    font-size="25.5"
-                    letter-spacing="-0.5"
-                    fill="url(#footerTextGoldFill)">Locks</text>
-
-              <text x="10" y="84"
-                    font-family="'Fredoka', 'Arial Rounded MT Bold', sans-serif"
-                    font-weight="700"
-                    font-size="31"
-                    letter-spacing="-0.5"
-                    stroke="#2c1004"
-                    stroke-width="10.5"
-                    stroke-linejoin="round"
-                    stroke-linecap="round"
-                    fill="#2c1004">Storee</text>
-              <text x="10" y="81.5"
-                    font-family="'Fredoka', 'Arial Rounded MT Bold', sans-serif"
-                    font-weight="700"
-                    font-size="31"
-                    letter-spacing="-0.5"
-                    stroke="#4a1d08"
-                    stroke-width="8.5"
-                    stroke-linejoin="round"
-                    stroke-linecap="round"
-                    fill="#4a1d08">Storee</text>
-              <text x="10" y="81.5"
-                    font-family="'Fredoka', 'Arial Rounded MT Bold', sans-serif"
-                    font-weight="700"
-                    font-size="31"
-                    letter-spacing="-0.5"
-                    fill="url(#footerTextGoldFill)">Storee</text>
-            </g>
+            <text x="12" y="56" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="22" fill="#3E1A04" stroke="#3E1A04" stroke-width="5" stroke-linejoin="round">Locks.</text>
+            <text x="12" y="54" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="22" fill="#FFE600">Locks.</text>
+            <text x="8" y="88" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="30" fill="#3E1A04" stroke="#3E1A04" stroke-width="6" stroke-linejoin="round">Storee</text>
+            <text x="8" y="85" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="30" fill="#FFE600">Storee</text>
           </svg>
         </div>
         <div>
-          <span class="font-extrabold text-sm tracking-wider text-white uppercase block leading-none">
-            LOCKS <span class="text-sky-400">STOREE</span>
-          </span>
-          <span class="text-[10px] text-slate-400 tracking-wide">Trusted Growtopia Store</span>
+          <span class="font-display font-extrabold text-sm tracking-wide block">LOCKS STOREE</span>
+          <span class="text-[11px] text-slate-400">© 2026 Locks Storee. All rights reserved.</span>
         </div>
       </div>
 
-      <!-- Right Copyright + Replay Intro & Admin Panel Trigger -->
-      <div class="flex flex-wrap items-center justify-center sm:justify-end gap-3 sm:gap-4 text-center sm:text-right">
-        <a
-          href="admin.html"
-          class="pill-dark px-3 py-1.5 rounded-lg text-[11px] font-semibold text-amber-300 hover:text-amber-200 inline-flex items-center gap-1.5"
-          title="Buka Halaman Khusus Admin (admin.html)"
-        >
-          <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-          </svg>
-          <span>Admin Panel</span>
+      <div class="flex items-center gap-4 text-xs font-bold">
+        <a href="admin.html" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[#F5D20B] transition">
+          🔒 Admin Panel
         </a>
-        <button
-          type="button"
-          onclick="replayIntro()"
-          class="text-[11px] font-semibold text-sky-400 hover:text-sky-300 underline decoration-sky-400/40 underline-offset-4 cursor-pointer transition-colors"
-        >
+        <button type="button" onclick="replayIntro()" class="text-slate-300 hover:text-white underline cursor-pointer">
           Putar Ulang Intro
         </button>
-        <p class="text-[11px] text-slate-400">
-          © 2026 LOCKS STOREE. All rights reserved.
-        </p>
       </div>
     </div>
   </footer>
 
   <!-- =========================================================
-       INTERACTIVE WHATSAPP QUICK-CHAT MODAL
+       MODAL ORDER WHATSAPP
   ========================================================== -->
-  <div
-    id="wa-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="wa-modal-title"
-  >
-    <div class="store-card rounded-2xl w-full max-w-md p-6 relative border border-emerald-500/30 shadow-2xl">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 dot-pulse"></span>
-          <h3 id="wa-modal-title" class="text-base font-bold text-white">Hubungi Admin LOCKS STOREE</h3>
-        </div>
-        <button
-          type="button"
-          onclick="closeWhatsAppModal()"
-          class="w-8 h-8 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 flex items-center justify-center cursor-pointer"
-          aria-label="Tutup"
-        >
-          ✕
-        </button>
+  <div id="orderModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="liquid-glass w-full max-w-md rounded-3xl p-6 text-white space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h3 class="font-display font-extrabold text-lg">Chat Admin Locks Storee</h3>
+        <button type="button" onclick="closeOrderModal()" class="text-slate-400 hover:text-white text-xl font-bold cursor-pointer">✕</button>
       </div>
-
-      <p class="mt-2 text-xs text-slate-400">
-        Sesuaikan pesan di bawah ini sebelum diarahkan ke WhatsApp admin resmi kami (<span id="modal-wa-display" class="text-emerald-400 font-semibold">+62 814-1326-7155</span>):
-      </p>
-
-      <!-- Quick Preset Chips -->
-      <div class="mt-3 flex flex-wrap gap-1.5">
-        <button
-          type="button"
-          onclick="setPresetMessage('Halo admin LOCKS STOREE, mau beli Diamond Lock (DL). Ready berapa?')"
-          class="text-[11px] px-2.5 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-300 hover:bg-sky-500/20 cursor-pointer"
-        >
-          Beli DL
-        </button>
-        <button
-          type="button"
-          onclick="setPresetMessage('Halo admin LOCKS STOREE, mau jual Diamond Lock (DL). Rate berapa?')"
-          class="text-[11px] px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 hover:bg-amber-500/20 cursor-pointer"
-        >
-          Jual DL
-        </button>
-        <button
-          type="button"
-          onclick="setPresetMessage('Halo admin LOCKS STOREE, mau tanya stok & harga Blue Gem Lock (BGL).')"
-          class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/20 cursor-pointer"
-        >
-          Tanya BGL
-        </button>
-      </div>
-
-      <textarea
-        id="wa-message-input"
-        rows="3"
-        class="mt-3 w-full rounded-xl bg-[#060c16] border border-[#1d3152] focus:border-emerald-400 focus:outline-none p-3 text-xs sm:text-sm text-slate-200 resize-none"
-      ></textarea>
-
-      <div class="mt-4 flex items-center gap-2.5">
-        <button
-          type="button"
-          onclick="copyWaMessage()"
-          id="copy-btn"
-          class="pill-dark flex-1 py-2.5 px-4 rounded-xl text-xs font-semibold text-slate-200 cursor-pointer"
-        >
-          Salin Pesan
-        </button>
-        <a
-          id="wa-direct-link"
-          href="https://wa.me/6281413267155"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-emerald flex-1 py-2.5 px-4 rounded-xl text-xs font-semibold text-white text-center"
-        >
-          Lanjut ke WhatsApp ↗
-        </a>
-      </div>
+      <p class="text-xs text-slate-300">Topik: <strong id="modalTopic" class="text-[#F5D20B]">Umum</strong></p>
+      <textarea id="modalCustomMsg" rows="3" class="w-full rounded-xl bg-white/10 border border-white/20 p-3 text-sm text-white focus:outline-none focus:border-[#F5D20B]"></textarea>
+      <button type="button" onclick="sendModalWa()" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-[#071318] font-extrabold text-sm cursor-pointer">
+        Lanjut ke WhatsApp →
+      </button>
     </div>
   </div>
 
   <!-- =========================================================
-       JAVASCRIPT INTERACTIONS
+       SCRIPT UTAMA (INTRO, UI, KALKULATOR & LIQUID GLASS HOVER)
   ========================================================== -->
   <script>
-    // =========================================================
-    // 2-STAGE INTRO SPLASH SCREEN CONTROLLER
-    // =========================================================
-    const introOverlay = document.getElementById('introOverlay');
-    const introStage1 = document.getElementById('intro-stage-1');
-    const introStage2 = document.getElementById('intro-stage-2');
-    const introProgressFill = document.getElementById('intro-progress-fill');
+    window.CURRENT_WA_DIGITS = localStorage.getItem("locksstoree_wa_digits") || "6281413267155";
+    window.CURRENT_WA_DISPLAY = localStorage.getItem("locksstoree_wa_display") || "+62 814-1326-7155";
+    window.CURRENT_ADMIN_NAME = localStorage.getItem("locksstoree_admin_name") || "Admin Locks Storee";
 
-    let introStageTimer = null;
-    let introAutoCloseTimer = null;
-    let introProgressInterval = null;
+    window.applyWhatsAppToUI = function (digits, display, adminName) {
+      window.CURRENT_WA_DIGITS = digits;
+      window.CURRENT_WA_DISPLAY = display;
+      window.CURRENT_ADMIN_NAME = adminName;
+
+      const elHeroWa = document.getElementById("heroWaDisplay");
+      const elHeroAdmin = document.getElementById("heroAdminName");
+      const elContactWa = document.getElementById("contactWaNumber");
+      const elContactAdmin = document.getElementById("contactAdminLabel");
+      const elDirectLink = document.getElementById("directWaLink");
+
+      if (elHeroWa) elHeroWa.textContent = display;
+      if (elHeroAdmin) elHeroAdmin.textContent = adminName;
+      if (elContactWa) elContactWa.textContent = display;
+      if (elContactAdmin) elContactAdmin.textContent = adminName;
+      if (elDirectLink) elDirectLink.href = "https://wa.me/" + digits;
+
+      updateOrderPreview();
+    };
+
+    // Logika Intro Splash Screen
+    let introTimer = null;
+    let progressInterval = null;
 
     function startIntroSequence() {
-      clearTimeout(introStageTimer);
-      clearTimeout(introAutoCloseTimer);
-      clearInterval(introProgressInterval);
+      const overlay = document.getElementById("introOverlay");
+      const slide1 = document.getElementById("introSlide1");
+      const slide2 = document.getElementById("introSlide2");
+      const bar = document.getElementById("introProgressBar");
+      if (!overlay) return;
 
-      document.body.classList.add('overflow-hidden');
-      introOverlay.classList.remove('intro-hidden');
+      overlay.classList.remove("intro-hidden");
+      slide1.className = "intro-slide slide-active w-full px-2";
+      slide2.className = "intro-slide slide-hidden w-full px-2";
+      bar.style.width = "0%";
 
-      introStage1.classList.remove('stage-exit');
-      introStage1.classList.add('stage-active');
-      introStage2.classList.remove('stage-active', 'stage-exit');
-      if (introProgressFill) introProgressFill.style.width = '0%';
+      let progress = 0;
+      clearInterval(progressInterval);
+      clearTimeout(introTimer);
 
-      const totalDuration = 4800;
-      const stageSwitchTime = 2300;
-      const startTime = Date.now();
-
-      introProgressInterval = setInterval(() => {
-        const elapsed = Date.now() - startTime;
-        const pct = Math.min(100, (elapsed / totalDuration) * 100);
-        if (introProgressFill) {
-          introProgressFill.style.width = `${pct}%`;
+      progressInterval = setInterval(() => {
+        progress += 2.2;
+        if (progress >= 50 && slide1.classList.contains("slide-active")) {
+          slide1.className = "intro-slide slide-hidden w-full px-2";
+          slide2.className = "intro-slide slide-active w-full px-2";
         }
-        if (pct >= 100) {
-          clearInterval(introProgressInterval);
+        if (progress >= 100) {
+          progress = 100;
+          clearInterval(progressInterval);
         }
-      }, 40);
+        bar.style.width = progress + "%";
+      }, 95);
 
-      introStageTimer = setTimeout(() => {
-        introStage1.classList.remove('stage-active');
-        introStage1.classList.add('stage-exit');
-        introStage2.classList.add('stage-active');
-      }, stageSwitchTime);
-
-      introAutoCloseTimer = setTimeout(() => {
+      introTimer = setTimeout(() => {
         skipIntro();
-      }, totalDuration);
+      }, 4600);
     }
 
     function skipIntro() {
-      clearTimeout(introStageTimer);
-      clearTimeout(introAutoCloseTimer);
-      clearInterval(introProgressInterval);
-      if (introProgressFill) introProgressFill.style.width = '100%';
-      introOverlay.classList.add('intro-hidden');
-      document.body.classList.remove('overflow-hidden');
+      clearInterval(progressInterval);
+      clearTimeout(introTimer);
+      const overlay = document.getElementById("introOverlay");
+      if (overlay) overlay.classList.add("intro-hidden");
     }
 
     function replayIntro() {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
       startIntroSequence();
     }
 
-    // =========================================================
-    // WHATSAPP CONFIG SYNC (Connected to admin.html via localStorage)
-    // =========================================================
-    const DEFAULT_WA_RAW = '6281413267155';
-    const DEFAULT_ADMIN_NAME = 'Admin Utama';
-    const STORAGE_KEY_WA = 'locksstoree_admin_wa_raw';
-    const STORAGE_KEY_NAME = 'locksstoree_admin_name';
-
-    let ADMIN_WA_NUMBER = DEFAULT_WA_RAW;
-    let ADMIN_WA_FORMATTED = '+62 814-1326-7155';
-    let ADMIN_ACTIVE_NAME = DEFAULT_ADMIN_NAME;
-
-    function normalizeIndonesianPhone(input) {
-      if (!input) return null;
-      let digits = String(input).replace(/\D/g, '');
-      if (digits.startsWith('0')) {
-        digits = '62' + digits.slice(1);
-      } else if (digits.startsWith('8')) {
-        digits = '62' + digits;
-      }
-      if (!digits.startsWith('62') || digits.length < 10 || digits.length > 15) {
-        return null;
-      }
-
-      const subscriber = digits.slice(2);
-      let formattedSub = subscriber;
-      if (subscriber.length >= 9) {
-        formattedSub = `${subscriber.slice(0, 3)}-${subscriber.slice(3, 7)}-${subscriber.slice(7)}`;
-      } else if (subscriber.length >= 6) {
-        formattedSub = `${subscriber.slice(0, 3)}-${subscriber.slice(3)}`;
-      }
-
-      return {
-        raw: digits,
-        formatted: `+62 ${formattedSub}`
-      };
+    function toggleMobileMenu() {
+      document.getElementById("mobileMenuDrawer").classList.toggle("hidden");
     }
 
-    function applyWhatsAppToUI(rawDigits, formattedText, adminName = DEFAULT_ADMIN_NAME) {
-      ADMIN_WA_NUMBER = rawDigits;
-      ADMIN_WA_FORMATTED = formattedText;
-      ADMIN_ACTIVE_NAME = adminName || DEFAULT_ADMIN_NAME;
-
-      const textTargets = [
-        'hero-wa-display',
-        'step1-wa-display',
-        'faq-wa-display',
-        'official-wa-display',
-        'modal-wa-display'
-      ];
-      textTargets.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = formattedText;
-      });
-
-      const nameTargets = [
-        'hero-admin-name-display',
-        'contact-admin-name-display'
-      ];
-      nameTargets.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = ADMIN_ACTIVE_NAME;
-      });
-
-      const contactDirectLink = document.getElementById('contact-wa-direct-link');
-      if (contactDirectLink) {
-        const defaultIntroText = encodeURIComponent('Halo admin LOCKS STOREE, saya mau tanya stok & harga DL/BGL.');
-        contactDirectLink.href = `https://wa.me/${rawDigits}?text=${defaultIntroText}`;
-      }
-
-      if (typeof updateWaHref === 'function') {
-        updateWaHref();
-      }
+    function openOrderModal(topic) {
+      document.getElementById("modalTopic").textContent = topic;
+      document.getElementById("modalCustomMsg").value =
+        `Halo ${window.CURRENT_ADMIN_NAME}, saya mau tanya info stok & rate ${topic} di Locks Storee.`;
+      document.getElementById("orderModal").classList.remove("hidden");
     }
 
-    function loadSavedWhatsAppConfig() {
-      try {
-        const savedRaw = localStorage.getItem(STORAGE_KEY_WA);
-        const savedName = localStorage.getItem(STORAGE_KEY_NAME) || DEFAULT_ADMIN_NAME;
-        if (savedRaw) {
-          const parsed = normalizeIndonesianPhone(savedRaw);
-          if (parsed) {
-            applyWhatsAppToUI(parsed.raw, parsed.formatted, savedName);
-            return;
-          }
-        }
-      } catch (e) {}
-      const def = normalizeIndonesianPhone(DEFAULT_WA_RAW);
-      applyWhatsAppToUI(def.raw, def.formatted, DEFAULT_ADMIN_NAME);
+    function closeOrderModal() {
+      document.getElementById("orderModal").classList.add("hidden");
     }
 
-    // Real-time cross-tab synchronization when admin.html updates WhatsApp config
-    window.addEventListener('storage', (e) => {
-      if (e.key === STORAGE_KEY_WA || e.key === STORAGE_KEY_NAME) {
-        loadSavedWhatsAppConfig();
-      }
-    });
-
-    // Mobile Menu Toggle Logic
-    const menuToggle = document.getElementById('menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const bar1 = document.getElementById('bar-1');
-    const bar2 = document.getElementById('bar-2');
-    const bar3 = document.getElementById('bar-3');
-    const headerArrow = document.getElementById('header-arrow');
-    const navLinks = document.querySelectorAll('.mobile-nav-link');
-
-    function toggleMobileMenu(forceClose = false) {
-      const isOpen = forceClose ? false : !mobileMenu.classList.contains('open');
-      mobileMenu.classList.toggle('open', isOpen);
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-
-      if (isOpen) {
-        bar1.style.transform = 'translateY(5.8px) rotate(45deg)';
-        bar2.style.opacity = '0';
-        bar3.style.transform = 'translateY(-5.8px) rotate(-45deg)';
-        if (headerArrow) headerArrow.textContent = '→';
-      } else {
-        bar1.style.transform = 'none';
-        bar2.style.opacity = '1';
-        bar3.style.transform = 'none';
-      }
+    function sendModalWa() {
+      const text = encodeURIComponent(document.getElementById("modalCustomMsg").value);
+      window.open(`https://wa.me/${window.CURRENT_WA_DIGITS}?text=${text}`, "_blank");
+      closeOrderModal();
     }
 
-    menuToggle.addEventListener('click', () => toggleMobileMenu());
-    navLinks.forEach(link => {
-      link.addEventListener('click', () => toggleMobileMenu(true));
-    });
+    function updateOrderPreview() {
+      const typeEl = document.getElementById("calcType");
+      if (!typeEl) return;
+      const type = typeEl.value;
+      const item = document.getElementById("calcItem").value;
+      const qty = Math.max(1, parseInt(document.getElementById("calcQty").value || "1", 10));
+      const pay = document.getElementById("calcPay").value;
 
-    // WhatsApp Quick-Chat Modal Logic
-    const waModal = document.getElementById('wa-modal');
-    const waInput = document.getElementById('wa-message-input');
-    const waLink = document.getElementById('wa-direct-link');
-    const copyBtn = document.getElementById('copy-btn');
+      const conv = item === "DL"
+        ? `${qty} DL = ${(qty / 100).toFixed(2)} BGL`
+        : `${qty} BGL = ${qty * 100} DL`;
 
-    function updateWaHref() {
-      const encoded = encodeURIComponent(waInput.value.trim());
-      waLink.href = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encoded}`;
+      document.getElementById("calcConversionText").textContent = conv;
+      document.getElementById("calcPreviewText").textContent =
+        `"Halo ${window.CURRENT_ADMIN_NAME}, saya mau ${type} ${qty} ${item} via ${pay}. Mohon info stok & rate terbaru."`;
     }
 
-    function openWhatsAppModal(defaultText) {
-      waInput.value = defaultText;
-      updateWaHref();
-      copyBtn.textContent = 'Salin Pesan';
-      waModal.classList.remove('hidden');
-      waModal.classList.add('flex');
+    function sendCalculatorOrder() {
+      const type = document.getElementById("calcType").value;
+      const item = document.getElementById("calcItem").value;
+      const qty = Math.max(1, parseInt(document.getElementById("calcQty").value || "1", 10));
+      const pay = document.getElementById("calcPay").value;
+      const msg = encodeURIComponent(
+        `Halo ${window.CURRENT_ADMIN_NAME}, saya mau ${type} ${qty} ${item} via ${pay}. Mohon info stok & rate terbaru.`
+      );
+      window.open(`https://wa.me/${window.CURRENT_WA_DIGITS}?text=${msg}`, "_blank");
     }
 
-    function closeWhatsAppModal() {
-      waModal.classList.add('hidden');
-      waModal.classList.remove('flex');
+    function copyWaNumber() {
+      navigator.clipboard.writeText(window.CURRENT_WA_DISPLAY);
+      const btn = document.getElementById("copyWaBtn");
+      btn.textContent = "✓ Tersalin!";
+      setTimeout(() => { btn.textContent = "📋 Salin Nomor"; }, 2000);
     }
 
-    function setPresetMessage(text) {
-      waInput.value = text;
-      updateWaHref();
-    }
-
-    waInput.addEventListener('input', updateWaHref);
-
-    // Close modal when clicking backdrop
-    waModal.addEventListener('click', (e) => {
-      if (e.target === waModal) closeWhatsAppModal();
-    });
-
-    // Copy message helper (iframe-safe)
-    function copyWaMessage() {
-      waInput.select();
-      waInput.setSelectionRange(0, 99999);
-      try {
-        document.execCommand('copy');
-        copyBtn.textContent = 'Tersalin ✓';
-        setTimeout(() => {
-          copyBtn.textContent = 'Salin Pesan';
-        }, 2000);
-      } catch (err) {
-        copyBtn.textContent = 'Gagal menyalin';
-      }
-    }
-
-    // Copy official WhatsApp number helper (dynamic based on current active number)
-    function copyOfficialWaNumber() {
-      const rawNumber = ADMIN_WA_FORMATTED;
-      const labelEl = document.getElementById('copy-wa-number-label');
-      const tempInput = document.createElement('input');
-      tempInput.value = rawNumber;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      tempInput.setSelectionRange(0, 99999);
-      try {
-        document.execCommand('copy');
-        labelEl.textContent = 'Tersalin!';
-        setTimeout(() => {
-          labelEl.textContent = 'Salin Nomor';
-        }, 2000);
-      } catch (err) {
-        labelEl.textContent = 'Gagal salin';
-      }
-      document.body.removeChild(tempInput);
-    }
-
-    // Order Formatter / DL <-> BGL Converter Logic
-    let selectedCalcType = 'Beli';
-
-    function setCalcType(type) {
-      selectedCalcType = type;
-      const beliBtn = document.getElementById('type-beli-btn');
-      const jualBtn = document.getElementById('type-jual-btn');
-
-      if (type === 'Beli') {
-        beliBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border border-emerald-400 bg-emerald-500/20 text-emerald-300 cursor-pointer transition-all';
-        jualBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border border-slate-700 bg-[#070e1b] text-slate-400 hover:text-white cursor-pointer transition-all';
-      } else {
-        jualBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border border-amber-400 bg-amber-500/20 text-amber-300 cursor-pointer transition-all';
-        beliBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border border-slate-700 bg-[#070e1b] text-slate-400 hover:text-white cursor-pointer transition-all';
-      }
-      updateCalcPreview();
-    }
-
-    function buildFormattedOrderMessage() {
-      const item = document.getElementById('calc-item').value;
-      const qtyRaw = parseInt(document.getElementById('calc-qty').value, 10);
-      const qty = isNaN(qtyRaw) || qtyRaw < 1 ? 1 : qtyRaw;
-      const payment = document.getElementById('calc-payment').value;
-      const itemLabel = item === 'DL' ? 'Diamond Lock (DL)' : 'Blue Gem Lock (BGL)';
-
-      return `Halo admin LOCKS STOREE, saya mau ${selectedCalcType} ${qty} ${itemLabel} via ${payment}. Mohon info total harga & prosesnya ya!`;
-    }
-
-    function updateCalcPreview() {
-      const item = document.getElementById('calc-item').value;
-      const qtyRaw = parseInt(document.getElementById('calc-qty').value, 10);
-      const qty = isNaN(qtyRaw) || qtyRaw < 1 ? 1 : qtyRaw;
-      const conversionBadge = document.getElementById('calc-conversion-badge');
-      const summaryText = document.getElementById('calc-summary-text');
-
-      if (item === 'DL') {
-        const bglEq = (qty / 100).toFixed(2);
-        conversionBadge.textContent = `${qty} DL (${bglEq} BGL)`;
-      } else {
-        const dlEq = qty * 100;
-        conversionBadge.textContent = `${qty} BGL (${dlEq.toLocaleString('id-ID')} DL)`;
-      }
-
-      const msg = buildFormattedOrderMessage();
-      summaryText.innerHTML = `Format siap kirim: <span class="text-emerald-300 font-semibold">"${msg}"</span>`;
-    }
-
-    function sendCalculatedOrder() {
-      const msg = buildFormattedOrderMessage();
-      openWhatsAppModal(msg);
-    }
-
-    // FAQ Accordion Toggle
-    function toggleFaq(buttonEl) {
-      const item = buttonEl.closest('.faq-item');
-      const isAlreadyActive = item.classList.contains('active');
-      document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
-      if (!isAlreadyActive) {
-        item.classList.add('active');
-      }
-    }
-
-    // Interactive Liquid Glass Cursor / Touch Specular Sheen
-    document.querySelectorAll('.store-card').forEach(card => {
-      card.addEventListener('pointermove', (e) => {
+    // Efek kilau Liquid Glass mengikuti kursor
+    document.querySelectorAll(".liquid-glass").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
         const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--mouse-x', `${x}px`);
-        card.style.setProperty('--mouse-y', `${y}px`);
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
       });
     });
 
-    // Initialize saved WhatsApp config, calculator preview & intro sequence on load
-    loadSavedWhatsAppConfig();
-    updateCalcPreview();
+    // Jalankan inisialisasi tampilan & intro
+    window.applyWhatsAppToUI(window.CURRENT_WA_DIGITS, window.CURRENT_WA_DISPLAY, window.CURRENT_ADMIN_NAME);
     startIntroSequence();
   </script>
 
-  <!-- Firebase Realtime Sync Module (Synchronized with admin.html) -->
+  <!-- =========================================================
+       FIREBASE REAL-TIME SYNC (SINKRON LAPTOP & HP)
+  ========================================================== -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-    // =========================================================================
-    // GANTI KONFIGURASI FIREBASE DI BAWAH INI DENGAN MILIK PROJECT ANDA
-    // (Harus sama persis dengan yang ada di admin.html)
-    // =========================================================================
-    const manualFirebaseConfig = {
-      apiKey: "AIzaSyC8c83_tjWiG-VdP9cCorMPZTY4GM9wj70",
+    const firebaseConfig = {
+      apiKey: "AIzaSyC8c83_tjWIg-VdP9cCorMPZTY4GM9wj70",
       authDomain: "locksstoree.firebaseapp.com",
       projectId: "locksstoree",
       storageBucket: "locksstoree.firebasestorage.app",
       messagingSenderId: "449797328000",
-      appId: "1:449797328000:web:e0ecabd2e7fa7ac68faa65",
+      appId: "1:449797328000:web:a0ecabd2e7fa7ac68faa65",
       measurementId: "G-YL8VC1YCNG"
     };
 
-    const firebaseConfig = typeof __firebase_config !== 'undefined'
-      ? JSON.parse(__firebase_config)
-      : manualFirebaseConfig;
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'locks-storee-prod';
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const docRef = doc(db, "store_settings", "whatsapp");
 
-    async function connectStoreToFirebase() {
-      if (!firebaseConfig || !firebaseConfig.apiKey || firebaseConfig.apiKey === 'YOUR_API_KEY') {
-        return;
-      }
+    signInAnonymously(auth)
+      .then(() => {
+        onSnapshot(docRef, (snap) => {
+          if (snap.exists()) {
+            const data = snap.data();
+            const digits = data.whatsappDigits || "6281413267155";
+            const display = data.whatsappDisplay || "+62 814-1326-7155";
+            const adminName = data.adminName || "Admin Locks Storee";
 
-      try {
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
+            localStorage.setItem("locksstoree_wa_digits", digits);
+            localStorage.setItem("locksstoree_wa_display", display);
+            localStorage.setItem("locksstoree_admin_name", adminName);
 
-        let user = null;
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          const cred = await signInWithCustomToken(auth, __initial_auth_token);
-          user = cred.user;
-        } else {
-          const cred = await signInAnonymously(auth);
-          user = cred.user;
-        }
-
-        if (!user) return;
-
-        const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'store_settings', 'whatsapp_config');
-        onSnapshot(
-          settingsDocRef,
-          (snap) => {
-            if (snap.exists()) {
-              const data = snap.data();
-              const raw = data.waRaw || '6281413267155';
-              const name = data.adminName || 'Admin Utama';
-              const parsed = normalizeIndonesianPhone(raw);
-              if (parsed) {
-                try {
-                  localStorage.setItem('locksstoree_admin_wa_raw', parsed.raw);
-                  localStorage.setItem('locksstoree_admin_name', name);
-                } catch (e) {}
-                applyWhatsAppToUI(parsed.raw, parsed.formatted, name);
-              }
-            }
-          },
-          (error) => {
-            console.error('Firestore public listener error:', error);
+            window.applyWhatsAppToUI(digits, display, adminName);
           }
-        );
-      } catch (err) {
-        console.error('Firebase connection skipped:', err);
-      }
-    }
-
-    connectStoreToFirebase();
+        });
+      })
+      .catch((err) => console.error("Firebase Index Sync Error:", err));
   </script>
 </body>
 </html>
