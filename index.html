@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LOCKS STOREE </title>
+  <title>LOCKS STOREE — Growtopia Store (DL & BGL)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -38,7 +38,6 @@
       font-family: 'Space Grotesk', sans-serif;
     }
 
-    /* Gold Pill Highlight Badge (Format Foto ke-3) */
     .gold-pill-badge {
       display: inline-block;
       padding: 0.18em 0.52em;
@@ -50,7 +49,6 @@
       vertical-align: baseline;
     }
 
-    /* Liquid Glass Effect */
     .liquid-glass {
       position: relative;
       background: linear-gradient(
@@ -96,7 +94,6 @@
         inset 0 1px 1px rgba(255, 255, 255, 0.75);
     }
 
-    /* Floating Background Watermark */
     @keyframes floatSlow {
       0%, 100% { transform: translate(-50%, -50%) translateY(0px) rotate(-3deg); }
       50% { transform: translate(-50%, -50%) translateY(-16px) rotate(-1deg); }
@@ -114,7 +111,6 @@
       filter: drop-shadow(0 16px 30px rgba(26, 11, 3, 0.18));
     }
 
-    /* Intro Splash Overlay */
     #introOverlay {
       position: fixed;
       inset: 0;
@@ -166,9 +162,7 @@
 </head>
 <body class="antialiased selection:bg-[#0B1220] selection:text-[#F5D20B]">
 
-  <!-- =========================================================
-       INTRO SPLASH SCREEN
-  ========================================================== -->
+  <!-- INTRO SPLASH SCREEN -->
   <div id="introOverlay" role="dialog" aria-label="Selamat Datang di Locks Storee">
     <div class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-15">
       <svg viewBox="0 0 360 220" class="w-[min(520px,88vw)]" aria-hidden="true">
@@ -252,9 +246,7 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       BACKGROUND FLOATING LOGO WATERMARK
-  ========================================================== -->
+  <!-- BACKGROUND FLOATING LOGO WATERMARK -->
   <div class="bg-watermark-logo" aria-hidden="true">
     <svg viewBox="0 0 360 220" class="w-full h-auto">
       <g transform="translate(205,14) scale(1.15)">
@@ -273,9 +265,7 @@
     </svg>
   </div>
 
-  <!-- =========================================================
-       NAVBAR (LIQUID GLASS)
-  ========================================================== -->
+  <!-- NAVBAR -->
   <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3">
     <nav class="liquid-glass max-w-6xl mx-auto rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between">
       <a href="#" class="flex items-center gap-3 group">
@@ -299,12 +289,11 @@
             LOCKS STOREE
           </span>
           <span class="text-[10px] font-semibold tracking-widest text-[#F5D20B] uppercase">
-            
+            Growtopia Store
           </span>
         </div>
       </a>
 
-      <!-- Desktop Links -->
       <div class="hidden md:flex items-center gap-6 text-xs font-bold tracking-wider uppercase text-slate-200">
         <a href="#layanan" class="hover:text-[#F5D20B] transition-colors">Layanan</a>
         <a href="#kalkulator" class="hover:text-[#F5D20B] transition-colors">Kalkulator</a>
@@ -313,7 +302,6 @@
         <a href="#kontak" class="hover:text-[#F5D20B] transition-colors">Kontak &amp; Sosmed</a>
       </div>
 
-      <!-- Right Actions -->
       <div class="flex items-center gap-2.5">
         <button
           type="button"
@@ -325,7 +313,6 @@
           <span>→</span>
         </button>
 
-        <!-- Mobile Menu Toggle -->
         <button
           type="button"
           id="mobileMenuBtn"
@@ -340,7 +327,6 @@
       </div>
     </nav>
 
-    <!-- Mobile Drawer Menu -->
     <div id="mobileMenuDrawer" class="hidden md:hidden max-w-6xl mx-auto mt-2">
       <div class="liquid-glass rounded-2xl p-4 grid grid-cols-2 gap-2.5 text-xs font-bold uppercase tracking-wider text-white">
         <a href="#layanan" onclick="toggleMobileMenu()" class="px-3.5 py-3 rounded-xl bg-white/5 hover:bg-white/15 transition">💎 Layanan DL/BGL</a>
@@ -353,9 +339,7 @@
     </div>
   </header>
 
-  <!-- =========================================================
-       MAIN CONTENT
-  ========================================================== -->
+  <!-- MAIN CONTENT -->
   <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-20 space-y-16 sm:space-y-24">
 
     <!-- HERO SECTION -->
@@ -367,12 +351,12 @@
         </div>
 
         <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.15] tracking-tight text-[#1A0B03]">
-      
+          Kebutuhan
           <span class="gold-pill-badge">
-          LOCKS.STOREE
+            growtopiamu,
           </span>
           <br class="hidden sm:inline" />
-         
+          Locks.Storee yang urus
         </h1>
 
         <p class="text-base sm:text-lg font-medium text-[#1A0B03]/85 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
@@ -460,7 +444,7 @@
       </div>
     </section>
 
-    <!-- LAYANAN KAMI (DL & BGL) — FORMAT FOTO KE-3 -->
+    <!-- LAYANAN KAMI (DL & BGL) -->
     <section id="layanan" class="space-y-8">
       <div class="text-center space-y-2.5">
         <p class="text-xs font-extrabold tracking-[0.22em] uppercase text-[#1A0B03]/75">LAYANAN KAMI</p>
@@ -470,7 +454,6 @@
       </div>
 
       <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-        <!-- Card 1: Diamond Lock -->
         <div class="liquid-glass rounded-3xl p-6 sm:p-8 text-white flex flex-col justify-between space-y-6 hover:-translate-y-1 transition-transform">
           <div class="space-y-4">
             <div class="flex items-center justify-between">
@@ -503,7 +486,6 @@
           </div>
         </div>
 
-        <!-- Card 2: Blue Gem Lock -->
         <div class="liquid-glass rounded-3xl p-6 sm:p-8 text-white flex flex-col justify-between space-y-6 hover:-translate-y-1 transition-transform">
           <div class="space-y-4">
             <div class="flex items-center justify-between">
@@ -538,7 +520,7 @@
       </div>
     </section>
 
-    <!-- KALKULATOR KONVERSI & FORMAT ORDER -->
+    <!-- KALKULATOR KONVERSI DL & BGL -->
     <section id="kalkulator" class="max-w-4xl mx-auto">
       <div class="liquid-glass rounded-3xl p-6 sm:p-8 text-white space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-4">
@@ -546,12 +528,14 @@
             <p class="text-[11px] font-extrabold tracking-[0.2em] uppercase text-[#F5D20B]">FORMAT ORDER CEPAT</p>
             <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Kalkulator DL ↔ BGL &amp; Kirim WA</h2>
           </div>
-          <span class="text-xs text-slate-300">1 BGL = 100 DL</span>
+          <span id="calcRatioBadge" class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-extrabold text-[#F5D20B]">
+            1 BGL = 100 DL
+          </span>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
-            <label class="block text-xs font-bold text-slate-300 mb-1.5">Jenis Transaksi</label>
+            <label for="calcType" class="block text-xs font-bold text-slate-300 mb-1.5">Jenis Transaksi</label>
             <select id="calcType" onchange="updateOrderPreview()" class="w-full rounded-xl bg-white/10 border border-white/20 px-3.5 py-3 text-sm font-bold text-white focus:outline-none focus:border-[#F5D20B]">
               <option value="Beli" class="bg-[#0B1220]">Saya Mau BELI</option>
               <option value="Jual" class="bg-[#0B1220]">Saya Mau JUAL</option>
@@ -559,7 +543,7 @@
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-300 mb-1.5">Pilih Item</label>
+            <label for="calcItem" class="block text-xs font-bold text-slate-300 mb-1.5">Pilih Item</label>
             <select id="calcItem" onchange="updateOrderPreview()" class="w-full rounded-xl bg-white/10 border border-white/20 px-3.5 py-3 text-sm font-bold text-white focus:outline-none focus:border-[#F5D20B]">
               <option value="DL" class="bg-[#0B1220]">Diamond Lock (DL)</option>
               <option value="BGL" class="bg-[#0B1220]">Blue Gem Lock (BGL)</option>
@@ -567,7 +551,7 @@
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-300 mb-1.5">Jumlah</label>
+            <label for="calcQty" class="block text-xs font-bold text-slate-300 mb-1.5">Jumlah</label>
             <input
               type="number"
               id="calcQty"
@@ -579,7 +563,7 @@
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-300 mb-1.5">Metode Pembayaran</label>
+            <label for="calcPay" class="block text-xs font-bold text-slate-300 mb-1.5">Metode Pembayaran</label>
             <select id="calcPay" onchange="updateOrderPreview()" class="w-full rounded-xl bg-white/10 border border-white/20 px-3.5 py-3 text-sm font-bold text-white focus:outline-none focus:border-[#F5D20B]">
               <option value="QRIS" class="bg-[#0B1220]">QRIS (Semua E-Wallet/Bank)</option>
               <option value="DANA" class="bg-[#0B1220]">DANA</option>
@@ -594,7 +578,7 @@
           <div class="space-y-1">
             <p class="text-xs text-slate-400">Konversi Otomatis:</p>
             <p id="calcConversionText" class="font-display font-extrabold text-lg text-[#F5D20B]">50 DL = 0.50 BGL</p>
-            <p id="calcPreviewText" class="text-xs text-slate-300 italic">"Halo Admin Locks Storee, saya mau Beli 50 DL via QRIS. Mohon info stok &amp; rate terbaru."</p>
+            <p id="calcPreviewText" class="text-xs text-slate-300 italic">"Halo Admin Locks Storee, saya mau Beli 50 DL (50 DL = 0.50 BGL) via QRIS. Mohon info stok &amp; rate terbaru."</p>
           </div>
           <button
             type="button"
@@ -643,7 +627,7 @@
       </div>
     </section>
 
-    <!-- KENAPA LOCKS STOREE — FORMAT FOTO KE-3 -->
+    <!-- KENAPA LOCKS STOREE -->
     <section id="keunggulan" class="space-y-8">
       <div class="text-center space-y-2.5">
         <p class="text-xs font-extrabold tracking-[0.22em] uppercase text-[#1A0B03]/75">KENAPA LOCKS STOREE?</p>
@@ -793,7 +777,7 @@
           </div>
         </div>
 
-        <!-- BARIS SOSIAL MEDIA RESMI (TIKTOK, INSTAGRAM, DISCORD) -->
+        <!-- SOSIAL MEDIA RESMI -->
         <div class="border-t border-white/15 pt-6 space-y-3">
           <p class="text-[11px] font-extrabold tracking-[0.2em] uppercase text-slate-300">
             SOSIAL MEDIA RESMI LOCKS STOREE
@@ -873,9 +857,7 @@
     </section>
   </main>
 
-  <!-- =========================================================
-       FOOTER
-  ========================================================== -->
+  <!-- FOOTER -->
   <footer class="relative z-10 px-4 sm:px-6 pb-8">
     <div class="liquid-glass max-w-6xl mx-auto rounded-2xl px-5 py-4 flex flex-col md:flex-row items-center justify-between gap-4 text-white">
       <div class="flex items-center gap-3">
@@ -900,7 +882,6 @@
         </div>
       </div>
 
-      <!-- Quick Social Links in Footer -->
       <div class="flex flex-wrap items-center justify-center gap-3 text-xs font-bold text-slate-300">
         <a id="footerTiktokLink" href="https://www.tiktok.com/@locksstoree" target="_blank" rel="noopener noreferrer" class="hover:text-[#F5D20B] transition">TikTok</a>
         <span>•</span>
@@ -909,7 +890,10 @@
         <button type="button" onclick="copyDiscordUser()" class="hover:text-[#F5D20B] transition cursor-pointer">Discord</button>
       </div>
 
-     
+      <div class="flex items-center gap-4 text-xs font-bold">
+        <a href="admin.html" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[#F5D20B] transition">
+          🔒 Admin Panel
+        </a>
         <button type="button" onclick="replayIntro()" class="text-slate-300 hover:text-white underline cursor-pointer">
           Putar Ulang Intro
         </button>
@@ -917,9 +901,7 @@
     </div>
   </footer>
 
-  <!-- =========================================================
-       MODAL ORDER WHATSAPP
-  ========================================================== -->
+  <!-- MODAL ORDER WHATSAPP -->
   <div id="orderModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="liquid-glass w-full max-w-md rounded-3xl p-6 text-white space-y-4">
       <div class="flex items-center justify-between border-b border-white/10 pb-3">
@@ -934,9 +916,7 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       SCRIPT UTAMA (INTRO, UI, SOSMED, KALKULATOR & LIQUID GLASS)
-  ========================================================== -->
+  <!-- SCRIPT UTAMA -->
   <script>
     window.CURRENT_WA_DIGITS = localStorage.getItem("locksstoree_wa_digits") || "6281413267155";
     window.CURRENT_WA_DISPLAY = localStorage.getItem("locksstoree_wa_display") || "+62 814-1326-7155";
@@ -944,6 +924,7 @@
     window.CURRENT_TIKTOK = localStorage.getItem("locksstoree_tiktok") || "locksstoree";
     window.CURRENT_INSTAGRAM = localStorage.getItem("locksstoree_instagram") || "locksstoree";
     window.CURRENT_DISCORD = localStorage.getItem("locksstoree_discord") || "locksstoree";
+    window.CURRENT_DL_PER_BGL = Math.max(1, parseInt(localStorage.getItem("locksstoree_dl_per_bgl") || "100", 10));
 
     window.applyStoreSettingsToUI = function (settings) {
       window.CURRENT_WA_DIGITS = settings.digits;
@@ -952,6 +933,10 @@
       window.CURRENT_TIKTOK = String(settings.tiktok || "locksstoree").replace(/^@+/, "");
       window.CURRENT_INSTAGRAM = String(settings.instagram || "locksstoree").replace(/^@+/, "");
       window.CURRENT_DISCORD = String(settings.discord || "locksstoree").trim();
+      window.CURRENT_DL_PER_BGL = Math.max(1, parseInt(settings.dlPerBgl || "100", 10));
+
+      const elRatioBadge = document.getElementById("calcRatioBadge");
+      if (elRatioBadge) elRatioBadge.textContent = `1 BGL = ${window.CURRENT_DL_PER_BGL} DL`;
 
       const elHeroWa = document.getElementById("heroWaDisplay");
       const elHeroAdmin = document.getElementById("heroAdminName");
@@ -965,7 +950,6 @@
       if (elContactAdmin) elContactAdmin.textContent = settings.adminName;
       if (elDirectLink) elDirectLink.href = "https://wa.me/" + settings.digits;
 
-      // Update TikTok
       const tiktokUrl = "https://www.tiktok.com/@" + window.CURRENT_TIKTOK;
       const elTiktokDisp = document.getElementById("tiktokDisplay");
       const elTiktokLink = document.getElementById("tiktokLink");
@@ -974,7 +958,6 @@
       if (elTiktokLink) elTiktokLink.href = tiktokUrl;
       if (elFooterTiktok) elFooterTiktok.href = tiktokUrl;
 
-      // Update Instagram
       const igUrl = "https://www.instagram.com/" + window.CURRENT_INSTAGRAM;
       const elIgDisp = document.getElementById("instagramDisplay");
       const elIgLink = document.getElementById("instagramLink");
@@ -983,7 +966,6 @@
       if (elIgLink) elIgLink.href = igUrl;
       if (elFooterIg) elFooterIg.href = igUrl;
 
-      // Update Discord
       const elDiscordDisp = document.getElementById("discordDisplay");
       const elDiscordLink = document.getElementById("discordLink");
       if (elDiscordDisp) elDiscordDisp.textContent = window.CURRENT_DISCORD;
@@ -1000,7 +982,6 @@
       updateOrderPreview();
     };
 
-    // Logika Intro Splash Screen
     let introTimer = null;
     let progressInterval = null;
 
@@ -1072,29 +1053,29 @@
 
     function updateOrderPreview() {
       const typeEl = document.getElementById("calcType");
-      if (!typeEl) return;
+      const itemEl = document.getElementById("calcItem");
+      if (!typeEl || !itemEl) return;
       const type = typeEl.value;
-      const item = document.getElementById("calcItem").value;
+      const item = itemEl.value;
       const qty = Math.max(1, parseInt(document.getElementById("calcQty").value || "1", 10));
       const pay = document.getElementById("calcPay").value;
+      const ratio = window.CURRENT_DL_PER_BGL || 100;
 
       const conv = item === "DL"
-        ? `${qty} DL = ${(qty / 100).toFixed(2)} BGL`
-        : `${qty} BGL = ${qty * 100} DL`;
+        ? `${qty} DL = ${(qty / ratio).toFixed(2)} BGL`
+        : `${qty} BGL = ${qty * ratio} DL`;
 
       document.getElementById("calcConversionText").textContent = conv;
-      document.getElementById("calcPreviewText").textContent =
-        `"Halo ${window.CURRENT_ADMIN_NAME}, saya mau ${type} ${qty} ${item} via ${pay}. Mohon info stok & rate terbaru."`;
+
+      const msgText = `Halo ${window.CURRENT_ADMIN_NAME}, saya mau ${type} ${qty} ${item} (${conv}) via ${pay}. Mohon info stok & rate terbaru.`;
+
+      document.getElementById("calcPreviewText").textContent = `"${msgText}"`;
+      window.LATEST_CALC_WA_MSG = msgText;
     }
 
     function sendCalculatorOrder() {
-      const type = document.getElementById("calcType").value;
-      const item = document.getElementById("calcItem").value;
-      const qty = Math.max(1, parseInt(document.getElementById("calcQty").value || "1", 10));
-      const pay = document.getElementById("calcPay").value;
-      const msg = encodeURIComponent(
-        `Halo ${window.CURRENT_ADMIN_NAME}, saya mau ${type} ${qty} ${item} via ${pay}. Mohon info stok & rate terbaru.`
-      );
+      updateOrderPreview();
+      const msg = encodeURIComponent(window.LATEST_CALC_WA_MSG || "");
       window.open(`https://wa.me/${window.CURRENT_WA_DIGITS}?text=${msg}`, "_blank");
     }
 
@@ -1112,11 +1093,14 @@
         btn.textContent = "✓";
         setTimeout(() => { btn.textContent = "Salin"; }, 2000);
       } else {
-        alert("Username Discord tersalin: " + window.CURRENT_DISCORD);
+        const toast = document.createElement("div");
+        toast.textContent = "Username Discord tersalin: " + window.CURRENT_DISCORD;
+        toast.className = "fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#0B1220] text-[#F5D20B] text-xs font-extrabold shadow-xl border border-white/15";
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2500);
       }
     }
 
-    // Efek kilau Liquid Glass mengikuti kursor
     document.querySelectorAll(".liquid-glass").forEach((card) => {
       card.addEventListener("pointermove", (e) => {
         const rect = card.getBoundingClientRect();
@@ -1125,21 +1109,19 @@
       });
     });
 
-    // Jalankan inisialisasi tampilan & intro
     window.applyStoreSettingsToUI({
       digits: window.CURRENT_WA_DIGITS,
       display: window.CURRENT_WA_DISPLAY,
       adminName: window.CURRENT_ADMIN_NAME,
       tiktok: window.CURRENT_TIKTOK,
       instagram: window.CURRENT_INSTAGRAM,
-      discord: window.CURRENT_DISCORD
+      discord: window.CURRENT_DISCORD,
+      dlPerBgl: window.CURRENT_DL_PER_BGL
     });
     startIntroSequence();
   </script>
 
-  <!-- =========================================================
-       FIREBASE REAL-TIME SYNC (WA & SOSIAL MEDIA LAPTOP + HP)
-  ========================================================== -->
+  <!-- FIREBASE REAL-TIME SYNC -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
@@ -1171,6 +1153,7 @@
             const tiktok = data.tiktokUser || "locksstoree";
             const instagram = data.instagramUser || "locksstoree";
             const discord = data.discordUser || "locksstoree";
+            const dlPerBgl = Math.max(1, parseInt(data.dlPerBgl || "100", 10));
 
             localStorage.setItem("locksstoree_wa_digits", digits);
             localStorage.setItem("locksstoree_wa_display", display);
@@ -1178,6 +1161,7 @@
             localStorage.setItem("locksstoree_tiktok", tiktok);
             localStorage.setItem("locksstoree_instagram", instagram);
             localStorage.setItem("locksstoree_discord", discord);
+            localStorage.setItem("locksstoree_dl_per_bgl", String(dlPerBgl));
 
             window.applyStoreSettingsToUI({
               digits,
@@ -1185,7 +1169,8 @@
               adminName,
               tiktok,
               instagram,
-              discord
+              discord,
+              dlPerBgl
             });
           }
         });

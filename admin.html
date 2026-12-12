@@ -5,105 +5,238 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Panel — LOCKS STOREE</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: linear-gradient(135deg, #F2EB28 0%, #F5D20B 48%, #F5B907 100%);
+      color: #0B1220;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255, 252, 168, 0.72) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(245, 185, 7, 0.65) 0%, transparent 50%),
+        linear-gradient(135deg, #F2EB28 0%, #F5D20B 50%, #F5B907 100%);
       min-height: 100vh;
     }
+
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
     .liquid-glass {
-      background: rgba(11, 18, 32, 0.90);
-      backdrop-filter: blur(18px);
+      background: linear-gradient(
+        135deg,
+        rgba(11, 18, 32, 0.9) 0%,
+        rgba(17, 26, 46, 0.85) 55%,
+        rgba(11, 18, 32, 0.92) 100%
+      );
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
       border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 20px 45px rgba(26, 11, 3, 0.35);
+      box-shadow:
+        0 20px 44px -12px rgba(26, 11, 3, 0.4),
+        inset 0 1px 1px rgba(255, 255, 255, 0.3);
     }
   </style>
 </head>
-<body class="flex items-center justify-center p-4 py-10 text-white">
+<body class="antialiased flex flex-col items-center justify-center p-4 sm:p-6">
 
-  <div class="liquid-glass w-full max-w-lg rounded-3xl p-6 sm:p-8 space-y-6">
-    <div class="flex items-center justify-between border-b border-white/10 pb-4">
+  <!-- Container Utama Admin -->
+  <div class="liquid-glass w-full max-w-2xl rounded-3xl p-6 sm:p-8 text-white space-y-6">
+    <!-- Header -->
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4">
       <div>
-        <span class="text-[11px] font-extrabold tracking-widest uppercase text-[#F5D20B]">LOCKS STOREE</span>
-        <h1 class="text-2xl font-extrabold" style="font-family: 'Space Grotesk', sans-serif;">Panel Admin Store</h1>
+        <span class="text-[11px] font-extrabold tracking-[0.2em] uppercase text-[#F5D20B]">LOCKS STOREE CONTROL</span>
+        <h1 class="font-display font-extrabold text-2xl sm:text-3xl">Admin Panel</h1>
       </div>
-      <span id="firebaseStatus" class="px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">
-        Menghubungkan...
-      </span>
+
+      <div class="flex items-center gap-2.5">
+        <span id="cloudStatus" class="px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-bold">
+          ● Menghubungkan Cloud...
+        </span>
+        <a href="index.html" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition">
+          ← Lihat Toko
+        </a>
+      </div>
     </div>
 
-    <!-- Login PIN -->
-    <div id="pinSection" class="space-y-4">
-      <p class="text-xs text-slate-300">Masukkan PIN Admin untuk mengubah nomor WhatsApp &amp; username sosial media (Default: <strong class="text-[#F5D20B]">123456</strong>).</p>
-      <input type="password" id="pinInput" maxlength="8" placeholder="Masukkan PIN Admin"
-        class="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-3 text-center text-lg font-bold tracking-widest text-white focus:outline-none focus:border-[#F5D20B]" />
-      <p id="pinError" class="hidden text-xs text-rose-400 font-semibold">PIN salah, silakan coba lagi.</p>
-      <button type="button" onclick="verifyPin()"
-        class="w-full py-3.5 rounded-2xl bg-[#F5D20B] hover:bg-[#ffe135] text-[#0B1220] font-extrabold text-sm transition cursor-pointer">
-        Buka Panel Admin →
+    <!-- Form Login PIN -->
+    <form id="loginBox" onsubmit="handleAdminLogin(event)" class="space-y-4 py-4">
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-5 space-y-3">
+        <label for="adminPinInput" class="block text-xs font-extrabold uppercase tracking-wider text-slate-300">
+          Masukkan PIN Admin (Default: 123456)
+        </label>
+        <input
+          type="password"
+          id="adminPinInput"
+          placeholder="••••••"
+          required
+          class="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-3 text-center font-mono text-xl tracking-[0.4em] text-white focus:outline-none focus:border-[#F5D20B]"
+        />
+        <p id="loginError" class="hidden text-xs font-bold text-rose-400 text-center">
+          PIN salah! Silakan coba lagi.
+        </p>
+      </div>
+
+      <button type="submit" class="w-full py-3.5 rounded-2xl bg-[#F5D20B] hover:bg-amber-300 text-[#0B1220] font-extrabold text-sm shadow-lg transition cursor-pointer">
+        Buka Pengaturan Admin →
       </button>
-    </div>
+    </form>
 
-    <!-- Form Pengaturan WA & Sosial Media -->
-    <div id="settingsSection" class="hidden space-y-5">
-      <div class="space-y-3">
-        <p class="text-[11px] font-extrabold tracking-widest uppercase text-emerald-300">1. Kontak WhatsApp Resmi</p>
-        <div>
-          <label class="block text-xs font-bold text-slate-300 mb-1">Nama / Label Admin</label>
-          <input type="text" id="adminNameInput" value="Admin Locks Storee"
-            class="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-[#F5D20B]" />
-        </div>
+    <!-- Panel Pengaturan (Terbuka Setelah PIN Benar) -->
+    <form id="settingsForm" onsubmit="saveStoreSettings(event)" class="hidden space-y-6">
 
-        <div>
-          <label class="block text-xs font-bold text-slate-300 mb-1">Nomor WhatsApp Admin</label>
-          <input type="text" id="waNumberInput" placeholder="Contoh: 083823260466"
-            class="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm font-mono font-bold text-white focus:outline-none focus:border-[#F5D20B]" />
-          <p id="formattedPreview" class="text-[11px] text-emerald-300 mt-1 font-mono">Format: +62 814-1326-7155</p>
-        </div>
-      </div>
+      <!-- Section 1: WhatsApp Admin -->
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-5 space-y-4">
+        <h2 class="font-display font-bold text-base text-[#F5D20B] flex items-center gap-2">
+          <span>📱</span> WhatsApp &amp; Identitas Admin
+        </h2>
 
-      <div class="border-t border-white/10 pt-4 space-y-3">
-        <p class="text-[11px] font-extrabold tracking-widest uppercase text-[#F5D20B]">2. Username Sosial Media</p>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">Nama / Label Admin</label>
+            <input
+              type="text"
+              id="inputAdminName"
+              placeholder="Admin Locks Storee"
+              required
+              class="w-full rounded-xl bg-white/10 border border-white/20 px-3.5 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-[#F5D20B]"
+            />
+          </div>
 
-        <div>
-          <label class="block text-xs font-bold text-slate-300 mb-1">Username TikTok (tanpa atau pakai @)</label>
-          <input type="text" id="tiktokInput" placeholder="Contoh: @locksstoree" value="@locksstoree"
-            class="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-[#F5D20B]" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-300 mb-1">Username Instagram (tanpa atau pakai @)</label>
-          <input type="text" id="instagramInput" placeholder="Contoh: @locksstoree" value="@locksstoree"
-            class="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-[#F5D20B]" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-300 mb-1">Username / Invite Discord</label>
-          <input type="text" id="discordInput" placeholder="Contoh: locksstoree atau discord.gg/locksstoree" value="locksstoree"
-            class="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-[#F5D20B]" />
-          <p class="text-[11px] text-slate-400 mt-1">Jika diisi link <span class="font-mono">discord.gg/...</span> akan langsung membuka server invite.</p>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">Nomor WhatsApp (Awali 62 / 08)</label>
+            <input
+              type="text"
+              id="inputWaNumber"
+              placeholder="6281413267155"
+              required
+              class="w-full rounded-xl bg-white/10 border border-white/20 px-3.5 py-2.5 text-sm font-mono font-bold text-white focus:outline-none focus:border-[#F5D20B]"
+            />
+          </div>
         </div>
       </div>
 
-      <button type="button" id="saveBtn" onclick="saveSettings()"
-        class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-[#071318] font-extrabold text-sm transition cursor-pointer">
-        Simpan ke Cloud Firebase ✓
-      </button>
+      <!-- Section 2: Sosial Media Resmi -->
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-5 space-y-4">
+        <h2 class="font-display font-bold text-base text-sky-300 flex items-center gap-2">
+          <span>🌐</span> Sosial Media Resmi Toko
+        </h2>
 
-      <p id="saveMessage" class="hidden text-xs text-center font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 rounded-xl py-2.5 px-3"></p>
-    </div>
+        <div class="grid sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">Username TikTok</label>
+            <input
+              type="text"
+              id="inputTiktok"
+              placeholder="locksstoree"
+              class="w-full rounded-xl bg-white/10 border border-white/20 px-3.5 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-[#F5D20B]"
+            />
+          </div>
 
-    <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
-      <a href="index.html" class="text-slate-300 hover:text-[#F5D20B] font-bold">← Kembali ke Website</a>
-      <span class="text-slate-500">Firebase Sync</span>
-    </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">Username Instagram</label>
+            <input
+              type="text"
+              id="inputInstagram"
+              placeholder="locksstoree"
+              class="w-full rounded-xl bg-white/10 border border-white/20 px-3.5 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-[#F5D20B]"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">Username / Link Discord</label>
+            <input
+              type="text"
+              id="inputDiscord"
+              placeholder="locksstoree"
+              class="w-full rounded-xl bg-white/10 border border-white/20 px-3.5 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-[#F5D20B]"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Rasio Konversi Kalkulator (1 BGL = ? DL) -->
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-5 space-y-3">
+        <h2 class="font-display font-bold text-base text-emerald-300 flex items-center gap-2">
+          <span>🧮</span> Rasio Konversi Kalkulator (DL ↔ BGL)
+        </h2>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+          <span class="text-sm font-extrabold text-white shrink-0">1 BGL =</span>
+          <input
+            type="number"
+            id="inputDlPerBgl"
+            min="1"
+            value="100"
+            required
+            class="w-full sm:w-40 rounded-xl bg-white/10 border border-white/20 px-3.5 py-2.5 text-sm font-mono font-bold text-[#F5D20B] focus:outline-none focus:border-[#F5D20B]"
+          />
+          <span class="text-sm font-extrabold text-sky-300 shrink-0">DL (Default: 100)</span>
+        </div>
+        <p class="text-[11px] text-slate-400">
+          Nilai ini otomatis memperbarui rumus konversi dan badge pada kalkulator di halaman utama.
+        </p>
+      </div>
+
+      <!-- Section 4: Ubah PIN Admin -->
+      <div class="space-y-2">
+        <label class="block text-xs font-bold text-slate-300">Ubah PIN Admin (Opsional)</label>
+        <input
+          type="password"
+          id="inputNewPin"
+          placeholder="Kosongkan jika tidak ingin mengganti PIN"
+          class="w-full rounded-xl bg-white/10 border border-white/20 px-3.5 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-[#F5D20B]"
+        />
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+        <span id="saveFeedback" class="text-xs font-bold text-emerald-300"></span>
+        <button
+          type="submit"
+          id="saveBtn"
+          class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-[#071318] font-extrabold text-sm shadow-lg transition cursor-pointer"
+        >
+          💾 Simpan &amp; Sinkronkan ke Toko
+        </button>
+      </div>
+    </form>
   </div>
+
+  <script>
+    let STORED_ADMIN_PIN = localStorage.getItem("locksstoree_admin_pin") || "123456";
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const entered = document.getElementById("adminPinInput").value.trim();
+      if (entered === STORED_ADMIN_PIN) {
+        document.getElementById("loginBox").classList.add("hidden");
+        document.getElementById("settingsForm").classList.remove("hidden");
+        document.getElementById("loginError").classList.add("hidden");
+      } else {
+        document.getElementById("loginError").classList.remove("hidden");
+      }
+    }
+
+    function formatWaDisplay(digits) {
+      if (digits.startsWith("62") && digits.length >= 11) {
+        const rest = digits.slice(2);
+        return `+62 ${rest.slice(0, 3)}-${rest.slice(3, 7)}-${rest.slice(7)}`;
+      }
+      return "+" + digits;
+    }
+
+    function normalizeWaDigits(raw) {
+      let clean = raw.replace(/\D/g, "");
+      if (clean.startsWith("0")) clean = "62" + clean.slice(1);
+      if (!clean.startsWith("62")) clean = "62" + clean;
+      return clean;
+    }
+  </script>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyC8c83_tjWIg-VdP9cCorWPZTY4GM9wj70",
@@ -119,117 +252,79 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
     const docRef = doc(db, "store_settings", "whatsapp");
+    const statusEl = document.getElementById("cloudStatus");
 
-    let isFirebaseReady = false;
-
-    function normalizePhone(raw) {
-      let digits = String(raw || "").replace(/\D/g, "");
-      if (digits.startsWith("0")) digits = "62" + digits.slice(1);
-      if (!digits.startsWith("62")) digits = "62" + digits;
-      const local = digits.slice(2);
-      const p1 = local.slice(0, 3);
-      const p2 = local.slice(3, 7);
-      const p3 = local.slice(7, 12);
-      const display = `+62 ${[p1, p2, p3].filter(Boolean).join("-")}`;
-      return { digits, display };
-    }
-
-    function cleanHandle(raw, fallback) {
-      const val = String(raw || "").trim().replace(/^@+/, "");
-      return val || fallback;
-    }
-
-    async function initFirebase() {
-      const badge = document.getElementById("firebaseStatus");
-      try {
-        await signInAnonymously(auth);
-        isFirebaseReady = true;
-        badge.textContent = "● Terhubung Cloud";
-        badge.className = "px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30";
+    signInAnonymously(auth)
+      .then(async () => {
+        statusEl.textContent = "● Terhubung Cloud";
+        statusEl.className = "px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold";
 
         const snap = await getDoc(docRef);
-        if (snap.exists()) {
-          const data = snap.data();
-          document.getElementById("adminNameInput").value = data.adminName || "Admin Locks Storee";
-          document.getElementById("waNumberInput").value = data.whatsappDigits || "6281413267155";
-          const norm = normalizePhone(data.whatsappDigits || "6281413267155");
-          document.getElementById("formattedPreview").textContent = "Format: " + norm.display;
+        const data = snap.exists() ? snap.data() : {};
 
-          document.getElementById("tiktokInput").value = "@" + cleanHandle(data.tiktokUser, "locksstoree");
-          document.getElementById("instagramInput").value = "@" + cleanHandle(data.instagramUser, "locksstoree");
-          document.getElementById("discordInput").value = data.discordUser || "locksstoree";
+        if (data.adminPin) {
+          STORED_ADMIN_PIN = String(data.adminPin);
+          localStorage.setItem("locksstoree_admin_pin", STORED_ADMIN_PIN);
         }
-      } catch (err) {
-        console.error("Firebase Admin Error:", err);
-        badge.textContent = "✕ Gagal Koneksi";
-        badge.className = "px-3 py-1 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30";
-      }
-    }
 
-    document.getElementById("waNumberInput").addEventListener("input", (e) => {
-      const norm = normalizePhone(e.target.value);
-      document.getElementById("formattedPreview").textContent = "Format: " + norm.display;
-    });
+        document.getElementById("inputAdminName").value = data.adminName || "Admin Locks Storee";
+        document.getElementById("inputWaNumber").value = data.whatsappDigits || "6281413267155";
+        document.getElementById("inputTiktok").value = data.tiktokUser || "locksstoree";
+        document.getElementById("inputInstagram").value = data.instagramUser || "locksstoree";
+        document.getElementById("inputDiscord").value = data.discordUser || "locksstoree";
+        document.getElementById("inputDlPerBgl").value = data.dlPerBgl || 100;
+      })
+      .catch((err) => {
+        console.error(err);
+        statusEl.textContent = "● Gagal Koneksi";
+        statusEl.className = "px-3 py-1.5 rounded-full bg-rose-500/20 border border-rose-400/30 text-rose-300 text-xs font-bold";
+      });
 
-    window.verifyPin = function () {
-      const pin = document.getElementById("pinInput").value.trim();
-      if (pin === "123456") {
-        document.getElementById("pinSection").classList.add("hidden");
-        document.getElementById("settingsSection").classList.remove("hidden");
-        document.getElementById("pinError").classList.add("hidden");
-      } else {
-        document.getElementById("pinError").classList.remove("hidden");
-      }
-    };
-
-    window.saveSettings = async function () {
-      const btn = document.getElementById("saveBtn");
-      const msg = document.getElementById("saveMessage");
-      const adminName = document.getElementById("adminNameInput").value.trim() || "Admin Locks Storee";
-      const norm = normalizePhone(document.getElementById("waNumberInput").value);
-      const tiktokUser = cleanHandle(document.getElementById("tiktokInput").value, "locksstoree");
-      const instagramUser = cleanHandle(document.getElementById("instagramInput").value, "locksstoree");
-      const discordUser = String(document.getElementById("discordInput").value || "").trim() || "locksstoree";
-
-      if (norm.digits.length < 10) {
-        alert("Nomor WhatsApp tidak valid!");
-        return;
-      }
-
-      btn.disabled = true;
-      btn.textContent = "Menyimpan ke Firebase...";
+    window.saveStoreSettings = async function (e) {
+      e.preventDefault();
+      const saveBtn = document.getElementById("saveBtn");
+      const feedback = document.getElementById("saveFeedback");
+      saveBtn.disabled = true;
+      saveBtn.textContent = "Menyimpan...";
 
       try {
-        if (!isFirebaseReady) await signInAnonymously(auth);
+        const digits = normalizeWaDigits(document.getElementById("inputWaNumber").value);
+        const display = formatWaDisplay(digits);
+        const adminName = document.getElementById("inputAdminName").value.trim() || "Admin Locks Storee";
+        const tiktokUser = document.getElementById("inputTiktok").value.trim().replace(/^@+/, "") || "locksstoree";
+        const instagramUser = document.getElementById("inputInstagram").value.trim().replace(/^@+/, "") || "locksstoree";
+        const discordUser = document.getElementById("inputDiscord").value.trim() || "locksstoree";
+        const dlPerBgl = Math.max(1, parseInt(document.getElementById("inputDlPerBgl").value || "100", 10));
+        const newPin = document.getElementById("inputNewPin").value.trim();
+
+        if (newPin.length >= 4) {
+          STORED_ADMIN_PIN = newPin;
+          localStorage.setItem("locksstoree_admin_pin", newPin);
+        }
+
         await setDoc(docRef, {
-          adminName: adminName,
-          whatsappDigits: norm.digits,
-          whatsappDisplay: norm.display,
-          tiktokUser: tiktokUser,
-          instagramUser: instagramUser,
-          discordUser: discordUser,
-          updatedAt: serverTimestamp()
-        });
+          adminName,
+          whatsappDigits: digits,
+          whatsappDisplay: display,
+          tiktokUser,
+          instagramUser,
+          discordUser,
+          dlPerBgl,
+          adminPin: STORED_ADMIN_PIN,
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
 
-        localStorage.setItem("locksstoree_wa_digits", norm.digits);
-        localStorage.setItem("locksstoree_wa_display", norm.display);
-        localStorage.setItem("locksstoree_admin_name", adminName);
-        localStorage.setItem("locksstoree_tiktok", tiktokUser);
-        localStorage.setItem("locksstoree_instagram", instagramUser);
-        localStorage.setItem("locksstoree_discord", discordUser);
-
-        msg.textContent = "Berhasil disimpan ke Firebase! WA & Sosial Media otomatis terupdate di semua perangkat.";
-        msg.classList.remove("hidden");
+        feedback.textContent = "✓ Berhasil disimpan & langsung aktif di website!";
+        document.getElementById("inputNewPin").value = "";
+        setTimeout(() => { feedback.textContent = ""; }, 4000);
       } catch (err) {
         console.error(err);
-        alert("Gagal menyimpan ke Firebase: " + err.message);
+        feedback.textContent = "✕ Gagal menyimpan ke Cloud. Cek koneksi atau aturan Firestore.";
       } finally {
-        btn.disabled = false;
-        btn.textContent = "Simpan ke Cloud Firebase ✓";
+        saveBtn.disabled = false;
+        saveBtn.textContent = "💾 Simpan & Sinkronkan ke Toko";
       }
     };
-
-    initFirebase();
   </script>
 </body>
 </html>
