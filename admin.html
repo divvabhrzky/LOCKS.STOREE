@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — LOCKS STOREE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #F5D20B;
+      --bg-highlight: #F2EB28;
+      --bg-amber: #F5B907;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F5D20B;
+      background-image:
+        radial-gradient(rgba(44, 16, 4, 0.11) 1px, transparent 1px),
+        radial-gradient(circle at 18% 12%, rgba(242, 235, 40, 0.85) 0%, rgba(242, 235, 40, 0) 48%),
+        radial-gradient(circle at 85% 42%, rgba(245, 185, 7, 0.72) 0%, rgba(245, 185, 7, 0) 52%),
+        linear-gradient(155deg, #F2EB28 0%, #F5D20B 48%, #F5B907 100%);
+      background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%;
+      background-attachment: scroll, fixed, fixed, fixed;
+      color: #180c04;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .liquid-nav {
+      background: linear-gradient(180deg, rgba(10, 18, 32, 0.78) 0%, rgba(7, 13, 24, 0.7) 100%);
+      backdrop-filter: blur(24px) saturate(185%);
+      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 10px 30px -10px rgba(44, 16, 4, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .store-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(16, 28, 48, 0.82) 0%, rgba(9, 17, 32, 0.75) 55%, rgba(12, 22, 40, 0.82) 100%);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow:
+        0 20px 44px -12px rgba(44, 16, 4, 0.38),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.38),
+        inset 0 -1.5px 2px rgba(56, 189, 248, 0.14);
+    }
+
+    .liquid-subpanel {
+      background: rgba(6, 13, 25, 0.62);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .pill-dark {
+      background: linear-gradient(135deg, rgba(14, 24, 42, 0.78) 0%, rgba(8, 15, 28, 0.68) 100%);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 10px 24px -8px rgba(44, 16, 4, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.34);
+      transition: all 0.25s ease;
+    }
+
+    .pill-dark:hover {
+      border-color: rgba(255, 255, 255, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(180deg, rgba(6, 95, 70, 0.9) 0%, rgba(6, 78, 59, 0.86) 100%);
+      border: 1px solid rgba(110, 231, 183, 0.75);
+      box-shadow: 0 10px 24px -4px rgba(6, 78, 59, 0.42), inset 0 1.5px 1px rgba(255, 255, 255, 0.35);
+      transition: all 0.25s ease;
+    }
+
+    .btn-emerald:hover {
+      background: linear-gradient(180deg, rgba(4, 120, 87, 0.95) 0%, rgba(6, 95, 70, 0.9) 100%);
+      border-color: #a7f3d0;
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- TOP ADMIN NAVBAR -->
+  <header class="sticky top-0 z-40 liquid-nav">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-full p-[1.5px] bg-gradient-to-tr from-sky-400/60 via-amber-300/70 to-emerald-400/50">
+          <svg viewBox="0 0 120 120" class="w-full h-full rounded-full overflow-hidden" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="60" fill="#F5D20B" />
+            <g transform="translate(69, 25) rotate(11)">
+              <rect x="6" y="0" width="18" height="3" fill="#38bdf8" />
+              <rect x="3" y="3" width="24" height="3" fill="#7dd3fc" />
+              <rect x="3" y="6" width="6" height="8" fill="#7dd3fc" />
+              <rect x="21" y="6" width="6" height="8" fill="#7dd3fc" />
+              <rect x="0" y="13" width="30" height="22" rx="2" fill="#38bdf8" />
+              <rect x="3" y="15" width="24" height="18" fill="#f0f9ff" />
+              <rect x="11" y="21" width="8" height="4" fill="#22d3ee" />
+            </g>
+            <g transform="rotate(-3.5 60 64)">
+              <text x="16" y="54" font-family="'Fredoka', sans-serif" font-weight="700" font-size="25.5" stroke="#3b1706" stroke-width="7.5" fill="#3b1706">Locks</text>
+              <text x="16" y="54" font-family="'Fredoka', sans-serif" font-weight="700" font-size="25.5" fill="#fde047">Locks</text>
+              <text x="10" y="81.5" font-family="'Fredoka', sans-serif" font-weight="700" font-size="31" stroke="#2c1004" stroke-width="9" fill="#2c1004">Storee</text>
+              <text x="10" y="81.5" font-family="'Fredoka', sans-serif" font-weight="700" font-size="31" fill="#fde047">Storee</text>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <span class="font-extrabold text-sm tracking-wider text-white uppercase block leading-none">
+            LOCKS <span class="text-amber-300">ADMIN</span>
+          </span>
+          <span class="text-[10px] text-slate-400">Halaman Kontrol Terpisah</span>
+        </div>
+      </div>
+
+      <!-- Back to Main Store Link -->
+      <a
+        href="index.html"
+        class="pill-dark px-3.5 py-2 rounded-full text-xs font-bold text-sky-300 hover:text-white inline-flex items-center gap-1.5"
+      >
+        <span>←</span>
+        <span>Kembali ke Website Utama</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN ADMIN CONTAINER -->
+  <main class="flex-1 max-w-xl w-full mx-auto px-4 py-8 sm:py-12 flex items-center justify-center">
+    <div class="store-card rounded-3xl w-full p-6 sm:p-8 border border-amber-400/40">
+
+      <!-- Card Header -->
+      <div class="flex items-center justify-between pb-4 border-b border-white/15">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-extrabold text-white">Panel Khusus Admin</h1>
+            <p class="text-xs text-slate-400">Terhubung langsung ke <code class="text-sky-300">index.html</code></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 1: PIN VERIFICATION -->
+      <div id="admin-pin-view" class="mt-6">
+        <div class="liquid-subpanel rounded-2xl p-5 border-amber-400/25">
+          <p class="text-sm font-bold text-white">Verifikasi Keamanan Admin</p>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+            Masukkan <strong class="text-amber-300">6-digit PIN Admin</strong> untuk mengelola nomor WhatsApp aktif di halaman utama. <span class="text-slate-500">(PIN Default: <code class="text-slate-300">123456</code>)</span>
+          </p>
+
+          <form onsubmit="verifyAdminPin(event)" class="mt-4 space-y-3.5">
+            <input
+              id="admin-pin-input"
+              type="password"
+              inputmode="numeric"
+              maxlength="12"
+              placeholder="Masukkan PIN Admin..."
+              autocomplete="off"
+              class="w-full rounded-xl bg-[#060c16] border border-[#1d3152] focus:border-amber-400 focus:outline-none px-4 py-3.5 text-center text-lg font-extrabold tracking-[0.35em] text-white"
+            />
+
+            <p id="admin-pin-error" class="hidden text-xs font-semibold text-rose-400 text-center">
+              PIN salah! Silakan periksa kembali PIN Admin Anda.
+            </p>
+
+            <button
+              type="submit"
+              class="btn-emerald w-full py-3.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-white cursor-pointer"
+            >
+              Masuk ke Pengaturan Admin →
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- STEP 2: AUTHENTICATED SETTINGS -->
+      <div id="admin-dashboard-view" class="hidden mt-6 space-y-5">
+        <!-- Active Status Banner -->
+        <div class="liquid-subpanel rounded-2xl p-4 border-emerald-400/30">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold tracking-wider text-slate-400 uppercase">Status Aktif di Website Utama</span>
+            <span id="admin-wa-source-badge" class="px-2.5 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/35 text-[10px] font-bold text-sky-300 uppercase">
+              Menghubungkan Cloud...
+            </span>
+          </div>
+          <p id="admin-current-name-display" class="mt-1.5 text-xs font-bold text-sky-300 uppercase tracking-wide">
+            Admin Utama
+          </p>
+          <p id="admin-current-wa-display" class="mt-0.5 text-xl font-extrabold text-emerald-300 tracking-wide">
+            +62 814-1326-7155
+          </p>
+          <p id="admin-current-wa-link-text" class="text-[11px] text-slate-400 mt-0.5 truncate">
+            https://wa.me/6281413267155
+          </p>
+        </div>
+
+        <!-- Edit Form -->
+        <div class="space-y-3.5">
+          <div>
+            <label for="admin-new-name-input" class="block text-xs font-bold text-white mb-1.5">
+              Nama / Label Admin Aktif
+            </label>
+            <input
+              id="admin-new-name-input"
+              type="text"
+              maxlength="32"
+              placeholder="Contoh: Admin Utama / Admin Shift Pagi"
+              oninput="previewAdminNewWa()"
+              class="w-full rounded-xl bg-[#060c16] border border-[#1d3152] focus:border-sky-400 focus:outline-none px-4 py-2.5 text-sm font-semibold text-white"
+            />
+          </div>
+
+          <div>
+            <label for="admin-new-wa-input" class="block text-xs font-bold text-white mb-1.5">
+              Nomor WhatsApp Admin Baru
+            </label>
+            <input
+              id="admin-new-wa-input"
+              type="tel"
+              placeholder="Contoh: 081413267155 atau +62 814-1326-7155"
+              oninput="previewAdminNewWa()"
+              class="w-full rounded-xl bg-[#060c16] border border-[#1d3152] focus:border-sky-400 focus:outline-none px-4 py-3 text-sm font-bold text-white"
+            />
+            <p class="text-[11px] text-slate-400 mt-1.5">
+              Otomatis merapikan format awalan <code class="text-sky-300">08...</code>, <code class="text-sky-300">628...</code>, atau <code class="text-sky-300">+62...</code>.
+            </p>
+          </div>
+
+          <!-- Live Preview -->
+          <div class="liquid-subpanel rounded-xl p-3.5 border-sky-400/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Pratinjau Tampilan &amp; Tautan</p>
+              <p id="admin-preview-formatted" class="text-sm font-extrabold text-white mt-0.5">+62 814-1326-7155</p>
+              <p id="admin-preview-url" class="text-[11px] text-sky-300">wa.me/6281413267155</p>
+            </div>
+            <a
+              id="admin-test-wa-btn"
+              href="https://wa.me/6281413267155?text=Tes%20koneksi%20nomor%20WhatsApp%20Admin%20LOCKS%20STOREE."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="pill-dark px-3.5 py-2 rounded-xl text-xs font-bold text-emerald-300 hover:text-white inline-flex items-center justify-center gap-1.5 shrink-0"
+            >
+              <span>Tes Chat WA</span>
+              <span>↗</span>
+            </a>
+          </div>
+
+          <!-- Feedback Alert -->
+          <div id="admin-feedback-banner" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-semibold"></div>
+
+          <!-- Action Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            <button
+              type="button"
+              onclick="saveAdminWaNumber()"
+              class="btn-emerald py-3 px-4 rounded-xl text-xs sm:text-sm font-bold text-white cursor-pointer"
+            >
+              Simpan &amp; Terapkan ✓
+            </button>
+            <button
+              type="button"
+              onclick="resetDefaultWaNumber()"
+              class="pill-dark py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 hover:text-amber-300 cursor-pointer"
+            >
+              Reset ke Default
+            </button>
+          </div>
+        </div>
+
+        <!-- Change Admin PIN -->
+        <div class="pt-4 border-t border-white/15">
+          <details class="group">
+            <summary class="text-xs font-bold text-slate-300 hover:text-amber-300 cursor-pointer flex items-center justify-between list-none">
+              <span>🔑 Ubah PIN Keamanan Admin</span>
+              <span class="text-[10px] text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <div class="mt-3 flex flex-col sm:flex-row gap-2">
+              <input
+                id="admin-change-pin-input"
+                type="password"
+                inputmode="numeric"
+                maxlength="12"
+                placeholder="PIN Baru (min. 4 angka)"
+                class="flex-1 rounded-xl bg-[#060c16] border border-[#1d3152] focus:border-amber-400 focus:outline-none px-3.5 py-2 text-xs text-white font-bold"
+              />
+              <button
+                type="button"
+                onclick="updateAdminPin()"
+                class="pill-dark px-4 py-2 rounded-xl text-xs font-bold text-amber-300 hover:text-white cursor-pointer shrink-0"
+              >
+                Simpan PIN Baru
+              </button>
+            </div>
+          </details>
+        </div>
+
+        <!-- Footer Controls -->
+        <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+          <a href="index.html" class="text-sky-400 hover:text-sky-300 font-bold">
+            ← Buka Website Utama
+          </a>
+          <button
+            type="button"
+            onclick="lockAdminPanel()"
+            class="text-rose-400 hover:text-rose-300 font-semibold underline cursor-pointer"
+          >
+            Kunci Sesi Admin
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="py-4 text-center text-[11px] font-semibold text-[#2c1608]/80">
+    LOCKS STOREE — Dedicated Admin Control Page (Firebase Cloud Sync)
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // GANTI KONFIGURASI FIREBASE DI BAWAH INI DENGAN MILIK PROJECT ANDA
+    // =========================================================================
+    const manualFirebaseConfig = {
+      apiKey: "AIzaSyC8c83_tjWiG-VdP9cCorMPZTY4GM9wj70",
+      authDomain: "locksstoree.firebaseapp.com",
+      projectId: "locksstoree",
+      storageBucket: "locksstoree.firebasestorage.app",
+      messagingSenderId: "449797328000",
+      appId: "1:449797328000:web:e0ecabd2e7fa7ac68faa65",
+      measurementId: "G-YL8VC1YCNG"
+    };
+
+    const firebaseConfig = typeof __firebase_config !== 'undefined'
+      ? JSON.parse(__firebase_config)
+      : manualFirebaseConfig;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'locks-storee-prod';
+
+    const DEFAULT_WA_RAW = '6281413267155';
+    const DEFAULT_ADMIN_NAME = 'Admin Utama';
+    const DEFAULT_ADMIN_PIN = '123456';
+    const STORAGE_KEY_WA = 'locksstoree_admin_wa_raw';
+    const STORAGE_KEY_NAME = 'locksstoree_admin_name';
+    const STORAGE_KEY_PIN = 'locksstoree_admin_pin';
+
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let isFirebaseReady = false;
+
+    let currentWaRaw = DEFAULT_WA_RAW;
+    let currentWaFormatted = '+62 814-1326-7155';
+    let currentAdminName = DEFAULT_ADMIN_NAME;
+
+    function normalizeIndonesianPhone(input) {
+      if (!input) return null;
+      let digits = String(input).replace(/\D/g, '');
+      if (digits.startsWith('0')) {
+        digits = '62' + digits.slice(1);
+      } else if (digits.startsWith('8')) {
+        digits = '62' + digits;
+      }
+      if (!digits.startsWith('62') || digits.length < 10 || digits.length > 15) {
+        return null;
+      }
+
+      const subscriber = digits.slice(2);
+      let formattedSub = subscriber;
+      if (subscriber.length >= 9) {
+        formattedSub = `${subscriber.slice(0, 3)}-${subscriber.slice(3, 7)}-${subscriber.slice(7)}`;
+      } else if (subscriber.length >= 6) {
+        formattedSub = `${subscriber.slice(0, 3)}-${subscriber.slice(3)}`;
+      }
+
+      return {
+        raw: digits,
+        formatted: `+62 ${formattedSub}`
+      };
+    }
+
+    function renderConfigToUI(raw, name, sourceLabel = 'Default Sistem', isCloud = false) {
+      const parsed = normalizeIndonesianPhone(raw) || normalizeIndonesianPhone(DEFAULT_WA_RAW);
+      currentWaRaw = parsed.raw;
+      currentWaFormatted = parsed.formatted;
+      currentAdminName = name || DEFAULT_ADMIN_NAME;
+
+      document.getElementById('admin-current-name-display').textContent = currentAdminName;
+      document.getElementById('admin-current-wa-display').textContent = currentWaFormatted;
+      document.getElementById('admin-current-wa-link-text').textContent = `https://wa.me/${currentWaRaw}`;
+
+      const badge = document.getElementById('admin-wa-source-badge');
+      badge.textContent = sourceLabel;
+      badge.className = isCloud
+        ? 'px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[10px] font-bold text-emerald-300 uppercase'
+        : 'px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-[10px] font-bold text-amber-300 uppercase';
+
+      document.getElementById('admin-new-name-input').value = currentAdminName;
+      document.getElementById('admin-new-wa-input').value = currentWaFormatted;
+      window.previewAdminNewWa();
+    }
+
+    async function initFirebaseCloud() {
+      // Load local fallback first for instant UI
+      let localRaw = DEFAULT_WA_RAW;
+      let localName = DEFAULT_ADMIN_NAME;
+      try {
+        localRaw = localStorage.getItem(STORAGE_KEY_WA) || DEFAULT_WA_RAW;
+        localName = localStorage.getItem(STORAGE_KEY_NAME) || DEFAULT_ADMIN_NAME;
+      } catch (e) {}
+      renderConfigToUI(localRaw, localName, 'Mode Lokal', false);
+
+      if (!firebaseConfig || !firebaseConfig.apiKey || firebaseConfig.apiKey === 'YOUR_API_KEY') {
+        renderConfigToUI(localRaw, localName, 'Belum Konfigurasi Firebase', false);
+        return;
+      }
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        if (!currentUser) return;
+        isFirebaseReady = true;
+
+        const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'store_settings', 'whatsapp_config');
+        onSnapshot(
+          settingsDocRef,
+          (snap) => {
+            if (snap.exists()) {
+              const data = snap.data();
+              const cloudRaw = data.waRaw || DEFAULT_WA_RAW;
+              const cloudName = data.adminName || DEFAULT_ADMIN_NAME;
+              try {
+                localStorage.setItem(STORAGE_KEY_WA, cloudRaw);
+                localStorage.setItem(STORAGE_KEY_NAME, cloudName);
+              } catch (e) {}
+              renderConfigToUI(cloudRaw, cloudName, 'Firebase Cloud Aktif', true);
+            } else {
+              renderConfigToUI(DEFAULT_WA_RAW, DEFAULT_ADMIN_NAME, 'Cloud Default', true);
+            }
+          },
+          (error) => {
+            console.error('Firestore listener error:', error);
+            renderConfigToUI(localRaw, localName, 'Error Koneksi Cloud', false);
+          }
+        );
+      } catch (err) {
+        console.error('Firebase init failed:', err);
+        renderConfigToUI(localRaw, localName, 'Gagal Koneksi Firebase', false);
+      }
+    }
+
+    function showFeedback(msg, isSuccess = true) {
+      const banner = document.getElementById('admin-feedback-banner');
+      banner.textContent = msg;
+      banner.className = isSuccess
+        ? 'rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-emerald-500/20 border border-emerald-400/40 text-emerald-200'
+        : 'rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-rose-500/20 border border-rose-400/40 text-rose-200';
+      banner.classList.remove('hidden');
+    }
+
+    window.verifyAdminPin = async function(event) {
+      event.preventDefault();
+      const enteredPin = document.getElementById('admin-pin-input').value.trim();
+      let storedPin = DEFAULT_ADMIN_PIN;
+
+      if (isFirebaseReady && db && currentUser) {
+        try {
+          const pinDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'store_settings', 'admin_security');
+          const pinSnap = await getDoc(pinDocRef);
+          if (pinSnap.exists() && pinSnap.data().pin) {
+            storedPin = String(pinSnap.data().pin);
+          } else {
+            storedPin = localStorage.getItem(STORAGE_KEY_PIN) || DEFAULT_ADMIN_PIN;
+          }
+        } catch (e) {
+          storedPin = localStorage.getItem(STORAGE_KEY_PIN) || DEFAULT_ADMIN_PIN;
+        }
+      } else {
+        try {
+          storedPin = localStorage.getItem(STORAGE_KEY_PIN) || DEFAULT_ADMIN_PIN;
+        } catch (e) {}
+      }
+
+      if (enteredPin === storedPin) {
+        document.getElementById('admin-pin-error').classList.add('hidden');
+        document.getElementById('admin-pin-view').classList.add('hidden');
+        document.getElementById('admin-dashboard-view').classList.remove('hidden');
+      } else {
+        document.getElementById('admin-pin-error').classList.remove('hidden');
+      }
+    };
+
+    window.lockAdminPanel = function() {
+      document.getElementById('admin-pin-input').value = '';
+      document.getElementById('admin-dashboard-view').classList.add('hidden');
+      document.getElementById('admin-pin-view').classList.remove('hidden');
+    };
+
+    window.previewAdminNewWa = function() {
+      document.getElementById('admin-feedback-banner').classList.add('hidden');
+      const val = document.getElementById('admin-new-wa-input').value;
+      const parsed = normalizeIndonesianPhone(val);
+      const previewFormatted = document.getElementById('admin-preview-formatted');
+      const previewUrl = document.getElementById('admin-preview-url');
+      const testBtn = document.getElementById('admin-test-wa-btn');
+
+      if (parsed) {
+        previewFormatted.textContent = parsed.formatted;
+        previewFormatted.className = 'text-sm font-extrabold text-white mt-0.5';
+        previewUrl.textContent = `wa.me/${parsed.raw}`;
+        testBtn.href = `https://wa.me/${parsed.raw}?text=${encodeURIComponent('Halo, tes nomor WhatsApp Admin LOCKS STOREE.')}`;
+      } else {
+        previewFormatted.textContent = 'Format nomor belum valid (min. 10 digit)';
+        previewFormatted.className = 'text-xs font-bold text-rose-400 mt-0.5';
+        previewUrl.textContent = 'wa.me/...';
+      }
+    };
+
+    window.saveAdminWaNumber = async function() {
+      const val = document.getElementById('admin-new-wa-input').value;
+      const nameVal = document.getElementById('admin-new-name-input').value.trim() || DEFAULT_ADMIN_NAME;
+      const parsed = normalizeIndonesianPhone(val);
+
+      if (!parsed) {
+        showFeedback('Nomor WhatsApp tidak valid! Masukkan 10–15 digit angka (contoh: 081413267155).', false);
+        return;
+      }
+
+      try {
+        localStorage.setItem(STORAGE_KEY_WA, parsed.raw);
+        localStorage.setItem(STORAGE_KEY_NAME, nameVal);
+      } catch (e) {}
+
+      if (isFirebaseReady && db && currentUser) {
+        try {
+          const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'store_settings', 'whatsapp_config');
+          await setDoc(settingsDocRef, {
+            waRaw: parsed.raw,
+            waFormatted: parsed.formatted,
+            adminName: nameVal,
+            updatedAt: new Date().toISOString()
+          });
+          showFeedback(`Berhasil disimpan ke Firebase Cloud! Semua pengunjung langsung melihat ${parsed.formatted} (${nameVal}).`, true);
+        } catch (err) {
+          console.error('Save Firestore error:', err);
+          showFeedback('Tersimpan lokal, namun gagal sinkron ke Firebase Cloud. Periksa Rules Firestore Anda.', false);
+        }
+      } else {
+        renderConfigToUI(parsed.raw, nameVal, 'Tersimpan Lokal', false);
+        showFeedback(`Tersimpan secara lokal (${parsed.formatted}). Isi firebaseConfig untuk sinkronisasi ke semua pengunjung.`, true);
+      }
+    };
+
+    window.resetDefaultWaNumber = async function() {
+      try {
+        localStorage.removeItem(STORAGE_KEY_WA);
+        localStorage.removeItem(STORAGE_KEY_NAME);
+      } catch (e) {}
+
+      if (isFirebaseReady && db && currentUser) {
+        try {
+          const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'store_settings', 'whatsapp_config');
+          await setDoc(settingsDocRef, {
+            waRaw: DEFAULT_WA_RAW,
+            waFormatted: '+62 814-1326-7155',
+            adminName: DEFAULT_ADMIN_NAME,
+            updatedAt: new Date().toISOString()
+          });
+          showFeedback('Nomor WhatsApp di Firebase Cloud berhasil dikembalikan ke default.', true);
+        } catch (err) {
+          showFeedback('Gagal mereset data di Firebase Cloud.', false);
+        }
+      } else {
+        renderConfigToUI(DEFAULT_WA_RAW, DEFAULT_ADMIN_NAME, 'Default Sistem', false);
+        showFeedback('Nomor WhatsApp berhasil dikembalikan ke pengaturan default.', true);
+      }
+    };
+
+    window.updateAdminPin = async function() {
+      const newPin = document.getElementById('admin-change-pin-input').value.trim();
+      if (!/^\d{4,12}$/.test(newPin)) {
+        showFeedback('PIN baru harus berupa 4 hingga 12 digit angka.', false);
+        return;
+      }
+
+      try {
+        localStorage.setItem(STORAGE_KEY_PIN, newPin);
+      } catch (e) {}
+
+      if (isFirebaseReady && db && currentUser) {
+        try {
+          const pinDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'store_settings', 'admin_security');
+          await setDoc(pinDocRef, {
+            pin: newPin,
+            updatedAt: new Date().toISOString()
+          });
+          document.getElementById('admin-change-pin-input').value = '';
+          showFeedback('PIN Keamanan Admin berhasil diperbarui di Firebase Cloud!', true);
+        } catch (err) {
+          showFeedback('PIN tersimpan lokal, namun gagal disimpan ke Firebase Cloud.', false);
+        }
+      } else {
+        document.getElementById('admin-change-pin-input').value = '';
+        showFeedback('PIN Keamanan Admin berhasil diperbarui di browser ini!', true);
+      }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initFirebaseCloud();
+      document.getElementById('admin-pin-input').focus();
+    });
+  </script>
+</body>
+</html>

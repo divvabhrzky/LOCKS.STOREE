@@ -274,9 +274,259 @@
     .watermark-float {
       animation: floatWatermark 9s ease-in-out infinite;
     }
+
+    /* =========================================================
+       FULL-SCREEN ANIMATED INTRO SPLASH SCREEN (#introOverlay)
+    ========================================================== */
+    #introOverlay {
+      background-color: #F5D20B;
+      background-image:
+        linear-gradient(rgba(44, 16, 4, 0.065) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(44, 16, 4, 0.065) 1px, transparent 1px),
+        radial-gradient(circle at 50% 42%, rgba(255, 251, 214, 0.88) 0%, rgba(242, 235, 40, 0.45) 42%, rgba(245, 185, 7, 0) 76%),
+        linear-gradient(155deg, #F2EB28 0%, #F5D20B 50%, #F5B907 100%);
+      background-size: 38px 38px, 38px 38px, 100% 100%, 100% 100%;
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s ease;
+    }
+
+    #introOverlay.intro-hidden {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(22px) scale(0.97);
+      filter: blur(6px);
+      pointer-events: none;
+      transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .intro-stage.stage-active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+      pointer-events: auto;
+    }
+
+    .intro-stage.stage-exit {
+      opacity: 0;
+      transform: translateY(-20px) scale(1.02);
+      filter: blur(6px);
+      pointer-events: none;
+    }
+
+    /* High-contrast gradient text tuned for yellow-gold background */
+    .intro-gradient-accent {
+      background: linear-gradient(95deg, #0284c7 0%, #0369a1 45%, #047857 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 4px 14px rgba(3, 105, 161, 0.22));
+    }
+
+    /* Liquid Glass Skip Intro Button */
+    .btn-liquid-skip {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(14, 24, 42, 0.78) 0%, rgba(8, 15, 28, 0.68) 100%);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      border: 1.5px solid rgba(255, 255, 255, 0.38);
+      box-shadow:
+        0 14px 32px -8px rgba(44, 16, 4, 0.42),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
+        inset 0 -1px 1px rgba(56, 189, 248, 0.22);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-liquid-skip::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 85%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.65s ease;
+    }
+
+    .btn-liquid-skip:hover {
+      border-color: rgba(255, 255, 255, 0.68);
+      transform: translateY(-2px);
+      box-shadow:
+        0 18px 36px -8px rgba(44, 16, 4, 0.5),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.6);
+    }
+
+    .btn-liquid-skip:hover::after {
+      left: 145%;
+    }
   </style>
 </head>
-<body class="bg-cyber-grid min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
+<body class="bg-cyber-grid min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200 overflow-hidden">
+
+  <!-- =========================================================
+       FULL-SCREEN 2-STAGE INTRO SPLASH SCREEN (#introOverlay)
+  ========================================================== -->
+  <div
+    id="introOverlay"
+    class="fixed inset-0 z-[9999] flex flex-col justify-between overflow-hidden select-none"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Intro Selamat Datang LOCKS STOREE"
+  >
+    <!-- Floating Translucent Watermark Logo 'Locks. Storee' in Intro Background -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div class="watermark-float absolute top-1/2 left-1/2 w-[330px] sm:w-[490px] lg:w-[620px] opacity-[0.15]">
+        <svg viewBox="0 0 360 220" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="introWatermarkGold" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fef9c3" />
+              <stop offset="48%" stop-color="#fde047" />
+              <stop offset="100%" stop-color="#f59e0b" />
+            </linearGradient>
+          </defs>
+          <!-- Pixel-Art Diamond Lock -->
+          <g transform="translate(218, 22) rotate(11) scale(2.15)">
+            <rect x="6" y="0" width="18" height="3" fill="#38bdf8" />
+            <rect x="3" y="3" width="24" height="3" fill="#7dd3fc" />
+            <rect x="3" y="6" width="6" height="8" fill="#7dd3fc" />
+            <rect x="21" y="6" width="6" height="8" fill="#7dd3fc" />
+            <rect x="9" y="3" width="12" height="3" fill="#bae6fd" />
+            <rect x="9" y="6" width="12" height="4" fill="#0284c7" />
+            <rect x="9" y="10" width="12" height="3" fill="#facc15" />
+            <rect x="0" y="13" width="30" height="22" rx="2" fill="#38bdf8" />
+            <rect x="3" y="15" width="24" height="18" fill="#f0f9ff" />
+            <rect x="3" y="15" width="24" height="3" fill="#bae6fd" />
+            <rect x="23" y="15" width="4" height="18" fill="#bae6fd" />
+            <rect x="13" y="19" width="4" height="2" fill="#06b6d4" />
+            <rect x="11" y="21" width="8" height="4" fill="#22d3ee" />
+            <rect x="13" y="22" width="4" height="2" fill="#ffffff" />
+            <rect x="13" y="25" width="4" height="2" fill="#06b6d4" />
+            <rect x="14" y="27" width="2" height="4" fill="#0891b2" />
+          </g>
+          <!-- 3D Wordmark -->
+          <g transform="rotate(-3.5 180 120)">
+            <text x="48" y="96" font-family="'Fredoka', sans-serif" font-weight="700" font-size="56" stroke="#3b1706" stroke-width="15" stroke-linejoin="round" fill="#3b1706">Locks.</text>
+            <text x="48" y="96" font-family="'Fredoka', sans-serif" font-weight="700" font-size="56" fill="url(#introWatermarkGold)">Locks.</text>
+            <text x="34" y="164" font-family="'Fredoka', sans-serif" font-weight="700" font-size="72" stroke="#2c1004" stroke-width="21" stroke-linejoin="round" fill="#2c1004">Storee</text>
+            <text x="34" y="159" font-family="'Fredoka', sans-serif" font-weight="700" font-size="72" stroke="#4a1d08" stroke-width="17" stroke-linejoin="round" fill="#4a1d08">Storee</text>
+            <text x="34" y="159" font-family="'Fredoka', sans-serif" font-weight="700" font-size="72" fill="url(#introWatermarkGold)">Storee</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Center Typography Stages Container -->
+    <div class="relative flex-1 w-full max-w-5xl mx-auto px-4 sm:px-8">
+
+      <!-- STAGE 1: MAU JUAL ATAU BELI DIAMOND LOCK? -->
+      <div id="intro-stage-1" class="intro-stage stage-active">
+        <!-- Flanking Eyebrow -->
+        <div class="flex items-center justify-center gap-3 sm:gap-4 mb-4 sm:mb-5">
+          <span class="w-7 sm:w-11 h-[2px] rounded-full bg-[#0369a1]/70"></span>
+          <span class="text-[11px] sm:text-xs font-extrabold tracking-[0.26em] text-[#1a0b03]/85 uppercase">
+            TOKO DL TERPERCAYA
+          </span>
+          <span class="w-7 sm:w-11 h-[2px] rounded-full bg-[#0369a1]/70"></span>
+        </div>
+
+        <!-- Oversized Bold Two-Line Headline -->
+        <h2 class="font-black tracking-tight uppercase leading-[1.03] text-[34px] sm:text-6xl md:text-7xl lg:text-[78px]">
+          <span class="block text-[#1a0b03] drop-shadow-[0_2px_0_rgba(255,255,255,0.45)]">
+            MAU JUAL ATAU BELI
+          </span>
+          <span class="block mt-1 sm:mt-1.5 intro-gradient-accent">
+            DIAMOND LOCK?
+          </span>
+        </h2>
+
+        <!-- Wide-Tracked Subtitle -->
+        <p class="mt-5 sm:mt-6 text-xs sm:text-base md:text-lg font-extrabold tracking-[0.22em] sm:tracking-[0.28em] text-[#1a0b03]/90 uppercase">
+          SELAMAT DATANG DI
+          <span class="inline-block px-2.5 py-0.5 rounded-lg bg-[#0b1626] text-[#F5D20B] tracking-[0.18em] shadow-sm">
+            LOCKS STOREE
+          </span>
+        </p>
+      </div>
+
+      <!-- STAGE 2: CARI TOKO DL TERBAIK? -->
+      <div id="intro-stage-2" class="intro-stage">
+        <!-- Flanking Eyebrow -->
+        <div class="flex items-center justify-center gap-3 sm:gap-4 mb-4 sm:mb-5">
+          <span class="w-6 sm:w-10 h-[2px] rounded-full bg-[#0369a1]/70"></span>
+          <span class="text-[10px] sm:text-xs font-extrabold tracking-[0.22em] sm:tracking-[0.26em] text-[#1a0b03]/85 uppercase">
+            TRANSAKSI CEPAT, AMAN &amp; TERPERCAYA
+          </span>
+          <span class="w-6 sm:w-10 h-[2px] rounded-full bg-[#0369a1]/70"></span>
+        </div>
+
+        <!-- Oversized Bold Two-Line Headline -->
+        <h2 class="font-black tracking-tight uppercase leading-[1.03] text-[36px] sm:text-6xl md:text-7xl lg:text-[80px]">
+          <span class="block text-[#1a0b03] drop-shadow-[0_2px_0_rgba(255,255,255,0.45)]">
+            CARI TOKO DL
+          </span>
+          <span class="block mt-1 sm:mt-1.5 intro-gradient-accent">
+            TERBAIK?
+          </span>
+        </h2>
+
+        <!-- Wide-Tracked Subtitle -->
+        <p class="mt-5 sm:mt-6 text-xs sm:text-base md:text-lg font-extrabold tracking-[0.22em] sm:tracking-[0.28em] text-[#1a0b03]/90 uppercase">
+          INI DIA
+          <span class="inline-block px-2.5 py-0.5 rounded-lg bg-[#0b1626] text-[#F5D20B] tracking-[0.18em] shadow-sm">
+            LOCKS STOREE
+          </span>
+        </p>
+
+        <!-- Secondary Micro-Tagline -->
+        <p class="mt-3 text-[10px] sm:text-xs font-bold tracking-[0.3em] text-[#2c1608]/75 uppercase">
+          CEPAT &nbsp;•&nbsp; TERPERCAYA &nbsp;•&nbsp; 24/7
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Bottom Persistent Intro Footer Bar -->
+    <div class="relative z-10 pb-8 sm:pb-11 px-4 flex flex-col items-center gap-4">
+      <!-- Domain + Animated Progress Line + Selamat Datang -->
+      <div class="flex items-center justify-center gap-3 sm:gap-4 text-[10px] sm:text-xs font-extrabold tracking-[0.24em] text-[#1a0b03]/80 uppercase">
+        <span>LOCKSSTOREE.COM</span>
+        <div class="w-16 sm:w-24 h-[3px] rounded-full bg-[#1a0b03]/20 overflow-hidden">
+          <div
+            id="intro-progress-fill"
+            class="h-full w-0 bg-gradient-to-r from-[#0369a1] to-[#059669] rounded-full transition-all duration-100 ease-linear"
+          ></div>
+        </div>
+        <span>SELAMAT DATANG</span>
+      </div>
+
+      <!-- Liquid Glass Skip Intro Button -->
+      <button
+        type="button"
+        onclick="skipIntro()"
+        class="btn-liquid-skip rounded-xl px-6 py-3 text-[11px] sm:text-xs font-extrabold tracking-[0.2em] text-white uppercase inline-flex items-center gap-2.5 cursor-pointer"
+      >
+        <span>LEWATI INTRO</span>
+        <span class="text-sky-300 text-sm">→</span>
+      </button>
+    </div>
+  </div>
 
   <!-- Ambient Background Radial Lights + Locks.Storee Watermark & Diagonal Logo Pattern -->
   <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
@@ -571,8 +821,8 @@
 
           <!-- Hero Headline -->
           <h1 class="text-[32px] sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-[#1a0b03] leading-[1.15] max-w-xl">
-            <span class="inline-block px-3 py-0.5 rounded-xl bg-[#1a0b03] text-[#F5D20B] shadow-md">LOCKS.STORE</span><br class="hidden sm:inline" />
-            <span class="text-[#0369a1]"></span> 
+            Kebutuhan <span class="inline-block px-3 py-0.5 rounded-xl bg-[#1a0b03] text-[#F5D20B] shadow-md">growtopiamu,</span><br class="hidden sm:inline" />
+            <span class="text-[#0369a1]">Locks.Storee</span> yang urus
           </h1>
 
           <!-- Subtitle -->
@@ -670,8 +920,8 @@
             <!-- Quick WhatsApp Strip inside Hero Card -->
             <div class="mt-5 pt-4 border-t border-slate-800/90 flex items-center justify-between gap-3">
               <div>
-                <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">WA Admin Resmi</p>
-                <p class="text-xs sm:text-sm font-extrabold text-white">+62 814-1326-7155</p>
+                <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">WA Admin Resmi (<span id="hero-admin-name-display" class="text-sky-300">Admin Utama</span>)</p>
+                <p id="hero-wa-display" class="text-xs sm:text-sm font-extrabold text-white">+62 814-1326-7155</p>
               </div>
               <button
                 type="button"
@@ -925,7 +1175,7 @@
                 <div>
                   <h3 class="text-sm font-bold text-white">Chat Admin &amp; Cek Rate Terbaru</h3>
                   <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">
-                    Hubungi Admin <span class="text-slate-200 font-semibold"></span> untuk menanyakan stok DL/BGL dan rate saat ini.
+                    Hubungi WhatsApp resmi <span id="step1-wa-display" class="text-slate-200 font-semibold">+62 814-1326-7155</span> untuk menanyakan stok DL/BGL dan rate saat ini.
                   </p>
                 </div>
               </div>
@@ -1115,7 +1365,7 @@
             </button>
             <div class="faq-content px-5">
               <p class="pb-4 text-xs text-slate-400 leading-relaxed">
-                Pastikan kamu hanya bertransaksi melalui nomor WhatsApp resmi yang tertera di website ini yaitu <strong class="text-emerald-300">+62 814-1326-7155</strong>.
+                Pastikan kamu hanya bertransaksi melalui nomor WhatsApp resmi yang tertera di website ini yaitu <strong id="faq-wa-display" class="text-emerald-300">+62 814-1326-7155</strong>.
               </p>
             </div>
           </div>
@@ -1167,13 +1417,13 @@
                 </span>
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-[10px] font-bold text-emerald-300 uppercase tracking-wide">
                   <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 dot-pulse"></span>
-                  Online • Fast Response
+                  Online
                 </span>
               </div>
 
               <div class="mt-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <p class="text-[11px] text-slate-400">Nomor Telepon / WA</p>
+                  <p class="text-[11px] text-slate-400">Admin Aktif: <span id="contact-admin-name-display" class="text-sky-300 font-semibold">Admin Utama</span></p>
                   <p id="official-wa-display" class="text-lg sm:text-xl font-extrabold tracking-wide text-white select-all mt-0.5">
                     +62 814-1326-7155
                   </p>
@@ -1196,6 +1446,7 @@
 
             <div class="mt-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <a
+                id="contact-wa-direct-link"
                 href="https://wa.me/6281413267155?text=Halo%20admin%20LOCKS%20STOREE%2C%20saya%20mau%20tanya%20stok%20%26%20harga%20DL%2FBGL."
                 target="_blank"
                 rel="noopener noreferrer"
@@ -1330,17 +1581,37 @@
           </svg>
         </div>
         <div>
-          <span class="font-extrabold text-xs tracking-wider text-white uppercase block">
+          <span class="font-extrabold text-sm tracking-wider text-white uppercase block leading-none">
             LOCKS <span class="text-sky-400">STOREE</span>
           </span>
-          <span class="text-[11px] text-slate-400"></span>
+          <span class="text-[10px] text-slate-400 tracking-wide">Trusted Growtopia Store</span>
         </div>
       </div>
 
-      <!-- Right Copyright -->
-      <p class="text-[11px] text-slate-500 text-center sm:text-right">
-        © 2026 LOCKS STOREE. All rights reserved.
-      </p>
+      <!-- Right Copyright + Replay Intro & Admin Panel Trigger -->
+      <div class="flex flex-wrap items-center justify-center sm:justify-end gap-3 sm:gap-4 text-center sm:text-right">
+        <a
+          href="admin.html"
+          class="pill-dark px-3 py-1.5 rounded-lg text-[11px] font-semibold text-amber-300 hover:text-amber-200 inline-flex items-center gap-1.5"
+          title="Buka Halaman Khusus Admin (admin.html)"
+        >
+          <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Admin Panel</span>
+        </a>
+        <button
+          type="button"
+          onclick="replayIntro()"
+          class="text-[11px] font-semibold text-sky-400 hover:text-sky-300 underline decoration-sky-400/40 underline-offset-4 cursor-pointer transition-colors"
+        >
+          Putar Ulang Intro
+        </button>
+        <p class="text-[11px] text-slate-400">
+          © 2026 LOCKS STOREE. All rights reserved.
+        </p>
+      </div>
     </div>
   </footer>
 
@@ -1371,7 +1642,7 @@
       </div>
 
       <p class="mt-2 text-xs text-slate-400">
-        Sesuaikan pesan di bawah ini sebelum diarahkan ke WhatsApp admin resmi kami (<span class="text-emerald-400 font-semibold">+62 814-1326-7155</span>):
+        Sesuaikan pesan di bawah ini sebelum diarahkan ke WhatsApp admin resmi kami (<span id="modal-wa-display" class="text-emerald-400 font-semibold">+62 814-1326-7155</span>):
       </p>
 
       <!-- Quick Preset Chips -->
@@ -1431,8 +1702,168 @@
        JAVASCRIPT INTERACTIONS
   ========================================================== -->
   <script>
-    // Nomor WhatsApp admin resmi LOCKS STOREE (+62 814-1326-7155)
-    const ADMIN_WA_NUMBER = '6281413267155';
+    // =========================================================
+    // 2-STAGE INTRO SPLASH SCREEN CONTROLLER
+    // =========================================================
+    const introOverlay = document.getElementById('introOverlay');
+    const introStage1 = document.getElementById('intro-stage-1');
+    const introStage2 = document.getElementById('intro-stage-2');
+    const introProgressFill = document.getElementById('intro-progress-fill');
+
+    let introStageTimer = null;
+    let introAutoCloseTimer = null;
+    let introProgressInterval = null;
+
+    function startIntroSequence() {
+      clearTimeout(introStageTimer);
+      clearTimeout(introAutoCloseTimer);
+      clearInterval(introProgressInterval);
+
+      document.body.classList.add('overflow-hidden');
+      introOverlay.classList.remove('intro-hidden');
+
+      introStage1.classList.remove('stage-exit');
+      introStage1.classList.add('stage-active');
+      introStage2.classList.remove('stage-active', 'stage-exit');
+      if (introProgressFill) introProgressFill.style.width = '0%';
+
+      const totalDuration = 4800;
+      const stageSwitchTime = 2300;
+      const startTime = Date.now();
+
+      introProgressInterval = setInterval(() => {
+        const elapsed = Date.now() - startTime;
+        const pct = Math.min(100, (elapsed / totalDuration) * 100);
+        if (introProgressFill) {
+          introProgressFill.style.width = `${pct}%`;
+        }
+        if (pct >= 100) {
+          clearInterval(introProgressInterval);
+        }
+      }, 40);
+
+      introStageTimer = setTimeout(() => {
+        introStage1.classList.remove('stage-active');
+        introStage1.classList.add('stage-exit');
+        introStage2.classList.add('stage-active');
+      }, stageSwitchTime);
+
+      introAutoCloseTimer = setTimeout(() => {
+        skipIntro();
+      }, totalDuration);
+    }
+
+    function skipIntro() {
+      clearTimeout(introStageTimer);
+      clearTimeout(introAutoCloseTimer);
+      clearInterval(introProgressInterval);
+      if (introProgressFill) introProgressFill.style.width = '100%';
+      introOverlay.classList.add('intro-hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function replayIntro() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      startIntroSequence();
+    }
+
+    // =========================================================
+    // WHATSAPP CONFIG SYNC (Connected to admin.html via localStorage)
+    // =========================================================
+    const DEFAULT_WA_RAW = '6281413267155';
+    const DEFAULT_ADMIN_NAME = 'Admin Utama';
+    const STORAGE_KEY_WA = 'locksstoree_admin_wa_raw';
+    const STORAGE_KEY_NAME = 'locksstoree_admin_name';
+
+    let ADMIN_WA_NUMBER = DEFAULT_WA_RAW;
+    let ADMIN_WA_FORMATTED = '+62 814-1326-7155';
+    let ADMIN_ACTIVE_NAME = DEFAULT_ADMIN_NAME;
+
+    function normalizeIndonesianPhone(input) {
+      if (!input) return null;
+      let digits = String(input).replace(/\D/g, '');
+      if (digits.startsWith('0')) {
+        digits = '62' + digits.slice(1);
+      } else if (digits.startsWith('8')) {
+        digits = '62' + digits;
+      }
+      if (!digits.startsWith('62') || digits.length < 10 || digits.length > 15) {
+        return null;
+      }
+
+      const subscriber = digits.slice(2);
+      let formattedSub = subscriber;
+      if (subscriber.length >= 9) {
+        formattedSub = `${subscriber.slice(0, 3)}-${subscriber.slice(3, 7)}-${subscriber.slice(7)}`;
+      } else if (subscriber.length >= 6) {
+        formattedSub = `${subscriber.slice(0, 3)}-${subscriber.slice(3)}`;
+      }
+
+      return {
+        raw: digits,
+        formatted: `+62 ${formattedSub}`
+      };
+    }
+
+    function applyWhatsAppToUI(rawDigits, formattedText, adminName = DEFAULT_ADMIN_NAME) {
+      ADMIN_WA_NUMBER = rawDigits;
+      ADMIN_WA_FORMATTED = formattedText;
+      ADMIN_ACTIVE_NAME = adminName || DEFAULT_ADMIN_NAME;
+
+      const textTargets = [
+        'hero-wa-display',
+        'step1-wa-display',
+        'faq-wa-display',
+        'official-wa-display',
+        'modal-wa-display'
+      ];
+      textTargets.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = formattedText;
+      });
+
+      const nameTargets = [
+        'hero-admin-name-display',
+        'contact-admin-name-display'
+      ];
+      nameTargets.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = ADMIN_ACTIVE_NAME;
+      });
+
+      const contactDirectLink = document.getElementById('contact-wa-direct-link');
+      if (contactDirectLink) {
+        const defaultIntroText = encodeURIComponent('Halo admin LOCKS STOREE, saya mau tanya stok & harga DL/BGL.');
+        contactDirectLink.href = `https://wa.me/${rawDigits}?text=${defaultIntroText}`;
+      }
+
+      if (typeof updateWaHref === 'function') {
+        updateWaHref();
+      }
+    }
+
+    function loadSavedWhatsAppConfig() {
+      try {
+        const savedRaw = localStorage.getItem(STORAGE_KEY_WA);
+        const savedName = localStorage.getItem(STORAGE_KEY_NAME) || DEFAULT_ADMIN_NAME;
+        if (savedRaw) {
+          const parsed = normalizeIndonesianPhone(savedRaw);
+          if (parsed) {
+            applyWhatsAppToUI(parsed.raw, parsed.formatted, savedName);
+            return;
+          }
+        }
+      } catch (e) {}
+      const def = normalizeIndonesianPhone(DEFAULT_WA_RAW);
+      applyWhatsAppToUI(def.raw, def.formatted, DEFAULT_ADMIN_NAME);
+    }
+
+    // Real-time cross-tab synchronization when admin.html updates WhatsApp config
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEY_WA || e.key === STORAGE_KEY_NAME) {
+        loadSavedWhatsAppConfig();
+      }
+    });
 
     // Mobile Menu Toggle Logic
     const menuToggle = document.getElementById('menu-toggle');
@@ -1516,9 +1947,9 @@
       }
     }
 
-    // Copy official WhatsApp number (+62 814-1326-7155) helper
+    // Copy official WhatsApp number helper (dynamic based on current active number)
     function copyOfficialWaNumber() {
-      const rawNumber = '+62 814-1326-7155';
+      const rawNumber = ADMIN_WA_FORMATTED;
       const labelEl = document.getElementById('copy-wa-number-label');
       const tempInput = document.createElement('input');
       tempInput.value = rawNumber;
@@ -1610,8 +2041,86 @@
       });
     });
 
-    // Initialize calculator preview on load
+    // Initialize saved WhatsApp config, calculator preview & intro sequence on load
+    loadSavedWhatsAppConfig();
     updateCalcPreview();
+    startIntroSequence();
+  </script>
+
+  <!-- Firebase Realtime Sync Module (Synchronized with admin.html) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // GANTI KONFIGURASI FIREBASE DI BAWAH INI DENGAN MILIK PROJECT ANDA
+    // (Harus sama persis dengan yang ada di admin.html)
+    // =========================================================================
+    const manualFirebaseConfig = {
+      apiKey: "AIzaSyC8c83_tjWiG-VdP9cCorMPZTY4GM9wj70",
+      authDomain: "locksstoree.firebaseapp.com",
+      projectId: "locksstoree",
+      storageBucket: "locksstoree.firebasestorage.app",
+      messagingSenderId: "449797328000",
+      appId: "1:449797328000:web:e0ecabd2e7fa7ac68faa65",
+      measurementId: "G-YL8VC1YCNG"
+    };
+
+    const firebaseConfig = typeof __firebase_config !== 'undefined'
+      ? JSON.parse(__firebase_config)
+      : manualFirebaseConfig;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'locks-storee-prod';
+
+    async function connectStoreToFirebase() {
+      if (!firebaseConfig || !firebaseConfig.apiKey || firebaseConfig.apiKey === 'YOUR_API_KEY') {
+        return;
+      }
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let user = null;
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          user = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          user = cred.user;
+        }
+
+        if (!user) return;
+
+        const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'store_settings', 'whatsapp_config');
+        onSnapshot(
+          settingsDocRef,
+          (snap) => {
+            if (snap.exists()) {
+              const data = snap.data();
+              const raw = data.waRaw || '6281413267155';
+              const name = data.adminName || 'Admin Utama';
+              const parsed = normalizeIndonesianPhone(raw);
+              if (parsed) {
+                try {
+                  localStorage.setItem('locksstoree_admin_wa_raw', parsed.raw);
+                  localStorage.setItem('locksstoree_admin_name', name);
+                } catch (e) {}
+                applyWhatsAppToUI(parsed.raw, parsed.formatted, name);
+              }
+            }
+          },
+          (error) => {
+            console.error('Firestore public listener error:', error);
+          }
+        );
+      } catch (err) {
+        console.error('Firebase connection skipped:', err);
+      }
+    }
+
+    connectStoreToFirebase();
   </script>
 </body>
 </html>
