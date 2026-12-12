@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOCKS.STOREE — Growtopia Item Store (DL & BGL)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #F5D20B;
+      --bg-highlight: #F2EB28;
+      --bg-amber: #F5B907;
+      --bg-card: #0a1220;
+      --border-subtle: #162338;
+      --accent-emerald: #10b981;
+      --accent-sky: #0284c7;
+      --accent-gold: #facc15;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: #180c04;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    /* Multi-tone layered yellow-gold gradient + subtle dot matrix */
+    .bg-cyber-grid {
+      background-color: #F5D20B;
+      background-image:
+        radial-gradient(rgba(44, 16, 4, 0.11) 1px, transparent 1px),
+        radial-gradient(circle at 18% 12%, rgba(242, 235, 40, 0.85) 0%, rgba(242, 235, 40, 0) 48%),
+        radial-gradient(circle at 85% 42%, rgba(245, 185, 7, 0.72) 0%, rgba(245, 185, 7, 0) 52%),
+        radial-gradient(circle at 22% 78%, rgba(242, 235, 40, 0.65) 0%, rgba(242, 235, 40, 0) 50%),
+        linear-gradient(155deg, #F2EB28 0%, #F5D20B 48%, #F5B907 100%);
+      background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+      background-attachment: scroll, fixed, fixed, fixed, fixed;
+    }
+
+    /* Ambient glow blobs tuned for luminous yellow-gold depth */
+    .glow-emerald {
+      background: radial-gradient(circle, rgba(255, 251, 214, 0.65) 0%, rgba(242, 235, 40, 0.25) 45%, rgba(255, 255, 255, 0) 72%);
+    }
+
+    .glow-sky {
+      background: radial-gradient(circle, rgba(245, 175, 5, 0.45) 0%, rgba(254, 240, 138, 0.2) 50%, rgba(254, 240, 138, 0) 74%);
+    }
+
+    /* Pill buttons & badges (high-contrast dark obsidian pills over yellow) */
+    .pill-dark {
+      background: rgba(11, 19, 34, 0.94);
+      border: 1px solid rgba(44, 16, 4, 0.25);
+      box-shadow: 0 6px 16px -6px rgba(44, 16, 4, 0.35);
+      backdrop-filter: blur(8px);
+      transition: all 0.25s ease;
+    }
+
+    .pill-dark:hover {
+      border-color: rgba(16, 185, 129, 0.6);
+      background: rgba(15, 26, 46, 0.98);
+      transform: translateY(-1px);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(180deg, #065f46 0%, #064e3b 100%);
+      border: 1px solid rgba(52, 211, 153, 0.75);
+      box-shadow: 0 8px 22px -4px rgba(6, 78, 59, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-emerald:hover {
+      background: linear-gradient(180deg, #047857 0%, #065f46 100%);
+      border-color: #6ee7b7;
+      box-shadow: 0 10px 26px -4px rgba(6, 78, 59, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .btn-emerald:active {
+      transform: translateY(0);
+    }
+
+    /* Service & CTA Cards (Deep contrast dark cards standing out cleanly on #F5D20B) */
+    .store-card {
+      background: linear-gradient(165deg, #0c1627 0%, #070e1b 100%);
+      border: 1.5px solid rgba(44, 16, 4, 0.22);
+      box-shadow: 0 18px 36px -12px rgba(44, 16, 4, 0.38);
+      transition: all 0.3s ease;
+    }
+
+    .store-card:hover {
+      border-color: rgba(14, 165, 233, 0.65);
+      box-shadow: 0 22px 42px -10px rgba(44, 16, 4, 0.48);
+      transform: translateY(-3px);
+    }
+
+    /* Hamburger button glow */
+    .menu-toggle-box {
+      background: rgba(11, 20, 35, 0.95);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.2);
+      transition: all 0.2s ease;
+    }
+
+    .menu-toggle-box:hover {
+      border-color: rgba(56, 189, 248, 0.7);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.32);
+    }
+
+    /* Mobile Drawer Animation */
+    #mobile-menu {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    #mobile-menu.open {
+      max-height: 400px;
+      opacity: 1;
+    }
+
+    /* FAQ Accordion Animation */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, opacity 0.25s ease;
+      opacity: 0;
+    }
+
+    .faq-item.active .faq-content {
+      max-height: 220px;
+      opacity: 1;
+    }
+
+    .faq-item.active .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Subtle pulse for status dot */
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.88); }
+    }
+
+    .dot-pulse {
+      animation: pulseDot 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-cyber-grid min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Ambient Background Radial Lights -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="glow-sky w-[480px] h-[480px] rounded-full absolute -top-24 left-1/2 -translate-x-1/2 opacity-75"></div>
+    <div class="glow-emerald w-[440px] h-[440px] rounded-full absolute top-[35%] -right-28 opacity-80"></div>
+    <div class="glow-sky w-[420px] h-[420px] rounded-full absolute bottom-[10%] -left-24 opacity-65"></div>
+  </div>
+
+  <!-- =========================================================
+       STICKY NAVBAR (Responsive Mobile Drawer + Full Desktop Nav)
+  ========================================================== -->
+  <header class="sticky top-0 z-50 bg-[#060b14]/95 backdrop-blur-xl border-b border-[#2c1004]/25 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[74px] flex items-center justify-between gap-3">
+
+      <!-- Brand Logo + Wordmark -->
+      <a href="#" class="flex items-center gap-2.5 sm:gap-3 group shrink-0" aria-label="LOCKS.STOREE Home">
+        <!-- Custom SVG Logo replicating Locks. Storee -->
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full p-[1.5px] bg-gradient-to-tr from-sky-400/60 via-amber-300/70 to-emerald-400/50 shadow-[0_0_16px_rgba(250,204,21,0.28)] group-hover:scale-105 transition-transform">
+          <svg viewBox="0 0 120 120" class="w-full h-full rounded-full overflow-hidden" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="textGoldFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fef9c3" />
+                <stop offset="45%" stop-color="#fde047" />
+                <stop offset="100%" stop-color="#f59e0b" />
+              </linearGradient>
+              <filter id="logoShadow" x="-15%" y="-15%" width="130%" height="135%">
+                <feDropShadow dx="0" dy="3.5" stdDeviation="2" flood-color="#291205" flood-opacity="0.7" />
+              </filter>
+            </defs>
+
+            <!-- Base yellow circle matching Area #2 (#F5D20B) -->
+            <circle cx="60" cy="60" r="60" fill="#F5D20B" />
+
+            <!-- Pixel-Art Diamond Lock -->
+            <g transform="translate(69, 25) rotate(11)">
+              <rect x="6" y="0" width="18" height="3" fill="#38bdf8" />
+              <rect x="3" y="3" width="24" height="3" fill="#7dd3fc" />
+              <rect x="3" y="6" width="6" height="8" fill="#7dd3fc" />
+              <rect x="21" y="6" width="6" height="8" fill="#7dd3fc" />
+              <rect x="9" y="3" width="12" height="3" fill="#bae6fd" />
+              <rect x="9" y="6" width="12" height="4" fill="#0284c7" />
+              <rect x="9" y="10" width="12" height="3" fill="#facc15" />
+
+              <rect x="0" y="13" width="30" height="22" rx="2" fill="#38bdf8" />
+              <rect x="3" y="15" width="24" height="18" fill="#f0f9ff" />
+              <rect x="3" y="15" width="24" height="3" fill="#bae6fd" />
+              <rect x="23" y="15" width="4" height="18" fill="#bae6fd" />
+
+              <rect x="13" y="19" width="4" height="2" fill="#06b6d4" />
+              <rect x="11" y="21" width="8" height="4" fill="#22d3ee" />
+              <rect x="13" y="22" width="4" height="2" fill="#ffffff" />
+              <rect x="13" y="25" width="4" height="2" fill="#06b6d4" />
+              <rect x="14" y="27" width="2" height="4" fill="#0891b2" />
+            </g>
+
+            <!-- 3D Brown Extruded Wordmark Group -->
+            <g filter="url(#logoShadow)" transform="rotate(-3.5 60 64)">
+              <text x="14" y="54"
+                    font-family="'Fredoka', 'Arial Rounded MT Bold', sans-serif"
+                    font-weight="700"
+                    font-size="25.5"
+                    letter-spacing="-0.5"
+                    stroke="#3b1706"
+                    stroke-width="7.5"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    fill="#3b1706">Locks.</text>
+              <text x="14" y="54"
+                    font-family="'Fredoka', 'Arial Rounded MT Bold', sans-serif"
+                    font-weight="700"
+                    font-size="25.5"
+                    letter-spacing="-0.5"
+                    fill="url(#textGoldFill)">Locks.</text>
+
+              <text x="10" y="84"
+                    font-family="'Fredoka', 'Arial Rounded MT Bold', sans-serif"
+                    font-weight="700"
+                    font-size="31"
+                    letter-spacing="-0.5"
+                    stroke="#2c1004"
+                    stroke-width="10.5"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    fill="#2c1004">Storee</text>
+              <text x="10" y="81.5"
+                    font-family="'Fredoka', 'Arial Rounded MT Bold', sans-serif"
+                    font-weight="700"
+                    font-size="31"
+                    letter-spacing="-0.5"
+                    stroke="#4a1d08"
+                    stroke-width="8.5"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    fill="#4a1d08">Storee</text>
+              <text x="10" y="81.5"
+                    font-family="'Fredoka', 'Arial Rounded MT Bold', sans-serif"
+                    font-weight="700"
+                    font-size="31"
+                    letter-spacing="-0.5"
+                    fill="url(#textGoldFill)">Storee</text>
+            </g>
+          </svg>
+        </div>
+
+        <span class="font-extrabold text-[15px] sm:text-base tracking-wider text-white uppercase">
+          LOCKS<span class="text-sky-400">.</span>STOREE
+        </span>
+      </a>
+
+      <!-- Desktop Inline Navigation -->
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-semibold tracking-wider text-slate-300 uppercase">
+        <a href="#service" class="hover:text-sky-400 transition-colors">Layanan</a>
+        <a href="#kalkulator" class="hover:text-sky-400 transition-colors">Kalkulator</a>
+        <a href="#cara-order" class="hover:text-sky-400 transition-colors">Cara Order</a>
+        <a href="#why-us" class="hover:text-sky-400 transition-colors">Keunggulan</a>
+        <a href="#faq" class="hover:text-sky-400 transition-colors">FAQ</a>
+        <a href="#contact" class="hover:text-sky-400 transition-colors">Kontak</a>
+      </nav>
+
+      <!-- Right Controls: Hamburger Toggle + Chat Sekarang Pill -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Glowing Hamburger Button (Mobile & Tablet) -->
+        <button
+          id="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Buka menu navigasi"
+          class="lg:hidden menu-toggle-box w-9 h-9 rounded-lg flex flex-col items-center justify-center gap-[4px] cursor-pointer"
+        >
+          <span id="bar-1" class="w-4 h-[1.8px] bg-slate-100 rounded-full transition-transform duration-200"></span>
+          <span id="bar-2" class="w-4 h-[1.8px] bg-slate-100 rounded-full transition-opacity duration-200"></span>
+          <span id="bar-3" class="w-4 h-[1.8px] bg-slate-100 rounded-full transition-transform duration-200"></span>
+        </button>
+
+        <!-- Chat Sekarang CTA Pill -->
+        <button
+          type="button"
+          onclick="openWhatsAppModal('Halo admin LOCKS.STOREE, saya mau tanya stok & rate DL/BGL terbaru.')"
+          class="btn-emerald rounded-full px-3.5 py-2 sm:px-4 sm:py-2 text-xs sm:text-[13px] font-semibold text-white flex items-center gap-1.5 cursor-pointer shrink-0"
+        >
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 dot-pulse"></span>
+          <span>Chat Sekarang</span>
+          <span id="header-arrow" class="text-emerald-300 text-xs transition-transform">→</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Dropdown Drawer -->
+    <div id="mobile-menu" class="lg:hidden bg-[#080f1c]/98 border-t border-[#15233a] px-6">
+      <nav class="py-4 grid grid-cols-2 gap-3 text-sm font-semibold tracking-wide text-slate-300 uppercase">
+        <a href="#service" class="mobile-nav-link py-2 hover:text-sky-400 transition-colors">Layanan DL/BGL</a>
+        <a href="#kalkulator" class="mobile-nav-link py-2 hover:text-sky-400 transition-colors">Kalkulator Order</a>
+        <a href="#cara-order" class="mobile-nav-link py-2 hover:text-sky-400 transition-colors">Cara Order</a>
+        <a href="#why-us" class="mobile-nav-link py-2 hover:text-sky-400 transition-colors">Keunggulan</a>
+        <a href="#faq" class="mobile-nav-link py-2 hover:text-sky-400 transition-colors">FAQ</a>
+        <a href="#contact" class="mobile-nav-link py-2 hover:text-sky-400 transition-colors">Kontak WA</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT (Adaptive Mobile 1-Col -> PC Multi-Column)
+  ========================================================== -->
+  <main class="relative z-10 flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8">
+
+    <!-- 1. HERO SECTION (2 Columns on PC, Stacked Centered on Mobile) -->
+    <section class="relative pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-20 lg:pb-20">
+
+      <!-- Giant Faint Watermark "LS" -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none select-none absolute top-6 lg:top-8 left-1/2 lg:left-1/4 -translate-x-1/2 -rotate-12 text-[150px] sm:text-[210px] font-black tracking-tighter text-[#2c1004]/[0.06] leading-none"
+      >
+        LS
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+        <!-- Left Hero Content -->
+        <div class="lg:col-span-7 text-center lg:text-left flex flex-col items-center lg:items-start">
+          <!-- Eyebrow Status Pill -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0b1626] border border-[#2c1004]/25 mb-5 shadow-md">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 dot-pulse shadow-[0_0_8px_#34d399]"></span>
+            <span class="text-[11px] sm:text-xs font-bold tracking-[0.16em] text-sky-300 uppercase">
+              GROWTOPIA ITEM STORE • TRUSTED
+            </span>
+          </div>
+
+          <!-- Hero Headline -->
+          <h1 class="text-[32px] sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-[#1a0b03] leading-[1.15] max-w-xl">
+            Kebutuhan <span class="inline-block px-3 py-0.5 rounded-xl bg-[#1a0b03] text-[#F5D20B] shadow-md">Growtopia</span>-mu,<br class="hidden sm:inline" />
+            Kami yang Urus.
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="mt-4 sm:mt-5 text-[14px] sm:text-base lg:text-[17px] text-[#2c1608]/90 font-medium leading-relaxed max-w-xl">
+            Melayani jual-beli <strong class="text-[#140702] font-extrabold">Diamond Lock (DL), Blue Gem Lock (BGL), &amp; Paket Grosir</strong> dengan proses super cepat, aman, dan transparan. Cek stok &amp; rate terbaru langsung bersama admin.
+          </p>
+
+          <!-- Trust Pills -->
+          <div class="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+            <span class="pill-dark px-3.5 py-2 rounded-full text-xs font-medium text-slate-200 inline-flex items-center gap-1.5">
+              <span class="text-amber-400">⚡</span> Fast Response 1–3 Menit
+            </span>
+            <span class="pill-dark px-3.5 py-2 rounded-full text-xs font-medium text-slate-200 inline-flex items-center gap-1.5">
+              <span class="text-emerald-400 text-[10px]">●</span> Online Setiap Hari
+            </span>
+            <span class="pill-dark px-3.5 py-2 rounded-full text-xs font-medium text-slate-200 inline-flex items-center gap-1.5">
+              <span class="text-sky-300">★</span> Rate Kompetitif
+            </span>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3.5 w-full sm:w-auto">
+            <button
+              type="button"
+              onclick="openWhatsAppModal('Halo admin LOCKS.STOREE, saya mau cek stok & rate DL / BGL hari ini.')"
+              class="btn-emerald inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-semibold text-white cursor-pointer w-full sm:w-auto"
+            >
+              <span>Order via WhatsApp</span>
+              <span class="text-emerald-300 text-sm">↗</span>
+            </button>
+
+            <a
+              href="#service"
+              class="pill-dark inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full text-sm font-semibold text-slate-100 w-full sm:w-auto"
+            >
+              <span>Lihat Katalog</span>
+              <span class="text-sky-400 text-sm">↓</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Hero Interactive Status & Quick Info Panel (Fills desktop gracefully & stays crisp on mobile) -->
+        <div class="lg:col-span-5 w-full max-w-md mx-auto lg:max-w-none">
+          <div class="store-card rounded-3xl p-6 sm:p-7 relative overflow-hidden">
+            <div class="pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-emerald-500/15 blur-2xl"></div>
+
+            <!-- Panel Header -->
+            <div class="flex items-center justify-between pb-4 border-b border-slate-800/90">
+              <div>
+                <p class="text-[11px] font-bold tracking-[0.16em] text-sky-400 uppercase">LIVE STORE STATUS</p>
+                <h2 class="text-base sm:text-lg font-extrabold text-white mt-0.5">Info Layanan Hari Ini</h2>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-[11px] font-bold text-emerald-300">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 dot-pulse"></span>
+                ADMIN ONLINE
+              </span>
+            </div>
+
+            <!-- Stock & Status Rows -->
+            <div class="mt-4 space-y-3">
+              <div class="rounded-xl bg-[#070e1b] border border-[#172844] p-3.5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-lg bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-base">💎</span>
+                  <div>
+                    <p class="text-xs sm:text-sm font-bold text-white">Diamond Lock (DL)</p>
+                    <p class="text-[11px] text-slate-400">Eceran &amp; Borongan</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 text-[11px] font-bold">READY STOK</span>
+              </div>
+
+              <div class="rounded-xl bg-[#070e1b] border border-[#172844] p-3.5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-lg bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-base">🔷</span>
+                  <div>
+                    <p class="text-xs sm:text-sm font-bold text-white">Blue Gem Lock (BGL)</p>
+                    <p class="text-[11px] text-slate-400">1 BGL = 100 DL</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 text-[11px] font-bold">READY STOK</span>
+              </div>
+
+              <div class="rounded-xl bg-[#070e1b] border border-[#172844] p-3.5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-base">⚡</span>
+                  <div>
+                    <p class="text-xs sm:text-sm font-bold text-white">Estimasi Pengiriman</p>
+                    <p class="text-[11px] text-slate-400">Trade In-Game / Drop World</p>
+                  </div>
+                </div>
+                <span class="text-xs font-extrabold text-amber-300">1–3 Menit</span>
+              </div>
+            </div>
+
+            <!-- Quick WhatsApp Strip inside Hero Card -->
+            <div class="mt-5 pt-4 border-t border-slate-800/90 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">WA Admin Resmi</p>
+                <p class="text-xs sm:text-sm font-extrabold text-white">+62 814-1326-7155</p>
+              </div>
+              <button
+                type="button"
+                onclick="openWhatsAppModal('Halo admin LOCKS.STOREE, saya mau tanya rate DL / BGL sekarang.')"
+                class="px-3.5 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-xs font-bold text-sky-300 transition-colors cursor-pointer"
+              >
+                Tanya Rate →
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. SERVICES CATALOG SECTION (3 Columns on PC, 1 Column on Mobile) -->
+    <section id="service" class="py-10 sm:py-14 scroll-mt-20">
+      <div id="buy-sell" class="text-center mb-8 sm:mb-10 scroll-mt-24">
+        <p class="text-[11px] sm:text-xs font-extrabold tracking-[0.18em] text-[#3b1c08]/80 uppercase">
+          KATALOG LAYANAN KAMI
+        </p>
+        <h2 class="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1a0b03] tracking-tight">
+          Jual &amp; beli <span class="text-[#0369a1]">DL / BGL</span>
+        </h2>
+        <p class="mt-2 text-xs sm:text-sm text-[#2c1608]/85 max-w-lg mx-auto">
+          Pilih kategori item Growtopia yang kamu butuhkan. Melayani pembelian satuan maupun penjualan stok hasil farming/profit.
+        </p>
+      </div>
+
+      <!-- 3-Column Responsive Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+
+        <!-- Card 1: Diamond Lock (DL) -->
+        <article class="store-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <div class="w-12 h-12 rounded-xl bg-[#0e1b30] border border-[#1d3152] flex items-center justify-center shadow-inner">
+                <svg viewBox="0 0 36 36" class="w-7 h-7 drop-shadow-[0_0_8px_rgba(56,189,248,0.45)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <polygon points="10,6 26,6 32,14 18,31 4,14" fill="#38bdf8" />
+                  <polygon points="10,6 18,6 14,14 4,14" fill="#bae6fd" />
+                  <polygon points="18,6 26,6 32,14 22,14" fill="#7dd3fc" />
+                  <polygon points="14,14 22,14 18,6" fill="#e0f2fe" />
+                  <polygon points="4,14 14,14 18,31" fill="#0284c7" />
+                  <polygon points="14,14 22,14 18,31" fill="#38bdf8" />
+                  <polygon points="22,14 32,14 18,31" fill="#0369a1" />
+                </svg>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-[10px] font-bold tracking-wider text-sky-300 uppercase">
+                POPULER
+              </span>
+            </div>
+
+            <h3 class="mt-5 text-lg sm:text-xl font-bold text-white">
+              Diamond Lock (DL)
+            </h3>
+
+            <p class="mt-2.5 text-[13px] sm:text-sm text-slate-400 leading-relaxed">
+              Mau membeli atau menjual Diamond Lock? Proses cepat tanpa antre panjang dengan rate bersahabat setiap harinya.
+            </p>
+
+            <ul class="mt-4 space-y-1.5 text-xs text-slate-300">
+              <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Bisa beli eceran mulai 1 DL</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Terima tampung/jual DL kamu</li>
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <button
+              type="button"
+              onclick="openWhatsAppModal('Halo admin LOCKS.STOREE, saya ingin tanya stok & rate Diamond Lock (DL) hari ini.')"
+              class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-emerald-400 hover:text-emerald-300 transition-colors group cursor-pointer"
+            >
+              <span>Tanya / Order DL</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 2: Blue Gem Lock (BGL) -->
+        <article class="store-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <div class="w-12 h-12 rounded-xl bg-[#0e1b30] border border-[#1d3152] flex items-center justify-center shadow-inner">
+                <svg viewBox="0 0 36 36" class="w-7 h-7 drop-shadow-[0_0_8px_rgba(14,165,233,0.5)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <polygon points="18,4 31,18 18,32 5,18" fill="#0284c7" />
+                  <polygon points="18,4 31,18 18,18" fill="#38bdf8" />
+                  <polygon points="18,4 5,18 18,18" fill="#7dd3fc" />
+                  <polygon points="18,9 26,18 18,27 10,18" fill="#0ea5e9" />
+                  <polygon points="18,9 26,18 18,18" fill="#bae6fd" />
+                  <polygon points="18,32 31,18 18,18" fill="#0369a1" />
+                </svg>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-bold tracking-wider text-emerald-300 uppercase">
+                BEST VALUE
+              </span>
+            </div>
+
+            <h3 class="mt-5 text-lg sm:text-xl font-bold text-white">
+              Blue Gem Lock (BGL)
+            </h3>
+
+            <p class="mt-2.5 text-[13px] sm:text-sm text-slate-400 leading-relaxed">
+              Solusi praktis untuk kebutuhan modal besar di Growtopia (1 BGL = 100 DL). Aman, instan, dan terpercaya.
+            </p>
+
+            <ul class="mt-4 space-y-1.5 text-xs text-slate-300">
+              <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Transaksi langsung via Trade</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Rate spesial pembelian BGL</li>
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <button
+              type="button"
+              onclick="openWhatsAppModal('Halo admin LOCKS.STOREE, saya ingin tanya stok & harga Blue Gem Lock (BGL) terbaru.')"
+              class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-emerald-400 hover:text-emerald-300 transition-colors group cursor-pointer"
+            >
+              <span>Tanya / Order BGL</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 3: Paket Borongan / Grosir & Jual Stok -->
+        <article class="store-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between md:col-span-2 lg:col-span-1">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <div class="w-12 h-12 rounded-xl bg-[#0e1b30] border border-[#1d3152] flex items-center justify-center shadow-inner">
+                <svg viewBox="0 0 36 36" class="w-7 h-7 drop-shadow-[0_0_8px_rgba(250,204,21,0.45)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="8" y="15" width="20" height="15" rx="3" fill="#facc15" />
+                  <path d="M12 15V11C12 7.68629 14.6863 5 18 5C21.3137 5 24 7.68629 24 11V15" stroke="#fde047" stroke-width="3" stroke-linecap="round" />
+                  <circle cx="18" cy="21.5" r="2.2" fill="#2c1004" />
+                  <rect x="17" y="22.5" width="2" height="4" rx="1" fill="#2c1004" />
+                </svg>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-[10px] font-bold tracking-wider text-amber-300 uppercase">
+                GROSIR / JUAL
+              </span>
+            </div>
+
+            <h3 class="mt-5 text-lg sm:text-xl font-bold text-white">
+              Borongan &amp; Jual DL/BGL
+            </h3>
+
+            <p class="mt-2.5 text-[13px] sm:text-sm text-slate-400 leading-relaxed">
+              Punya stok DL/BGL hasil profit dan ingin dicairkan ke Rupiah? Atau mau borong BGL? Admin siap proses cepat.
+            </p>
+
+            <ul class="mt-4 space-y-1.5 text-xs text-slate-300">
+              <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Pencairan cepat ke E-Wallet/Bank</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Negosiasi rate partai besar</li>
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <button
+              type="button"
+              onclick="openWhatsAppModal('Halo admin LOCKS.STOREE, saya ingin jual stok DL/BGL atau tanya rate borongan.')"
+              class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-emerald-400 hover:text-emerald-300 transition-colors group cursor-pointer"
+            >
+              <span>Konsultasi Rate</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE ORDER BUILDER & 4-STEP HOW TO ORDER (2 Columns on PC, Stacked on Mobile) -->
+    <section id="kalkulator" class="py-10 sm:py-14 scroll-mt-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+
+        <!-- Left: Quick Order Formatter / Konversi DL <-> BGL -->
+        <div class="lg:col-span-6 store-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <p class="text-[11px] font-bold tracking-[0.16em] text-sky-400 uppercase">
+              FORMAT ORDER INSTAN
+            </p>
+            <h2 class="mt-1.5 text-xl sm:text-2xl font-extrabold text-white">
+              Susun Pesanan &amp; Konversi DL/BGL
+            </h2>
+            <p class="mt-2 text-xs sm:text-sm text-slate-400">
+              Pilih jenis transaksi dan jumlah item untuk menghitung konversi otomatis sekaligus mengirim format order ke WhatsApp admin.
+            </p>
+
+            <!-- Form Controls -->
+            <div class="mt-5 space-y-4">
+              <!-- Transaction Type Toggle -->
+              <div class="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  id="type-beli-btn"
+                  onclick="setCalcType('Beli')"
+                  class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border border-emerald-400 bg-emerald-500/20 text-emerald-300 cursor-pointer transition-all"
+                >
+                  Saya Mau BELI
+                </button>
+                <button
+                  type="button"
+                  id="type-jual-btn"
+                  onclick="setCalcType('Jual')"
+                  class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border border-slate-700 bg-[#070e1b] text-slate-400 hover:text-white cursor-pointer transition-all"
+                >
+                  Saya Mau JUAL
+                </button>
+              </div>
+
+              <!-- Item & Quantity Row -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="calc-item" class="block text-[11px] font-semibold text-slate-300 mb-1.5">Pilih Item</label>
+                  <select
+                    id="calc-item"
+                    onchange="updateCalcPreview()"
+                    class="w-full rounded-xl bg-[#070e1b] border border-[#1d3152] focus:border-sky-400 focus:outline-none px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold"
+                  >
+                    <option value="DL">Diamond Lock (DL)</option>
+                    <option value="BGL">Blue Gem Lock (BGL)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="calc-qty" class="block text-[11px] font-semibold text-slate-300 mb-1.5">Jumlah Item</label>
+                  <input
+                    id="calc-qty"
+                    type="number"
+                    min="1"
+                    value="10"
+                    oninput="updateCalcPreview()"
+                    class="w-full rounded-xl bg-[#070e1b] border border-[#1d3152] focus:border-sky-400 focus:outline-none px-3.5 py-2.5 text-xs sm:text-sm text-white font-bold"
+                  />
+                </div>
+              </div>
+
+              <!-- Payment / Payout Method -->
+              <div>
+                <label for="calc-payment" class="block text-[11px] font-semibold text-slate-300 mb-1.5">Metode Pembayaran / Pencairan</label>
+                <select
+                  id="calc-payment"
+                  onchange="updateCalcPreview()"
+                  class="w-full rounded-xl bg-[#070e1b] border border-[#1d3152] focus:border-sky-400 focus:outline-none px-3.5 py-2.5 text-xs sm:text-sm text-white font-medium"
+                >
+                  <option value="QRIS (Semua E-Wallet & M-Banking)">QRIS (Semua E-Wallet &amp; M-Banking)</option>
+                  <option value="DANA">DANA</option>
+                  <option value="GoPay">GoPay</option>
+                  <option value="OVO">OVO</option>
+                  <option value="Transfer Bank (BCA / BRI / Mandiri / SeaBank)">Transfer Bank (BCA / BRI / Mandiri / SeaBank)</option>
+                </select>
+              </div>
+
+              <!-- Live Conversion Summary Box -->
+              <div class="rounded-2xl bg-[#060d18] border border-sky-500/25 p-4">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-slate-400">Setara Nilai In-Game:</span>
+                  <span id="calc-conversion-badge" class="font-extrabold text-sky-300">10 DL (0.10 BGL)</span>
+                </div>
+                <p id="calc-summary-text" class="mt-2 text-[11px] sm:text-xs text-slate-300 leading-relaxed">
+                  Format siap kirim: <span class="text-emerald-300 font-semibold">"Halo admin LOCKS.STOREE, saya mau Beli 10 Diamond Lock (DL) via QRIS..."</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="sendCalculatedOrder()"
+            class="mt-6 btn-emerald w-full py-3.5 px-5 rounded-full text-xs sm:text-sm font-bold text-white flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>Tanya Total Harga ke WhatsApp</span>
+            <span class="text-emerald-300">↗</span>
+          </button>
+        </div>
+
+        <!-- Right: 4-Step Cara Order -->
+        <div id="cara-order" class="lg:col-span-6 store-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between scroll-mt-24">
+          <div>
+            <p class="text-[11px] font-bold tracking-[0.16em] text-emerald-400 uppercase">
+              ALUR TRANSAKSI MUDAH
+            </p>
+            <h2 class="mt-1.5 text-xl sm:text-2xl font-extrabold text-white">
+              Cara Order di <span class="text-sky-400">LOCKS.STOREE</span>
+            </h2>
+            <p class="mt-2 text-xs sm:text-sm text-slate-400">
+              Cukup 4 langkah singkat untuk menyelesaikan transaksi jual maupun beli item Growtopia dengan aman.
+            </p>
+
+            <div class="mt-6 space-y-4">
+              <!-- Step 1 -->
+              <div class="flex items-start gap-3.5">
+                <div class="w-8 h-8 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                  1
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-white">Chat Admin &amp; Cek Rate Terbaru</h3>
+                  <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">
+                    Hubungi WhatsApp resmi <span class="text-slate-200 font-semibold">+62 814-1326-7155</span> untuk menanyakan stok DL/BGL dan rate saat ini.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="flex items-start gap-3.5">
+                <div class="w-8 h-8 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                  2
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-white">Konfirmasi Pembayaran &amp; GrowID / World</h3>
+                  <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">
+                    Lakukan pembayaran sesuai nominal kesepakatan dan informasikan GrowID atau nama World tujuan kamu.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="flex items-start gap-3.5">
+                <div class="w-8 h-8 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                  3
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-white">Proses Trade In-Game / Drop World</h3>
+                  <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">
+                    Admin segera masuk ke Growtopia untuk melakukan trade langsung atau drop ke Donation Box dengan aman.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Step 4 -->
+              <div class="flex items-start gap-3.5">
+                <div class="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                  4
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-white">Transaksi Selesai &amp; Bukti Terkirim</h3>
+                  <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">
+                    Item masuk ke akunmu dalam hitungan menit! Bukti transaksi akan diberikan sebagai jaminan transparansi.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Supported Payment Methods Bar -->
+          <div class="mt-6 pt-4 border-t border-slate-800/80">
+            <p class="text-[11px] font-semibold text-slate-400 mb-2">Mendukung Pembayaran:</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-[11px] font-bold text-sky-300">QRIS</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-[11px] font-bold text-blue-300">DANA</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-[11px] font-bold text-emerald-300">GoPay</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-[11px] font-bold text-purple-300">OVO</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-[11px] font-bold text-amber-300">Transfer Bank</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. WHY US SECTION (3-Column Grid on PC, 2-Column on Mobile) -->
+    <section id="why-us" class="py-10 sm:py-14 text-center scroll-mt-20">
+      <p class="text-[11px] sm:text-xs font-extrabold tracking-[0.18em] text-[#3b1c08]/80 uppercase">
+        KENAPA LOCKS.STOREE?
+      </p>
+      <h2 class="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1a0b03] tracking-tight">
+        Transaksi lebih <span class="text-[#0369a1] underline decoration-[#0369a1]/40 decoration-2 underline-offset-4">nyaman &amp; aman.</span>
+      </h2>
+
+      <!-- 6-Card Feature Grid (2 cols on mobile, 3 cols on PC) -->
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 text-left">
+        <!-- Item 1 -->
+        <div class="pill-dark rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+          <span class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center text-sm shrink-0 mt-0.5">●</span>
+          <div>
+            <h3 class="text-xs sm:text-sm font-bold text-white">Proses Transparan</h3>
+            <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Setiap langkah trade tercatat jelas dengan bukti pengiriman in-game.</p>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="pill-dark rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+          <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center text-sm shrink-0 mt-0.5">⚡</span>
+          <div>
+            <h3 class="text-xs sm:text-sm font-bold text-white">Fast Response</h3>
+            <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Chat dibalas cepat oleh admin tanpa perlu menunggu berjam-jam.</p>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="pill-dark rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+          <span class="w-8 h-8 rounded-lg bg-lime-500/20 text-lime-400 flex items-center justify-center text-sm shrink-0 mt-0.5">🛡️</span>
+          <div>
+            <h3 class="text-xs sm:text-sm font-bold text-white">Layanan Growtopia Aman</h3>
+            <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Stok bersih dan legal sehingga aman untuk akun utama kamu.</p>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="pill-dark rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+          <span class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center text-sm shrink-0 mt-0.5">💎</span>
+          <div>
+            <h3 class="text-xs sm:text-sm font-bold text-white">Harga Kompetitif</h3>
+            <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Rate jual maupun beli selalu mengikuti harga pasar terbaik.</p>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="pill-dark rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+          <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-sm shrink-0 mt-0.5">💬</span>
+          <div>
+            <h3 class="text-xs sm:text-sm font-bold text-white">Admin Siap Membantu</h3>
+            <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Pemula maupun pemain lama akan dipandu sampai DL/BGL diterima.</p>
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="pill-dark rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+          <span class="w-8 h-8 rounded-lg bg-purple-500/20 text-purple-300 flex items-center justify-center text-sm shrink-0 mt-0.5">💳</span>
+          <div>
+            <h3 class="text-xs sm:text-sm font-bold text-white">Pembayaran Fleksibel</h3>
+            <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Mendukung QRIS, DANA, GoPay, OVO, hingga transfer bank lokal.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAQ & OFFICIAL WHATSAPP CONTACT PANEL (2 Columns on PC, Stacked on Mobile) -->
+    <section class="py-10 sm:py-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+        <!-- Left: Interactive FAQ Accordion -->
+        <div id="faq" class="lg:col-span-6 space-y-3 scroll-mt-24">
+          <div class="mb-4 text-center lg:text-left">
+            <p class="text-[11px] font-extrabold tracking-[0.18em] text-[#3b1c08]/80 uppercase">
+              PERTANYAAN UMUM (FAQ)
+            </p>
+            <h2 class="mt-1.5 text-2xl sm:text-3xl font-extrabold text-[#1a0b03] tracking-tight">
+              Sering ditanyakan <span class="text-[#0369a1]">pembeli.</span>
+            </h2>
+          </div>
+
+          <!-- FAQ 1 -->
+          <div class="faq-item pill-dark rounded-2xl overflow-hidden active">
+            <button
+              type="button"
+              onclick="toggleFaq(this)"
+              class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 cursor-pointer"
+            >
+              <span class="text-xs sm:text-sm font-bold text-white">Berapa lama proses pengiriman DL atau BGL?</span>
+              <span class="faq-chevron text-sky-400 text-xs transition-transform duration-200">▼</span>
+            </button>
+            <div class="faq-content px-5">
+              <p class="pb-4 text-xs text-slate-400 leading-relaxed">
+                Setelah pembayaran terkonfirmasi, pengiriman melalui Trade in-game atau Drop ke Donation Box rata-rata memakan waktu <strong class="text-emerald-300">1 hingga 3 menit</strong> saja.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item pill-dark rounded-2xl overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleFaq(this)"
+              class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 cursor-pointer"
+            >
+              <span class="text-xs sm:text-sm font-bold text-white">Apakah bisa jual DL atau BGL ke LOCKS.STOREE?</span>
+              <span class="faq-chevron text-sky-400 text-xs transition-transform duration-200">▼</span>
+            </button>
+            <div class="faq-content px-5">
+              <p class="pb-4 text-xs text-slate-400 leading-relaxed">
+                Bisa banget! Kami menerima tampung/beli stok DL maupun BGL kamu dengan rate bersaing. Saldo langsung ditransfer setelah item diterima admin.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item pill-dark rounded-2xl overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleFaq(this)"
+              class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 cursor-pointer"
+            >
+              <span class="text-xs sm:text-sm font-bold text-white">Bagaimana cara memastikan nomor admin asli?</span>
+              <span class="faq-chevron text-sky-400 text-xs transition-transform duration-200">▼</span>
+            </button>
+            <div class="faq-content px-5">
+              <p class="pb-4 text-xs text-slate-400 leading-relaxed">
+                Pastikan kamu hanya bertransaksi melalui nomor WhatsApp resmi yang tertera di website ini yaitu <strong class="text-emerald-300">+62 814-1326-7155</strong>.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item pill-dark rounded-2xl overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleFaq(this)"
+              class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 cursor-pointer"
+            >
+              <span class="text-xs sm:text-sm font-bold text-white">Apakah ada minimal pembelian?</span>
+              <span class="faq-chevron text-sky-400 text-xs transition-transform duration-200">▼</span>
+            </button>
+            <div class="faq-content px-5">
+              <p class="pb-4 text-xs text-slate-400 leading-relaxed">
+                Tidak ada batasan rumit—kamu bisa membeli mulai dari eceran 1 Diamond Lock (DL) hingga partai puluhan Blue Gem Lock (BGL).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Official WhatsApp Contact Panel -->
+        <div id="contact" class="lg:col-span-6 scroll-mt-24">
+          <div class="relative overflow-hidden store-card rounded-3xl p-7 sm:p-9">
+            <!-- Decorative top-right soft glow -->
+            <div class="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-sky-500/10 blur-2xl"></div>
+
+            <p class="text-[11px] sm:text-xs font-bold tracking-[0.18em] text-sky-400 uppercase">
+              BUTUH DL / BGL SEKARANG?
+            </p>
+
+            <h2 class="mt-2.5 text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              Yuk, chat <span class="text-sky-400">Locks.storee.</span>
+            </h2>
+
+            <p class="mt-3 text-[13px] sm:text-sm text-slate-400 leading-relaxed">
+              Tanyakan stok, harga, dan detail transaksi langsung melalui panel WhatsApp resmi admin kami di bawah ini.
+            </p>
+
+            <!-- Dedicated Official WhatsApp Number Panel -->
+            <div class="mt-6 rounded-2xl bg-[#060d18]/95 border border-emerald-500/30 p-4 sm:p-5 shadow-inner">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800/90">
+                <span class="text-[11px] font-bold tracking-wider text-slate-400 uppercase flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.458 3.475 1.328 4.988L2 22l5.184-1.359a9.927 9.927 0 0 0 4.847 1.258h.004c5.515 0 9.969-4.453 9.969-9.969A9.91 9.91 0 0 0 19.085 4.92 9.903 9.903 0 0 0 12.031 2zm5.816 14.262c-.246.691-1.434 1.32-1.992 1.402-.512.078-1.156.11-1.863-.117-.43-.137-.98-.32-1.688-.625-2.969-1.281-4.906-4.273-5.055-4.473-.148-.199-1.207-1.605-1.207-3.063 0-1.457.762-2.172 1.031-2.469.27-.297.59-.371.785-.371.195 0 .391.004.563.012.18.008.422-.07.66.504.246.594.836 2.043.91 2.191.074.148.121.32.023.52-.098.199-.148.32-.297.492-.148.172-.312.383-.445.516-.148.148-.305.309-.129.605.172.297.766 1.266 1.645 2.051 1.133 1.008 2.086 1.32 2.383 1.469.297.148.469.125.641-.074.172-.199.738-.859.934-1.156.195-.297.391-.246.66-.148.27.098 1.719.809 2.016.957.297.148.492.223.566.348.074.125.074.719-.172 1.41z"/>
+                  </svg>
+                  WhatsApp Admin Resmi
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-[10px] font-bold text-emerald-300 uppercase tracking-wide">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 dot-pulse"></span>
+                  Online • Fast Response
+                </span>
+              </div>
+
+              <div class="mt-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <p class="text-[11px] text-slate-400">Nomor Telepon / WA</p>
+                  <p id="official-wa-display" class="text-lg sm:text-xl font-extrabold tracking-wide text-white select-all mt-0.5">
+                    +62 814-1326-7155
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  id="copy-wa-number-btn"
+                  onclick="copyOfficialWaNumber()"
+                  class="pill-dark px-3.5 py-2.5 rounded-xl text-xs font-semibold text-sky-300 hover:text-white inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+                >
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span id="copy-wa-number-label">Salin Nomor</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <a
+                href="https://wa.me/6281413267155?text=Halo%20admin%20LOCKS.STOREE%2C%20saya%20mau%20tanya%20stok%20%26%20harga%20DL%2FBGL."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-emerald inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-white cursor-pointer flex-1"
+              >
+                <span>Chat WhatsApp</span>
+                <span class="text-emerald-300 text-sm">↗</span>
+              </a>
+
+              <button
+                type="button"
+                onclick="openWhatsAppModal('Halo admin LOCKS.STOREE, saya mau order / jual DL atau BGL. Mohon info detailnya ya!')"
+                class="pill-dark inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-slate-200 cursor-pointer"
+              >
+                <span>Atur Format Pesan</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FLOATING WHATSAPP BUTTON (Mobile & Desktop Quick Access)
+  ========================================================== -->
+  <button
+    type="button"
+    onclick="openWhatsAppModal('Halo admin LOCKS.STOREE, saya mau tanya stok & rate DL / BGL terbaru.')"
+    aria-label="Chat WhatsApp LOCKS.STOREE"
+    class="fixed bottom-5 right-5 z-40 btn-emerald rounded-full p-3.5 sm:px-4 sm:py-3 text-white flex items-center gap-2 shadow-2xl cursor-pointer group"
+  >
+    <svg class="w-6 h-6 text-emerald-200 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.458 3.475 1.328 4.988L2 22l5.184-1.359a9.927 9.927 0 0 0 4.847 1.258h.004c5.515 0 9.969-4.453 9.969-9.969A9.91 9.91 0 0 0 19.085 4.92 9.903 9.903 0 0 0 12.031 2zm5.816 14.262c-.246.691-1.434 1.32-1.992 1.402-.512.078-1.156.11-1.863-.117-.43-.137-.98-.32-1.688-.625-2.969-1.281-4.906-4.273-5.055-4.473-.148-.199-1.207-1.605-1.207-3.063 0-1.457.762-2.172 1.031-2.469.27-.297.59-.371.785-.371.195 0 .391.004.563.012.18.008.422-.07.66.504.246.594.836 2.043.91 2.191.074.148.121.32.023.52-.098.199-.148.32-.297.492-.148.172-.312.383-.445.516-.148.148-.305.309-.129.605.172.297.766 1.266 1.645 2.051 1.133 1.008 2.086 1.32 2.383 1.469.297.148.469.125.641-.074.172-.199.738-.859.934-1.156.195-.297.391-.246.66-.148.27.098 1.719.809 2.016.957.297.148.492.223.566.348.074.125.074.719-.172 1.41z"/>
+    </svg>
+    <span class="hidden sm:inline text-xs font-bold tracking-wide">WA Admin</span>
+  </button>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="relative z-10 border-t border-[#2c1004]/20 bg-[#060b14] mt-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <!-- Left Circular Locks.Storee Emblem + Brand Name -->
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full p-[1.5px] bg-gradient-to-tr from-sky-400/60 via-amber-300/70 to-emerald-400/50 shadow-[0_0_14px_rgba(250,204,21,0.25)] shrink-0">
+          <svg viewBox="0 0 120 120" class="w-full h-full rounded-full overflow-hidden" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="footerTextGoldFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fef9c3" />
+                <stop offset="45%" stop-color="#fde047" />
+                <stop offset="100%" stop-color="#f59e0b" />
+              </linearGradient>
+              <filter id="footerLogoShadow" x="-15%" y="-15%" width="130%" height="135%">
+                <feDropShadow dx="0" dy="3.5" stdDeviation="2" flood-color="#291205" flood-opacity="0.7" />
+              </filter>
+            </defs>
+
+            <!-- Base yellow circle matching Area #2 (#F5D20B) -->
+            <circle cx="60" cy="60" r="60" fill="#F5D20B" />
+
+            <!-- Pixel-Art Diamond Lock -->
+            <g transform="translate(69, 25) rotate(11)">
+              <rect x="6" y="0" width="18" height="3" fill="#38bdf8" />
+              <rect x="3" y="3" width="24" height="3" fill="#7dd3fc" />
+              <rect x="3" y="6" width="6" height="8" fill="#7dd3fc" />
+              <rect x="21" y="6" width="6" height="8" fill="#7dd3fc" />
+              <rect x="9" y="3" width="12" height="3" fill="#bae6fd" />
+              <rect x="9" y="6" width="12" height="4" fill="#0284c7" />
+              <rect x="9" y="10" width="12" height="3" fill="#facc15" />
+
+              <rect x="0" y="13" width="30" height="22" rx="2" fill="#38bdf8" />
+              <rect x="3" y="15" width="24" height="18" fill="#f0f9ff" />
+              <rect x="3" y="15" width="24" height="3" fill="#bae6fd" />
+              <rect x="23" y="15" width="4" height="18" fill="#bae6fd" />
+
+              <rect x="13" y="19" width="4" height="2" fill="#06b6d4" />
+              <rect x="11" y="21" width="8" height="4" fill="#22d3ee" />
+              <rect x="13" y="22" width="4" height="2" fill="#ffffff" />
+              <rect x="13" y="25" width="4" height="2" fill="#06b6d4" />
+              <rect x="14" y="27" width="2" height="4" fill="#0891b2" />
+            </g>
+
+            <!-- 3D Brown Extruded Wordmark Group -->
+            <g filter="url(#footerLogoShadow)" transform="rotate(-3.5 60 64)">
+              <text x="14" y="54"
+                    font-family="'Fredoka', 'Arial Rounded MT Bold', sans-serif"
+                    font-weight="700"
+                    font-size="25.5"
+                    letter-spacing="-0.5"
+                    stroke="#3b1706"
+                    stroke-width="7.5"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    fill="#3b1706">Locks.</text>
+              <text x="14" y="54"
+                    font-family="'Fredoka', 'Arial Rounded MT Bold', sans-serif"
+                    font-weight="700"
+                    font-size="25.5"
+                    letter-spacing="-0.5"
+                    fill="url(#footerTextGoldFill)">Locks.</text>
+
+              <text x="10" y="84"
+                    font-family="'Fredoka', 'Arial Rounded MT Bold', sans-serif"
+                    font-weight="700"
+                    font-size="31"
+                    letter-spacing="-0.5"
+                    stroke="#2c1004"
+                    stroke-width="10.5"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    fill="#2c1004">Storee</text>
+              <text x="10" y="81.5"
+                    font-family="'Fredoka', 'Arial Rounded MT Bold', sans-serif"
+                    font-weight="700"
+                    font-size="31"
+                    letter-spacing="-0.5"
+                    stroke="#4a1d08"
+                    stroke-width="8.5"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    fill="#4a1d08">Storee</text>
+              <text x="10" y="81.5"
+                    font-family="'Fredoka', 'Arial Rounded MT Bold', sans-serif"
+                    font-weight="700"
+                    font-size="31"
+                    letter-spacing="-0.5"
+                    fill="url(#footerTextGoldFill)">Storee</text>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <span class="font-extrabold text-xs tracking-wider text-white uppercase block">
+            LOCKS<span class="text-sky-400">.</span>STOREE
+          </span>
+          <span class="text-[11px] text-slate-400">WA Resmi: +62 814-1326-7155</span>
+        </div>
+      </div>
+
+      <!-- Right Copyright -->
+      <p class="text-[11px] text-slate-500 text-center sm:text-right">
+        © 2026 Locks.storee. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       INTERACTIVE WHATSAPP QUICK-CHAT MODAL
+  ========================================================== -->
+  <div
+    id="wa-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="wa-modal-title"
+  >
+    <div class="store-card rounded-2xl w-full max-w-md p-6 relative border border-emerald-500/30 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 dot-pulse"></span>
+          <h3 id="wa-modal-title" class="text-base font-bold text-white">Hubungi Admin LOCKS.STOREE</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeWhatsAppModal()"
+          class="w-8 h-8 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 flex items-center justify-center cursor-pointer"
+          aria-label="Tutup"
+        >
+          ✕
+        </button>
+      </div>
+
+      <p class="mt-2 text-xs text-slate-400">
+        Sesuaikan pesan di bawah ini sebelum diarahkan ke WhatsApp admin resmi kami (<span class="text-emerald-400 font-semibold">+62 814-1326-7155</span>):
+      </p>
+
+      <!-- Quick Preset Chips -->
+      <div class="mt-3 flex flex-wrap gap-1.5">
+        <button
+          type="button"
+          onclick="setPresetMessage('Halo admin LOCKS.STOREE, mau beli Diamond Lock (DL). Ready berapa?')"
+          class="text-[11px] px-2.5 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-300 hover:bg-sky-500/20 cursor-pointer"
+        >
+          Beli DL
+        </button>
+        <button
+          type="button"
+          onclick="setPresetMessage('Halo admin LOCKS.STOREE, mau jual Diamond Lock (DL). Rate berapa?')"
+          class="text-[11px] px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 hover:bg-amber-500/20 cursor-pointer"
+        >
+          Jual DL
+        </button>
+        <button
+          type="button"
+          onclick="setPresetMessage('Halo admin LOCKS.STOREE, mau tanya stok & harga Blue Gem Lock (BGL).')"
+          class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/20 cursor-pointer"
+        >
+          Tanya BGL
+        </button>
+      </div>
+
+      <textarea
+        id="wa-message-input"
+        rows="3"
+        class="mt-3 w-full rounded-xl bg-[#060c16] border border-[#1d3152] focus:border-emerald-400 focus:outline-none p-3 text-xs sm:text-sm text-slate-200 resize-none"
+      ></textarea>
+
+      <div class="mt-4 flex items-center gap-2.5">
+        <button
+          type="button"
+          onclick="copyWaMessage()"
+          id="copy-btn"
+          class="pill-dark flex-1 py-2.5 px-4 rounded-xl text-xs font-semibold text-slate-200 cursor-pointer"
+        >
+          Salin Pesan
+        </button>
+        <a
+          id="wa-direct-link"
+          href="https://wa.me/6281413267155"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-emerald flex-1 py-2.5 px-4 rounded-xl text-xs font-semibold text-white text-center"
+        >
+          Lanjut ke WhatsApp ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT INTERACTIONS
+  ========================================================== -->
+  <script>
+    // Nomor WhatsApp admin resmi LOCKS.STOREE (+62 814-1326-7155)
+    const ADMIN_WA_NUMBER = '6281413267155';
+
+    // Mobile Menu Toggle Logic
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const bar1 = document.getElementById('bar-1');
+    const bar2 = document.getElementById('bar-2');
+    const bar3 = document.getElementById('bar-3');
+    const headerArrow = document.getElementById('header-arrow');
+    const navLinks = document.querySelectorAll('.mobile-nav-link');
+
+    function toggleMobileMenu(forceClose = false) {
+      const isOpen = forceClose ? false : !mobileMenu.classList.contains('open');
+      mobileMenu.classList.toggle('open', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+
+      if (isOpen) {
+        bar1.style.transform = 'translateY(5.8px) rotate(45deg)';
+        bar2.style.opacity = '0';
+        bar3.style.transform = 'translateY(-5.8px) rotate(-45deg)';
+        if (headerArrow) headerArrow.textContent = '→';
+      } else {
+        bar1.style.transform = 'none';
+        bar2.style.opacity = '1';
+        bar3.style.transform = 'none';
+      }
+    }
+
+    menuToggle.addEventListener('click', () => toggleMobileMenu());
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => toggleMobileMenu(true));
+    });
+
+    // WhatsApp Quick-Chat Modal Logic
+    const waModal = document.getElementById('wa-modal');
+    const waInput = document.getElementById('wa-message-input');
+    const waLink = document.getElementById('wa-direct-link');
+    const copyBtn = document.getElementById('copy-btn');
+
+    function updateWaHref() {
+      const encoded = encodeURIComponent(waInput.value.trim());
+      waLink.href = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encoded}`;
+    }
+
+    function openWhatsAppModal(defaultText) {
+      waInput.value = defaultText;
+      updateWaHref();
+      copyBtn.textContent = 'Salin Pesan';
+      waModal.classList.remove('hidden');
+      waModal.classList.add('flex');
+    }
+
+    function closeWhatsAppModal() {
+      waModal.classList.add('hidden');
+      waModal.classList.remove('flex');
+    }
+
+    function setPresetMessage(text) {
+      waInput.value = text;
+      updateWaHref();
+    }
+
+    waInput.addEventListener('input', updateWaHref);
+
+    // Close modal when clicking backdrop
+    waModal.addEventListener('click', (e) => {
+      if (e.target === waModal) closeWhatsAppModal();
+    });
+
+    // Copy message helper (iframe-safe)
+    function copyWaMessage() {
+      waInput.select();
+      waInput.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        copyBtn.textContent = 'Tersalin ✓';
+        setTimeout(() => {
+          copyBtn.textContent = 'Salin Pesan';
+        }, 2000);
+      } catch (err) {
+        copyBtn.textContent = 'Gagal menyalin';
+      }
+    }
+
+    // Copy official WhatsApp number (+62 814-1326-7155) helper
+    function copyOfficialWaNumber() {
+      const rawNumber = '+62 814-1326-7155';
+      const labelEl = document.getElementById('copy-wa-number-label');
+      const tempInput = document.createElement('input');
+      tempInput.value = rawNumber;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      tempInput.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        labelEl.textContent = 'Tersalin!';
+        setTimeout(() => {
+          labelEl.textContent = 'Salin Nomor';
+        }, 2000);
+      } catch (err) {
+        labelEl.textContent = 'Gagal salin';
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Order Formatter / DL <-> BGL Converter Logic
+    let selectedCalcType = 'Beli';
+
+    function setCalcType(type) {
+      selectedCalcType = type;
+      const beliBtn = document.getElementById('type-beli-btn');
+      const jualBtn = document.getElementById('type-jual-btn');
+
+      if (type === 'Beli') {
+        beliBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border border-emerald-400 bg-emerald-500/20 text-emerald-300 cursor-pointer transition-all';
+        jualBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border border-slate-700 bg-[#070e1b] text-slate-400 hover:text-white cursor-pointer transition-all';
+      } else {
+        jualBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border border-amber-400 bg-amber-500/20 text-amber-300 cursor-pointer transition-all';
+        beliBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border border-slate-700 bg-[#070e1b] text-slate-400 hover:text-white cursor-pointer transition-all';
+      }
+      updateCalcPreview();
+    }
+
+    function buildFormattedOrderMessage() {
+      const item = document.getElementById('calc-item').value;
+      const qtyRaw = parseInt(document.getElementById('calc-qty').value, 10);
+      const qty = isNaN(qtyRaw) || qtyRaw < 1 ? 1 : qtyRaw;
+      const payment = document.getElementById('calc-payment').value;
+      const itemLabel = item === 'DL' ? 'Diamond Lock (DL)' : 'Blue Gem Lock (BGL)';
+
+      return `Halo admin LOCKS.STOREE, saya mau ${selectedCalcType} ${qty} ${itemLabel} via ${payment}. Mohon info total harga & prosesnya ya!`;
+    }
+
+    function updateCalcPreview() {
+      const item = document.getElementById('calc-item').value;
+      const qtyRaw = parseInt(document.getElementById('calc-qty').value, 10);
+      const qty = isNaN(qtyRaw) || qtyRaw < 1 ? 1 : qtyRaw;
+      const conversionBadge = document.getElementById('calc-conversion-badge');
+      const summaryText = document.getElementById('calc-summary-text');
+
+      if (item === 'DL') {
+        const bglEq = (qty / 100).toFixed(2);
+        conversionBadge.textContent = `${qty} DL (${bglEq} BGL)`;
+      } else {
+        const dlEq = qty * 100;
+        conversionBadge.textContent = `${qty} BGL (${dlEq.toLocaleString('id-ID')} DL)`;
+      }
+
+      const msg = buildFormattedOrderMessage();
+      summaryText.innerHTML = `Format siap kirim: <span class="text-emerald-300 font-semibold">"${msg}"</span>`;
+    }
+
+    function sendCalculatedOrder() {
+      const msg = buildFormattedOrderMessage();
+      openWhatsAppModal(msg);
+    }
+
+    // FAQ Accordion Toggle
+    function toggleFaq(buttonEl) {
+      const item = buttonEl.closest('.faq-item');
+      const isAlreadyActive = item.classList.contains('active');
+      document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+      if (!isAlreadyActive) {
+        item.classList.add('active');
+      }
+    }
+
+    // Initialize calculator preview on load
+    updateCalcPreview();
+  </script>
+</body>
+</html>
