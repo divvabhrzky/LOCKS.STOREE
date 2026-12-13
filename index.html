@@ -4,6 +4,59 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LOCKS STOREE — Growtopia Store (DL & BGL)</title>
+
+  <!-- Favicon & Ikon Layar Utama HP (Otomatis Dibulatkan dari logo.jpeg) -->
+  <link id="dynamicFavicon" rel="icon" type="image/jpeg" sizes="32x32" href="./logo.jpeg?v=5" />
+  <link id="dynamicIcon192" rel="icon" type="image/jpeg" sizes="192x192" href="./logo.jpeg?v=5" />
+  <link id="dynamicShortcutIcon" rel="shortcut icon" href="./logo.jpeg?v=5" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" sizes="180x180" href="./logo.jpeg?v=5" />
+
+  <!-- Preview Link WhatsApp / Sosial Media (Open Graph) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://locksstoregt.com/" />
+  <meta property="og:title" content="LOCKS STOREE — Jual & Beli DL / BGL Terpercaya" />
+  <meta property="og:description" content="Kebutuhan Growtopiamu, Locks Storee yang urus. Melayani jual-beli Diamond Lock (DL) & Blue Gem Lock (BGL) cepat, aman, dan transparan 24/7." />
+  <meta property="og:image" content="https://locksstoregt.com/logo.jpeg?v=5" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+
+  <!-- Preview Card Tambahan -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="LOCKS STOREE — Jual & Beli DL / BGL Terpercaya" />
+  <meta name="twitter:description" content="Melayani jual-beli Diamond Lock (DL) & Blue Gem Lock (BGL) cepat dan terpercaya." />
+  <meta name="twitter:image" content="https://locksstoregt.com/logo.jpeg?v=5" />
+
+  <!-- Otomatis Potong logo.jpeg Menjadi Bulat untuk Tab Browser & Layar Utama HP -->
+  <script>
+    (function () {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = function () {
+        const size = 192;
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        ctx.beginPath();
+        ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.clip();
+        ctx.drawImage(img, 0, 0, size, size);
+
+        const roundDataUrl = canvas.toDataURL("image/png");
+        ["dynamicFavicon", "dynamicIcon192", "dynamicShortcutIcon", "dynamicAppleIcon"].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) {
+            el.type = "image/png";
+            el.href = roundDataUrl;
+          }
+        });
+      };
+      img.src = "./logo.jpeg?v=5";
+    })();
+  </script>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
